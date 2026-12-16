@@ -50,7 +50,7 @@
 <body>
   <main>
     <h1>人体存在感应灯接线图</h1>
-    <p class="lead">外部 5V 电源的 Type-C 线插入 NodeMCU ESP-32S 的 Type-C。线里已经有 5V 和 GND。灯板从板上印着的 5V 脚取电，LD2420-P 从 3V3 取电。三处地线颜色不同，电气上共地。图中灯板按用户名称写作 ES2812。</p>
+    <p class="lead">外部 5V 电源只从 Type-C 线插入 NodeMCU ESP-32S 的 Type-C 插座。插座和排针分开。雷达和灯板都接在有 3V3、GND、5V 的那一侧：灯板用 5V 和 GND，雷达用 3V3 和 GND，信号用 P32、P25、P26、P27。地线颜色不同，电气上共地。图中灯板按用户名称写作 ES2812。</p>
     <div class="sheet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 980" width="1480" height="980" role="img" aria-labelledby="wiring-title wiring-desc">
         <title id="wiring-title">人体存在感应灯接线图</title>
@@ -98,7 +98,7 @@
         <rect x="300" y="70" width="400" height="560" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
         <text x="500" y="100" text-anchor="middle" font-size="18" font-weight="700">NodeMCU ESP-32S</text>
         <text x="500" y="122" text-anchor="middle" font-size="14">芯片 ESP-32S，Type-C</text>
-        <text x="500" y="144" text-anchor="middle" font-size="13">背面丝印 V1.1、101010</text>
+        <text x="500" y="144" text-anchor="middle" font-size="13">接线用有 3V3、GND、5V 的一侧</text>
 
         <!-- Type-C socket -->
         <rect x="300" y="204" width="36" height="36" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
@@ -114,13 +114,13 @@
         <circle cx="700" cy="180" r="5" fill="#455A64"/>
         <text x="688" y="176" text-anchor="end" font-size="14">GND</text>
         <circle cx="700" cy="220" r="5" fill="#1565C0"/>
-        <text x="688" y="216" text-anchor="end" font-size="14">P4 / GPIO4</text>
+        <text x="688" y="216" text-anchor="end" font-size="14">P32 / GPIO32</text>
         <circle cx="700" cy="280" r="5" fill="#6A1B9A"/>
         <text x="688" y="276" text-anchor="end" font-size="14">3V3</text>
         <circle cx="700" cy="330" r="5" fill="#2E7D32"/>
-        <text x="688" y="326" text-anchor="end" font-size="14">P16 / GPIO16 RX</text>
+        <text x="688" y="326" text-anchor="end" font-size="14">P25 / GPIO25 RX</text>
         <circle cx="700" cy="370" r="5" fill="#AD1457"/>
-        <text x="688" y="366" text-anchor="end" font-size="14">P17 / GPIO17 TX</text>
+        <text x="688" y="366" text-anchor="end" font-size="14">P26 / GPIO26 TX</text>
         <circle cx="700" cy="410" r="5" fill="#8D6E00"/>
         <text x="688" y="406" text-anchor="end" font-size="14">P27 / GPIO27</text>
         <circle cx="700" cy="450" r="5" fill="#00897B"/>
@@ -128,9 +128,9 @@
 
         <text x="500" y="500" text-anchor="middle" font-size="13">板上稳压：Type-C 5V → 3V3</text>
         <text x="500" y="522" text-anchor="middle" font-size="13">3V3 只供给雷达，不接灯板</text>
-        <text x="500" y="548" text-anchor="middle" font-size="13">灯板接丝印 5V，不接 3V3</text>
-        <text x="500" y="570" text-anchor="middle" font-size="13">启动脚 P0 P2 P12 P15 空着</text>
-        <text x="500" y="604" text-anchor="middle" font-size="13">下载串口仍用丝印 TX / RX</text>
+        <text x="500" y="548" text-anchor="middle" font-size="13">灯板和雷达都接这一侧排针</text>
+        <text x="500" y="570" text-anchor="middle" font-size="13">不用 P12 P34 P35，也不跨到另一侧</text>
+        <text x="500" y="604" text-anchor="middle" font-size="13">Type-C 插座只接外部电源</text>
 
         <!-- LED module -->
         <rect x="860" y="90" width="400" height="250" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
@@ -187,8 +187,8 @@
         <text x="874" y="654" font-size="14">GND</text>
 
         <text x="1120" y="540" text-anchor="middle" font-size="13">UART 115200 8N1</text>
-        <text x="1120" y="562" text-anchor="middle" font-size="13">OT1 → 丝印 P16</text>
-        <text x="1120" y="584" text-anchor="middle" font-size="13">丝印 P17 → 雷达 RX</text>
+        <text x="1120" y="562" text-anchor="middle" font-size="13">OT1 → 丝印 P25</text>
+        <text x="1120" y="584" text-anchor="middle" font-size="13">丝印 P26 → 雷达 RX</text>
         <text x="1120" y="620" text-anchor="middle" font-size="13">出厂串口输出 ON / OFF</text>
         <text x="1120" y="680" text-anchor="middle" font-size="13">J2：3V3 GND OT1 RX OT2</text>
 
@@ -216,21 +216,21 @@
           <line x1="36" y1="862" x2="72" y2="862" stroke="#455A64" stroke-width="4"/>
           <text x="80" y="866">板子 GND → ES2812 GND</text>
           <line x1="36" y1="888" x2="72" y2="888" stroke="#1565C0" stroke-width="4"/>
-          <text x="80" y="892">丝印 P4 → 470Ω → ES2812 DIN</text>
+          <text x="80" y="892">丝印 P32 → 470Ω → ES2812 DIN</text>
 
           <line x1="520" y1="784" x2="556" y2="784" stroke="#6A1B9A" stroke-width="4"/>
           <text x="564" y="788">板子 3V3 → LD2420-P 3V3</text>
           <line x1="520" y1="810" x2="556" y2="810" stroke="#00897B" stroke-width="4"/>
           <text x="564" y="814">板子 GND → LD2420-P GND</text>
           <line x1="520" y1="836" x2="556" y2="836" stroke="#2E7D32" stroke-width="4"/>
-          <text x="564" y="840">LD2420-P OT1/TX → 丝印 P16</text>
+          <text x="564" y="840">LD2420-P OT1/TX → 丝印 P25</text>
           <line x1="520" y1="862" x2="556" y2="862" stroke="#AD1457" stroke-width="4"/>
-          <text x="564" y="866">丝印 P17 → LD2420-P RX</text>
+          <text x="564" y="866">丝印 P26 → LD2420-P RX</text>
           <line x1="520" y1="888" x2="556" y2="888" stroke="#8D6E00" stroke-width="4"/>
           <text x="564" y="892">LD2420-P OT2 → 丝印 P27</text>
         </g>
         <text x="36" y="930" font-size="13">共地：外部电源地、ESP 地、灯板地、雷达地接在一起。灯板地和雷达地是两根线，颜色分开画。</text>
-        <text x="36" y="952" font-size="13">没有电池。Type-C 线把 5V 和 GND 送进板子，灯板再从 5V 脚取电，雷达从 3V3 取电。</text>
+        <text x="36" y="952" font-size="13">没有电池。外部电源只进 Type-C 插座。灯板从同一侧 5V 脚取电，雷达从同一侧 3V3 取电。</text>
       </svg>
     </div>
 
@@ -243,11 +243,11 @@
         <tr><td>Type-C 线 GND</td><td>板子 Type-C</td><td>电源地，线内已有 GND</td></tr>
         <tr><td>板子 5V 脚</td><td>ES2812 VCC</td><td>灯板 5V</td></tr>
         <tr><td>板子 GND</td><td>ES2812 GND</td><td>灯板地，与板子共地</td></tr>
-        <tr><td>丝印 P4 / GPIO4</td><td>ES2812 DIN，建议串 470Ω</td><td>单线灯数据</td></tr>
+        <tr><td>丝印 P32 / GPIO32</td><td>ES2812 DIN，建议串 470Ω</td><td>单线灯数据，电源这一侧</td></tr>
         <tr><td>板子 3V3</td><td>LD2420-P 3V3</td><td>雷达 3.3V</td></tr>
         <tr><td>板子 GND</td><td>LD2420-P GND</td><td>雷达地，与板子共地</td></tr>
-        <tr><td>LD2420-P OT1 / TX</td><td>丝印 P16 / GPIO16</td><td>雷达串口发送，进 UART2 接收</td></tr>
-        <tr><td>丝印 P17 / GPIO17</td><td>LD2420-P RX</td><td>UART2 发送到雷达</td></tr>
+        <tr><td>LD2420-P OT1 / TX</td><td>丝印 P25 / GPIO25</td><td>雷达串口发送，进 UART2 接收</td></tr>
+        <tr><td>丝印 P26 / GPIO26</td><td>LD2420-P RX</td><td>UART2 发送到雷达</td></tr>
         <tr><td>LD2420-P OT2</td><td>丝印 P27 / GPIO27</td><td>有人时高电平</td></tr>
       </tbody>
     </table>

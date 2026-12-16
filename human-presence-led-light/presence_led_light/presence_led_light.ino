@@ -3,12 +3,14 @@
   板子：NodeMCU ESP-32S，丝印 V1.1 / 101010，芯片 ESP-32S，Type-C。
   Arduino 开发板选 “NodeMCU-32S”。若列表里没有，选 “ESP32 Dev Module”。
 
-  丝印 P4  / GPIO4  -> ES2812 DIN（建议串联 470Ω，不串灯也能亮）
-  丝印 P16 / GPIO16 -> 接 LD2420-P OT1/TX（ESP32 的 UART2 接收）
-  丝印 P17 / GPIO17 -> 接 LD2420-P RX（ESP32 的 UART2 发送）
+  接线都在有 3V3、GND、5V 的那一侧。
+  丝印 P32 / GPIO32 -> ES2812 DIN（建议串联 470Ω，不串灯也能亮）
+  丝印 P25 / GPIO25 -> 接 LD2420-P OT1/TX（ESP32 的 UART2 接收）
+  丝印 P26 / GPIO26 -> 接 LD2420-P RX（ESP32 的 UART2 发送）
   丝印 P27 / GPIO27 -> 接 LD2420-P OT2（有人时为高）
 
-  这些脚可作输出，不是 UART0 的 TX/RX，不是启动脚 P0/P2/P12/P15，也不是只能输入的 P34/P35。
+  P25、P26、P27 是这一侧连续的三个 GPIO。P32 是剩下的安全脚里，和 25–27 最接近的 GPIO。
+  这些脚可作输出或输入，不是 UART0 的 TX/RX，不是启动脚 P0/P2/P12/P15，也不是只能输入的 P34/P35。
 
   亮度：发现人体立即 50%。连续有人超过 5 秒升到 75%，超过 10 秒到最大。
   雷达报无人后开始 5 秒离开计时；5 秒内再次有人则保持原来的有人计时，灯不灭。
@@ -17,9 +19,9 @@
 
 #include <Adafruit_NeoPixel.h>
 
-static const uint8_t LED_PIN = 4;        // 丝印 P4
-static const uint8_t RADAR_RX_PIN = 16;  // 丝印 P16，接雷达 OT1
-static const uint8_t RADAR_TX_PIN = 17;  // 丝印 P17，接雷达 RX
+static const uint8_t LED_PIN = 32;       // 丝印 P32
+static const uint8_t RADAR_RX_PIN = 25;  // 丝印 P25，接雷达 OT1
+static const uint8_t RADAR_TX_PIN = 26;  // 丝印 P26，接雷达 RX
 static const uint8_t RADAR_OT2_PIN = 27; // 丝印 P27，接雷达 OT2
 static const uint16_t LED_COUNT = 16;
 static const uint32_t RADAR_BAUD = 115200;
