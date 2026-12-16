@@ -1,11 +1,14 @@
 /*
   人体存在感应灯
-  板子：NodeMCU ESP8266（Type-C），Arduino 开发板选 “NodeMCU 1.0 (ESP-12E Module)”
+  板子：NodeMCU ESP-32S，丝印 V1.1 / 101010，芯片 ESP-32S，Type-C。
+  Arduino 开发板选 “NodeMCU-32S”。若列表里没有，选 “ESP32 Dev Module”。
 
-  D2 / GPIO4  -> ES2812 DIN（串联 470Ω）
-  D5 / GPIO14 -> 接 LD2420-P OT1/TX（ESP 接收）
-  D6 / GPIO12 -> 接 LD2420-P RX（ESP 发送）
-  D7 / GPIO13 -> 接 LD2420-P OT2（有人时为高）
+  丝印 P4  / GPIO4  -> ES2812 DIN（建议串联 470Ω，不串灯也能亮）
+  丝印 P16 / GPIO16 -> 接 LD2420-P OT1/TX（ESP32 的 UART2 接收）
+  丝印 P17 / GPIO17 -> 接 LD2420-P RX（ESP32 的 UART2 发送）
+  丝印 P27 / GPIO27 -> 接 LD2420-P OT2（有人时为高）
+
+  这些脚可作输出，不是 UART0 的 TX/RX，不是启动脚 P0/P2/P12/P15，也不是只能输入的 P34/P35。
 
   亮度：发现人体立即 50%。连续有人超过 5 秒升到 75%，超过 10 秒到最大。
   雷达报无人后开始 5 秒离开计时；5 秒内再次有人则保持原来的有人计时，灯不灭。
@@ -13,12 +16,11 @@
 */
 
 #include <Adafruit_NeoPixel.h>
-#include <SoftwareSerial.h>
 
-static const uint8_t LED_PIN = 4;       // NodeMCU D2
-static const uint8_t RADAR_RX_PIN = 14; // NodeMCU D5，接雷达 OT1
-static const uint8_t RADAR_TX_PIN = 12; // NodeMCU D6，接雷达 RX
-static const uint8_t RADAR_OT2_PIN = 13;// NodeMCU D7，接雷达 OT2
+static const uint8_t LED_PIN = 4;        // 丝印 P4
+static const uint8_t RADAR_RX_PIN = 16;  // 丝印 P16，接雷达 OT1
+static const uint8_t RADAR_TX_PIN = 17;  // 丝印 P17，接雷达 RX
+static const uint8_t RADAR_OT2_PIN = 27; // 丝印 P27，接雷达 OT2
 static const uint16_t LED_COUNT = 16;
 static const uint32_t RADAR_BAUD = 115200;
 
@@ -34,7 +36,7 @@ static const unsigned long LEAVE_OFF_MS = 5000;
 static const unsigned long UART_STALE_MS = 1500;
 
 Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
-SoftwareSerial radarSerial(RADAR_RX_PIN, RADAR_TX_PIN);
+HardwareSerial radarSerial(2);
 
 enum PresenceSource : uint8_t {
   SOURCE_NONE = 0,
@@ -242,7 +244,7 @@ void showBrightness(uint8_t brightness) {
 
 void setup() {
   pinMode(RADAR_OT2_PIN, INPUT);
-  radarSerial.begin(RADAR_BAUD);
+  radarSerial.begin(RADAR_BAUD, SERIAL_8N1, RADAR_RX_PIN, RADAR_TX_PIN);
   strip.begin();
   strip.setBrightness(0);
   strip.clear();
