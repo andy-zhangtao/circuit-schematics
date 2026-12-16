@@ -1,0 +1,257 @@
+/*
+  人体存在感应灯
+  板子：NodeMCU ESP8266（Type-C），Arduino 开发板选 “NodeMCU 1.0 (ESP-12E Module)”
+
+  D2 / GPIO4  -> ES2812 DIN（串联 470Ω）
+  D5 / GPIO14 -> 接 LD2420-P OT1/TX（ESP 接收）
+  D6 / GPIO12 -> 接 LD2420-P RX（ESP 发送）
+  D7 / GPIO13 -> 接 LD2420-P OT2（有人时为高）
+
+  亮度：发现人体立即 50%。连续有人超过 5 秒升到 75%，超过 10 秒到最大。
+  雷达报无人后开始 5 秒离开计时；5 秒内再次有人则保持原来的有人计时，灯不灭。
+  串口缺一帧不当成离开。只有雷达明确报无人，才开始离开计时。
+*/
+
+#include <Adafruit_NeoPixel.h>
+#include <SoftwareSerial.h>
+
+static const uint8_t LED_PIN = 4;       // NodeMCU D2
+static const uint8_t RADAR_RX_PIN = 14; // NodeMCU D5，接雷达 OT1
+static const uint8_t RADAR_TX_PIN = 12; // NodeMCU D6，接雷达 RX
+static const uint8_t RADAR_OT2_PIN = 13;// NodeMCU D7，接雷达 OT2
+static const uint16_t LED_COUNT = 16;
+static const uint32_t RADAR_BAUD = 115200;
+
+// 8 位亮度：50%、75%、最大。255 * 0.50 = 127.5，取 128；255 * 0.75 = 191.25，取 191。
+static const uint8_t BRIGHTNESS_50 = 128;
+static const uint8_t BRIGHTNESS_75 = 191;
+static const uint8_t BRIGHTNESS_MAX = 255;
+
+static const unsigned long MORE_THAN_5S_MS = 5000;
+static const unsigned long MORE_THAN_10S_MS = 10000;
+static const unsigned long LEAVE_OFF_MS = 5000;
+// 串口超过这么久没有新的完整结果，才改用 OT2 的有人/无人电平。
+static const unsigned long UART_STALE_MS = 1500;
+
+Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
+SoftwareSerial radarSerial(RADAR_RX_PIN, RADAR_TX_PIN);
+
+enum PresenceSource : uint8_t {
+  SOURCE_NONE = 0,
+  SOURCE_UART = 1,
+  SOURCE_OT2 = 2
+};
+
+bool radarPresent = false;
+bool haveRadarReport = false;
+PresenceSource lastSource = SOURCE_NONE;
+unsigned long lastUartReportMs = 0;
+
+bool sessionOn = false;
+unsigned long presenceStartedMs = 0;
+bool leaveTiming = false;
+unsigned long leaveStartedMs = 0;
+
+uint8_t shownBrightness = 0;
+
+char lineBuf[48];
+uint8_t lineLen = 0;
+
+static const uint8_t FRAME_HEADER[4] = {0xF4, 0xF3, 0xF2, 0xF1};
+uint8_t frameBuf[48];
+uint8_t frameLen = 0;
+uint8_t headerMatch = 0;
+bool inFrame = false;
+uint16_t frameNeed = 0;
+
+void applyPresence(bool present, PresenceSource source, unsigned long now) {
+  haveRadarReport = true;
+  lastSource = source;
+  if (source == SOURCE_UART) {
+    lastUartReportMs = now;
+  }
+
+  if (present == radarPresent && haveRadarReport) {
+    // 状态没变。若仍有人，离开计时本来就不该在走；保持有人计时不动。
+    if (present) {
+      leaveTiming = false;
+    }
+    return;
+  }
+
+  radarPresent = present;
+  if (present) {
+    leaveTiming = false;
+    if (!sessionOn) {
+      sessionOn = true;
+      presenceStartedMs = now;
+    }
+    // 5 秒内又报有人：不重开有人计时，亮度按第一次发现人体之后的时间继续。
+  } else if (sessionOn) {
+    leaveTiming = true;
+    leaveStartedMs = now;
+  }
+}
+
+void handleAsciiLine(const char *line, unsigned long now) {
+  if (strcmp(line, "ON") == 0) {
+    applyPresence(true, SOURCE_UART, now);
+  } else if (strcmp(line, "OFF") == 0) {
+    applyPresence(false, SOURCE_UART, now);
+  }
+}
+
+void feedAscii(char c, unsigned long now) {
+  if (c == '\r') {
+    return;
+  }
+  if (c == '\n') {
+    if (lineLen > 0) {
+      lineBuf[lineLen] = '\0';
+      handleAsciiLine(lineBuf, now);
+      lineLen = 0;
+    }
+    return;
+  }
+  if (lineLen + 1 < sizeof(lineBuf)) {
+    lineBuf[lineLen++] = c;
+  } else {
+    lineLen = 0;
+  }
+}
+
+void feedBinary(uint8_t b, unsigned long now) {
+  if (!inFrame) {
+    if (b == FRAME_HEADER[headerMatch]) {
+      headerMatch++;
+      if (headerMatch == 4) {
+        inFrame = true;
+        frameLen = 0;
+        frameNeed = 0;
+        headerMatch = 0;
+      }
+    } else {
+      headerMatch = (b == FRAME_HEADER[0]) ? 1 : 0;
+    }
+    return;
+  }
+
+  if (frameLen < sizeof(frameBuf)) {
+    frameBuf[frameLen++] = b;
+  } else {
+    inFrame = false;
+    frameLen = 0;
+    return;
+  }
+
+  // 头之后：2 字节长度，然后是检测结果在内的数据，再加 4 字节帧尾。
+  if (frameLen == 2) {
+    uint16_t payload = (uint16_t)frameBuf[0] | ((uint16_t)frameBuf[1] << 8);
+    if (payload < 3 || payload > 40) {
+      inFrame = false;
+      frameLen = 0;
+      return;
+    }
+    frameNeed = (uint16_t)(2 + payload + 4);
+  }
+
+  if (frameNeed > 0 && frameLen >= frameNeed) {
+    bool tailOk = frameBuf[frameNeed - 4] == 0xF8 &&
+                  frameBuf[frameNeed - 3] == 0xF7 &&
+                  frameBuf[frameNeed - 2] == 0xF6 &&
+                  frameBuf[frameNeed - 1] == 0xF5;
+    if (tailOk) {
+      uint8_t result = frameBuf[2];
+      if (result == 0x01) {
+        applyPresence(true, SOURCE_UART, now);
+      } else if (result == 0x00) {
+        applyPresence(false, SOURCE_UART, now);
+      }
+    }
+    inFrame = false;
+    frameLen = 0;
+    frameNeed = 0;
+  }
+}
+
+void pollRadar(unsigned long now) {
+  while (radarSerial.available() > 0) {
+    int raw = radarSerial.read();
+    if (raw < 0) {
+      break;
+    }
+    uint8_t b = (uint8_t)raw;
+    feedBinary(b, now);
+    // 二进制帧进行中时，帧内字节不当成 ASCII。帧外的可打印字符仍按行解析。
+    if (!inFrame && headerMatch == 0 && b != 0xF4) {
+      feedAscii((char)b, now);
+    }
+  }
+
+  bool uartFresh = lastSource == SOURCE_UART && (now - lastUartReportMs) < UART_STALE_MS;
+  if (uartFresh) {
+    // 串口还在报：缺字节或两帧之间的空隙保持上一份完整结果，不把空隙当成离开。
+    return;
+  }
+
+  // 还没收到串口，或串口已经停报：用 OT2。高电平有人，低电平无人。
+  // OT2 从高变低视为雷达报无人，这时才开始 5 秒离开计时。
+  bool ot2Present = digitalRead(RADAR_OT2_PIN) == HIGH;
+  if (!haveRadarReport || ot2Present != radarPresent || lastSource != SOURCE_OT2) {
+    if (!haveRadarReport && !ot2Present) {
+      // 上电后 OT2 仍为低，且还没有串口结果：保持灯灭，不把“尚未发现”记成一次离开。
+      return;
+    }
+    applyPresence(ot2Present, SOURCE_OT2, now);
+  }
+}
+
+uint8_t brightnessFor(unsigned long now) {
+  if (!sessionOn) {
+    return 0;
+  }
+  if (leaveTiming && (now - leaveStartedMs) >= LEAVE_OFF_MS) {
+    sessionOn = false;
+    leaveTiming = false;
+    radarPresent = false;
+    return 0;
+  }
+
+  unsigned long heldMs = now - presenceStartedMs;
+  if (heldMs > MORE_THAN_10S_MS) {
+    return BRIGHTNESS_MAX;
+  }
+  if (heldMs > MORE_THAN_5S_MS) {
+    return BRIGHTNESS_75;
+  }
+  return BRIGHTNESS_50;
+}
+
+void showBrightness(uint8_t brightness) {
+  if (brightness == shownBrightness) {
+    return;
+  }
+  shownBrightness = brightness;
+  strip.setBrightness(brightness);
+  uint32_t white = strip.Color(255, 255, 255);
+  for (uint16_t i = 0; i < LED_COUNT; i++) {
+    strip.setPixelColor(i, white);
+  }
+  strip.show();
+}
+
+void setup() {
+  pinMode(RADAR_OT2_PIN, INPUT);
+  radarSerial.begin(RADAR_BAUD);
+  strip.begin();
+  strip.setBrightness(0);
+  strip.clear();
+  strip.show();
+  shownBrightness = 0;
+}
+
+void loop() {
+  unsigned long now = millis();
+  pollRadar(now);
+  showBrightness(brightnessFor(now));
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人体存在感应灯接线图</title>
+  <style>
+    html, body {
+      margin: 0;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      padding: 20px 24px 32px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    p.lead {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .sheet {
+      overflow-x: auto;
+      background: #ffffff;
+    }
+    svg {
+      display: block;
+      min-width: 1480px;
+      background: #ffffff;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #c8c8c8;
+      padding: 6px 10px;
+      text-align: left;
+      background: #ffffff;
+    }
+    th { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>人体存在感应灯接线图</h1>
+    <p class="lead">外部 5V 电源经 Type-C 给 NodeMCU ESP8266（Type-C）供电。灯板从板载 5V 取电，LD2420-P 从板载 3.3V 取电。三处地线颜色不同，电气上共地。图中灯板按用户名称写作 ES2812。</p>
+    <div class="sheet">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 980" width="1480" height="980" role="img" aria-labelledby="wiring-title wiring-desc">
+        <title id="wiring-title">人体存在感应灯接线图</title>
+        <desc id="wiring-desc">外部 Type-C 电源、NodeMCU ESP8266、ES2812 四点阵和 LD2420-P 雷达的电源、地线和信号接线。</desc>
+        <rect x="0" y="0" width="1480" height="980" fill="#ffffff"/>
+
+        <!-- wires first, so labels and modules stay readable -->
+        <!-- 1 supply 5V -->
+        <path d="M250 186 H300" fill="none" stroke="#C62828" stroke-width="4" stroke-linecap="butt"/>
+        <!-- 2 supply GND -->
+        <path d="M250 256 H300" fill="none" stroke="#212121" stroke-width="4" stroke-linecap="butt"/>
+        <!-- 3 LED 5V -->
+        <path d="M700 140 H860" fill="none" stroke="#EF6C00" stroke-width="4" stroke-linecap="butt"/>
+        <!-- 4 LED GND -->
+        <path d="M700 180 H860" fill="none" stroke="#455A64" stroke-width="4" stroke-linecap="butt"/>
+        <!-- 5 LED DIN -->
+        <path d="M700 220 H860" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="butt"/>
+        <!-- 6 radar 3V3 -->
+        <path d="M700 280 H836 V470 H860" fill="none" stroke="#6A1B9A" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+        <!-- 8 radar OT1 to D5, drawn before later routes -->
+        <path d="M700 330 H812 V520 H860" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+        <!-- 9 D6 to radar RX -->
+        <path d="M700 370 H788 V560 H860" fill="none" stroke="#AD1457" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+        <!-- 10 OT2 -->
+        <path d="M700 410 H764 V600 H860" fill="none" stroke="#8D6E00" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+        <!-- 7 radar GND -->
+        <path d="M700 450 H740 V650 H860" fill="none" stroke="#00897B" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+
+        <!-- 470 ohm on DIN. Same net, same blue. -->
+        <rect x="768" y="208" width="36" height="24" fill="#ffffff" stroke="#1565C0" stroke-width="2"/>
+        <text x="786" y="204" text-anchor="middle" font-size="13" fill="#1565C0">470Ω</text>
+
+        <!-- external supply -->
+        <rect x="28" y="78" width="222" height="236" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
+        <text x="128" y="108" text-anchor="middle" font-size="18" font-weight="700">外部电源</text>
+        <text x="128" y="132" text-anchor="middle" font-size="14">5V Type-C 适配器</text>
+        <text x="128" y="152" text-anchor="middle" font-size="13">建议 2A 及以上</text>
+        <circle cx="250" cy="186" r="5" fill="#C62828"/>
+        <text x="44" y="190" font-size="14">5V / VBUS</text>
+        <circle cx="250" cy="256" r="5" fill="#212121"/>
+        <text x="44" y="260" font-size="14">GND</text>
+        <text x="128" y="294" text-anchor="middle" font-size="13">插头插入 ESP Type-C</text>
+
+        <!-- ESP board -->
+        <rect x="300" y="70" width="400" height="560" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
+        <text x="500" y="100" text-anchor="middle" font-size="18" font-weight="700">NodeMCU ESP8266</text>
+        <text x="500" y="122" text-anchor="middle" font-size="14">Type-C 开发板</text>
+        <text x="500" y="144" text-anchor="middle" font-size="13">丝印与 NodeMCU 相同</text>
+
+        <!-- Type-C socket -->
+        <rect x="300" y="204" width="36" height="36" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="344" y="226" font-size="13">Type-C 插座</text>
+        <circle cx="300" cy="186" r="5" fill="#C62828"/>
+        <text x="314" y="178" font-size="13">VBUS</text>
+        <circle cx="300" cy="256" r="5" fill="#212121"/>
+        <text x="314" y="272" font-size="13">GND</text>
+
+        <!-- right pins -->
+        <circle cx="700" cy="140" r="5" fill="#EF6C00"/>
+        <text x="688" y="136" text-anchor="end" font-size="14">VU / 5V</text>
+        <circle cx="700" cy="180" r="5" fill="#455A64"/>
+        <text x="688" y="176" text-anchor="end" font-size="14">G</text>
+        <circle cx="700" cy="220" r="5" fill="#1565C0"/>
+        <text x="688" y="216" text-anchor="end" font-size="14">D2 / GPIO4</text>
+        <circle cx="700" cy="280" r="5" fill="#6A1B9A"/>
+        <text x="688" y="276" text-anchor="end" font-size="14">3V3</text>
+        <circle cx="700" cy="330" r="5" fill="#2E7D32"/>
+        <text x="688" y="326" text-anchor="end" font-size="14">D5 / GPIO14  RX</text>
+        <circle cx="700" cy="370" r="5" fill="#AD1457"/>
+        <text x="688" y="366" text-anchor="end" font-size="14">D6 / GPIO12  TX</text>
+        <circle cx="700" cy="410" r="5" fill="#8D6E00"/>
+        <text x="688" y="406" text-anchor="end" font-size="14">D7 / GPIO13</text>
+        <circle cx="700" cy="450" r="5" fill="#00897B"/>
+        <text x="688" y="446" text-anchor="end" font-size="14">G</text>
+
+        <text x="500" y="500" text-anchor="middle" font-size="13">板上稳压：Type-C 5V → 3.3V</text>
+        <text x="500" y="522" text-anchor="middle" font-size="13">3V3 只供给雷达，不接灯板</text>
+        <text x="500" y="548" text-anchor="middle" font-size="13">未使用：D0 D1 D3 D4 D8 TX RX</text>
+        <text x="500" y="570" text-anchor="middle" font-size="13">启动脚 GPIO0/2/15 空着</text>
+        <text x="500" y="604" text-anchor="middle" font-size="13">USB 串口仍走板载 Type-C</text>
+
+        <!-- LED module -->
+        <rect x="860" y="90" width="400" height="250" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
+        <text x="1120" y="118" text-anchor="middle" font-size="18" font-weight="700">ES2812-4×4 RGB</text>
+        <text x="1120" y="140" text-anchor="middle" font-size="13">4×4 位全彩 LED 驱动模块</text>
+        <text x="1120" y="160" text-anchor="middle" font-size="13">16 颗灯珠，单线数据</text>
+
+        <!-- 4x4 dots, kept clear of the pin labels -->
+        <g>
+          <circle cx="1124" cy="188" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1148" cy="188" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1172" cy="188" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1196" cy="188" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1124" cy="212" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1148" cy="212" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1172" cy="212" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1196" cy="212" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1124" cy="236" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1148" cy="236" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1172" cy="236" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1196" cy="236" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1124" cy="260" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1148" cy="260" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1172" cy="260" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+          <circle cx="1196" cy="260" r="8" fill="#f4c7c3" stroke="#8a8a8a"/>
+        </g>
+        <text x="1160" y="286" text-anchor="middle" font-size="12">灯珠示意</text>
+
+        <circle cx="860" cy="140" r="5" fill="#EF6C00"/>
+        <text x="874" y="144" font-size="14">VCC  5V</text>
+        <circle cx="860" cy="180" r="5" fill="#455A64"/>
+        <text x="874" y="184" font-size="14">GND</text>
+        <circle cx="860" cy="220" r="5" fill="#1565C0"/>
+        <text x="874" y="224" font-size="14">DIN 数据入</text>
+        <circle cx="860" cy="268" r="5" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+        <text x="874" y="272" font-size="14">DOUT 悬空不接</text>
+        <text x="1060" y="318" text-anchor="middle" font-size="13">供电 5V，不要接到 3.3V</text>
+
+        <!-- radar -->
+        <rect x="860" y="430" width="400" height="280" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" rx="4"/>
+        <text x="1120" y="458" text-anchor="middle" font-size="18" font-weight="700">LD2420-P</text>
+        <text x="1120" y="480" text-anchor="middle" font-size="14">24G 毫米波人体雷达</text>
+        <text x="1120" y="500" text-anchor="middle" font-size="13">只接 3.3V，禁止接 5V</text>
+
+        <circle cx="860" cy="470" r="5" fill="#6A1B9A"/>
+        <text x="874" y="466" font-size="14">3V3</text>
+        <circle cx="860" cy="520" r="5" fill="#2E7D32"/>
+        <text x="874" y="516" font-size="14">OT1 / TX</text>
+        <circle cx="860" cy="560" r="5" fill="#AD1457"/>
+        <text x="874" y="556" font-size="14">RX</text>
+        <circle cx="860" cy="600" r="5" fill="#8D6E00"/>
+        <text x="874" y="596" font-size="14">OT2 有人=高</text>
+        <circle cx="860" cy="650" r="5" fill="#00897B"/>
+        <text x="874" y="654" font-size="14">GND</text>
+
+        <text x="1120" y="540" text-anchor="middle" font-size="13">UART 115200 8N1</text>
+        <text x="1120" y="562" text-anchor="middle" font-size="13">OT1 → ESP D5</text>
+        <text x="1120" y="584" text-anchor="middle" font-size="13">ESP D6 → 雷达 RX</text>
+        <text x="1120" y="620" text-anchor="middle" font-size="13">出厂串口输出 ON / OFF</text>
+        <text x="1120" y="680" text-anchor="middle" font-size="13">J2：3V3 GND OT1 RX OT2</text>
+
+        <!-- wire labels placed in gaps, not on strokes -->
+        <text x="275" y="178" text-anchor="middle" font-size="12" fill="#C62828">5V</text>
+        <text x="275" y="248" text-anchor="middle" font-size="12" fill="#212121">GND</text>
+        <text x="780" y="132" text-anchor="middle" font-size="12" fill="#EF6C00">灯板 5V</text>
+        <text x="780" y="172" text-anchor="middle" font-size="12" fill="#455A64">灯板地</text>
+        <text x="716" y="214" font-size="12" fill="#1565C0">DIN</text>
+        <text x="716" y="274" font-size="12" fill="#6A1B9A">雷达 3V3</text>
+        <text x="716" y="324" font-size="12" fill="#2E7D32">雷达 OT1</text>
+        <text x="716" y="364" font-size="12" fill="#AD1457">雷达 RX</text>
+        <text x="716" y="404" font-size="12" fill="#8D6E00">雷达 OT2</text>
+        <text x="716" y="444" font-size="12" fill="#00897B">雷达地</text>
+
+        <!-- legend -->
+        <text x="36" y="760" font-size="16" font-weight="700">线色（每根线一种颜色）</text>
+        <g font-size="13">
+          <line x1="36" y1="784" x2="72" y2="784" stroke="#C62828" stroke-width="4"/>
+          <text x="80" y="788">外部电源 5V → ESP Type-C VBUS</text>
+          <line x1="36" y1="810" x2="72" y2="810" stroke="#212121" stroke-width="4"/>
+          <text x="80" y="814">外部电源 GND → ESP Type-C GND</text>
+          <line x1="36" y1="836" x2="72" y2="836" stroke="#EF6C00" stroke-width="4"/>
+          <text x="80" y="840">ESP VU/5V → ES2812 VCC</text>
+          <line x1="36" y1="862" x2="72" y2="862" stroke="#455A64" stroke-width="4"/>
+          <text x="80" y="866">ESP G → ES2812 GND</text>
+          <line x1="36" y1="888" x2="72" y2="888" stroke="#1565C0" stroke-width="4"/>
+          <text x="80" y="892">ESP D2 → 470Ω → ES2812 DIN</text>
+
+          <line x1="520" y1="784" x2="556" y2="784" stroke="#6A1B9A" stroke-width="4"/>
+          <text x="564" y="788">ESP 3V3 → LD2420-P 3V3</text>
+          <line x1="520" y1="810" x2="556" y2="810" stroke="#00897B" stroke-width="4"/>
+          <text x="564" y="814">ESP G → LD2420-P GND</text>
+          <line x1="520" y1="836" x2="556" y2="836" stroke="#2E7D32" stroke-width="4"/>
+          <text x="564" y="840">LD2420-P OT1/TX → ESP D5</text>
+          <line x1="520" y1="862" x2="556" y2="862" stroke="#AD1457" stroke-width="4"/>
+          <text x="564" y="866">ESP D6 → LD2420-P RX</text>
+          <line x1="520" y1="888" x2="556" y2="888" stroke="#8D6E00" stroke-width="4"/>
+          <text x="564" y="892">LD2420-P OT2 → ESP D7</text>
+        </g>
+        <text x="36" y="930" font-size="13">共地：外部电源地、ESP 地、灯板地、雷达地接在一起。灯板地和雷达地是两根线，颜色分开画。</text>
+        <text x="36" y="952" font-size="13">没有电池。电源只从 Type-C 进入 ESP，再由 ESP 的 VU 和 3V3 分给灯板和雷达。</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>从</th><th>到</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>外部电源 5V</td><td>ESP Type-C VBUS</td><td>整机供电</td></tr>
+        <tr><td>外部电源 GND</td><td>ESP Type-C GND</td><td>电源地</td></tr>
+        <tr><td>ESP VU / 5V</td><td>ES2812 VCC</td><td>灯板 5V</td></tr>
+        <tr><td>ESP G</td><td>ES2812 GND</td><td>灯板地，与 ESP 共地</td></tr>
+        <tr><td>ESP D2 / GPIO4</td><td>ES2812 DIN，串联 470Ω</td><td>单线灯数据</td></tr>
+        <tr><td>ESP 3V3</td><td>LD2420-P 3V3</td><td>雷达 3.3V</td></tr>
+        <tr><td>ESP G</td><td>LD2420-P GND</td><td>雷达地，与 ESP 共地</td></tr>
+        <tr><td>LD2420-P OT1 / TX</td><td>ESP D5 / GPIO14</td><td>雷达串口发送</td></tr>
+        <tr><td>ESP D6 / GPIO12</td><td>LD2420-P RX</td><td>雷达串口接收</td></tr>
+        <tr><td>LD2420-P OT2</td><td>ESP D7 / GPIO13</td><td>有人时高电平</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
