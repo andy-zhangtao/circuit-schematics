@@ -12,7 +12,8 @@
   P25、P26、P27 是这一侧连续的三个 GPIO。P32 是剩下的安全脚里，和 25–27 最接近的 GPIO。
   这些脚可作输出或输入，不是 UART0 的 TX/RX，不是启动脚 P0/P2/P12/P15，也不是只能输入的 P34/P35。
 
-  亮度：发现人体立即 50%。连续有人超过 5 秒升到 75%，超过 10 秒到最大。
+  颜色和亮度：刚发现人体为红色、50%。连续有人超过 5 秒为橙色、75%。
+  超过 10 秒为白色、100%。颜色通道用满值，阶段亮度由 setBrightness 控制。
   雷达报无人后开始 5 秒离开计时；5 秒内再次有人则保持原来的有人计时，灯不灭。
   串口缺一帧不当成离开。只有雷达明确报无人，才开始离开计时。
 */
@@ -30,6 +31,17 @@ static const uint32_t RADAR_BAUD = 115200;
 static const uint8_t BRIGHTNESS_50 = 128;
 static const uint8_t BRIGHTNESS_75 = 191;
 static const uint8_t BRIGHTNESS_MAX = 255;
+
+// 满通道颜色。橙色取 (255, 128, 0)，在 WS2812 上偏橙，不是黄。
+static const uint8_t COLOR_RED_R = 255;
+static const uint8_t COLOR_RED_G = 0;
+static const uint8_t COLOR_RED_B = 0;
+static const uint8_t COLOR_ORANGE_R = 255;
+static const uint8_t COLOR_ORANGE_G = 128;
+static const uint8_t COLOR_ORANGE_B = 0;
+static const uint8_t COLOR_WHITE_R = 255;
+static const uint8_t COLOR_WHITE_G = 255;
+static const uint8_t COLOR_WHITE_B = 255;
 
 static const unsigned long MORE_THAN_5S_MS = 5000;
 static const unsigned long MORE_THAN_10S_MS = 10000;
@@ -56,7 +68,14 @@ unsigned long presenceStartedMs = 0;
 bool leaveTiming = false;
 unsigned long leaveStartedMs = 0;
 
-uint8_t shownBrightness = 0;
+struct LightStage {
+  uint8_t brightness;
+  uint8_t red;
+  uint8_t green;
+  uint8_t blue;
+};
+
+LightStage shownStage = {0, 0, 0, 0};
 
 char lineBuf[48];
 uint8_t lineLen = 0;
@@ -90,7 +109,7 @@ void applyPresence(bool present, PresenceSource source, unsigned long now) {
       sessionOn = true;
       presenceStartedMs = now;
     }
-    // 5 秒内又报有人：不重开有人计时，亮度按第一次发现人体之后的时间继续。
+    // 5 秒内又报有人：不重开有人计时，颜色和亮度按第一次发现人体之后的时间继续。
   } else if (sessionOn) {
     leaveTiming = true;
     leaveStartedMs = now;
@@ -210,36 +229,56 @@ void pollRadar(unsigned long now) {
   }
 }
 
-uint8_t brightnessFor(unsigned long now) {
+LightStage stageFor(unsigned long now) {
+  LightStage stage = {0, 0, 0, 0};
   if (!sessionOn) {
-    return 0;
+    return stage;
   }
   if (leaveTiming && (now - leaveStartedMs) >= LEAVE_OFF_MS) {
     sessionOn = false;
     leaveTiming = false;
     radarPresent = false;
-    return 0;
+    return stage;
   }
 
   unsigned long heldMs = now - presenceStartedMs;
   if (heldMs > MORE_THAN_10S_MS) {
-    return BRIGHTNESS_MAX;
+    stage.brightness = BRIGHTNESS_MAX;
+    stage.red = COLOR_WHITE_R;
+    stage.green = COLOR_WHITE_G;
+    stage.blue = COLOR_WHITE_B;
+    return stage;
   }
   if (heldMs > MORE_THAN_5S_MS) {
-    return BRIGHTNESS_75;
+    stage.brightness = BRIGHTNESS_75;
+    stage.red = COLOR_ORANGE_R;
+    stage.green = COLOR_ORANGE_G;
+    stage.blue = COLOR_ORANGE_B;
+    return stage;
   }
-  return BRIGHTNESS_50;
+  stage.brightness = BRIGHTNESS_50;
+  stage.red = COLOR_RED_R;
+  stage.green = COLOR_RED_G;
+  stage.blue = COLOR_RED_B;
+  return stage;
 }
 
-void showBrightness(uint8_t brightness) {
-  if (brightness == shownBrightness) {
+bool sameStage(const LightStage &left, const LightStage &right) {
+  return left.brightness == right.brightness &&
+         left.red == right.red &&
+         left.green == right.green &&
+         left.blue == right.blue;
+}
+
+void showStage(const LightStage &stage) {
+  if (sameStage(stage, shownStage)) {
     return;
   }
-  shownBrightness = brightness;
-  strip.setBrightness(brightness);
-  uint32_t white = strip.Color(255, 255, 255);
+  shownStage = stage;
+  strip.setBrightness(stage.brightness);
+  uint32_t color = strip.Color(stage.red, stage.green, stage.blue);
   for (uint16_t i = 0; i < LED_COUNT; i++) {
-    strip.setPixelColor(i, white);
+    strip.setPixelColor(i, color);
   }
   strip.show();
 }
@@ -251,11 +290,11 @@ void setup() {
   strip.setBrightness(0);
   strip.clear();
   strip.show();
-  shownBrightness = 0;
+  shownStage = {0, 0, 0, 0};
 }
 
 void loop() {
   unsigned long now = millis();
   pollRadar(now);
-  showBrightness(brightnessFor(now));
+  showStage(stageFor(now));
 }
