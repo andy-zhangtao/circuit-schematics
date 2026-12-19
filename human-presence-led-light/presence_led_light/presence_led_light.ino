@@ -12,6 +12,8 @@
   省电：空闲时 ESP32 deep sleep，每 3 秒醒来扫一次存在。
   有人时保持清醒，跑红@50% / 橙@75% / 白@100% 阶段；
   无人满 5 秒灭灯后回到 3 秒 deep-sleep 扫描。
+  连续点亮满 60 秒后全灭，回到 3 秒 deep-sleep 扫描；
+  再次发现有人时从红@50% 重新开始。
   无白天时段门控，无串口设时。
 
   当前接线雷达常供电。若要进一步省电，需另加 GPIO 开关雷达 VCC（本固件不改接线）。
@@ -46,6 +48,7 @@ static const uint8_t COLOR_WHITE_B = 255;
 static const unsigned long MORE_THAN_5S_MS = 5000;
 static const unsigned long MORE_THAN_10S_MS = 10000;
 static const unsigned long LEAVE_OFF_MS = 5000;
+static const unsigned long LIGHT_CYCLE_ON_MS = 60000;
 // 串口超过这么久没有新的完整结果，才改用 OT2 的有人/无人电平。
 static const unsigned long UART_STALE_MS = 1500;
 
@@ -342,6 +345,12 @@ void setup() {
 void loop() {
   unsigned long now = millis();
   pollRadar(now);
+
+  // 连续点亮满 60 秒：灭灯回到 3 秒 deep-sleep 扫描，下次发现有人从红@50% 重新开始。
+  if (sessionOn && (now - presenceStartedMs) >= LIGHT_CYCLE_ON_MS) {
+    Serial.println(F("60s lighting cycle done: rest via deep sleep scan"));
+    enterDeepSleepScan();
+  }
 
   LightStage stage = stageFor(now);
   showStage(stage);
