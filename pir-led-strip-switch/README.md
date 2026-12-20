@@ -9,7 +9,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `schematic.svg` | 电路原理图（5 个功能区块，可读矢量图） |
-| `bom.csv` | 贴片 BOM（位号、参数、建议封装与备注；LCSC 生产料号见 `pcb/production/bom/`） |
+| `bom.csv` | 贴片 BOM（位号、参数、建议封装与备注；LCSC 生产料号见 `pcb/production/bom/`，嘉立创 SMT 标准模板见 `pcb/production/jlc/`） |
 | `pcb/README.md` | PCB 板卡规格、布局、DRC 验证与生产文件说明 |
 | `pcb/production/` | Gerber、钻孔、生产 BOM 与 CPL 坐标文件（嘉立创EDA专业版导出） |
 | `simulation/ltspice/pir_led_switch_ltspice.zip` | 可直接导入嘉立创EDA专业版的 LTspice 仿真工程包 |

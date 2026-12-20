@@ -39,6 +39,7 @@
 - **PCB DRC**：`eda.pcb_Drc.check(true,true,true)` 严格检查返回 0 违规（含连通性、间距、板框/槽孔间距、铺铜重建后检查）；PCB 文档已保存。
 - **仿真复验**：沿用 `../simulation/README.md` 记录的嘉立创EDA专业版在线 NGspice 8s 瞬态仿真结果（LED 点亮区间 0.204–1.201 s、4.756–5.201 s、6.204–7.201 s；亮环境 1.75–4.751 s 屏蔽 PIR；回差约 0.225/0.262 mA）。本次导出前再次核对生产网表与仿真网表拓扑/参数一致；生产板比仿真测试台多出的 C2–C5 去耦、CC 下拉、PTC、TVS 属未参与逻辑仿真的外围保护/去耦件。
 - **导出校验**：Gerber 压缩包通过 `unzip -t`（14 个文件）；钻孔文件含 33×Ø0.3048 mm 过孔、4×0.8 mm 金属化槽孔（J1）、2×Ø0.6 mm NPTH（J1）、3×Ø1.0 mm NPTH（J3）、4×Ø2.2 mm NPTH 安装孔；BOM 17 行合计 24 个位号；CPL 24 行全部在板内、顶层（J1 旋转 270°，其余 0°）、单位 mm。
+- **嘉立创标准模板校验**：`production/jlc/pir_led_switch_bom_jlc.csv` 为 17 行、合计 24 个位号，全部 LCSC 料号匹配 `C\d+`；`pir_led_switch_cpl_jlc.csv` 为 24 行，位号与 BOM 展开集合完全一致，坐标已去除 `mm` 且均在 40.64 × 35.56 mm 板框内，`Layer` 全为 `Top`，`Rotation` 仅 J1 为 270°。
 
 ## 生产文件
 
@@ -50,12 +51,15 @@ production/
 │   ├── Drill_PTH_Through.DRL            # 金属化孔（含 33 过孔 + J1 4 个金属化槽孔）
 │   ├── Drill_PTH_Through_Via.DRL        # 过孔钻孔文件
 │   └── Drill_NPTH_Through.DRL           # 非金属化孔（J1/J3 定位孔 + 4 个 M2 安装孔）
+├── jlc/
+│   ├── pir_led_switch_bom_jlc.csv       # 嘉立创 SMT 标准 BOM 模板（Comment, Designator, Footprint, LCSC Part #, Quantity）
+│   └── pir_led_switch_cpl_jlc.csv       # 嘉立创 SMT 标准 CPL 模板（Designator, Mid X, Mid Y, Layer, Rotation；坐标单位 mm）
 ├── bom/
-│   ├── pir_led_switch_bom.xlsx          # 嘉立创EDA导出 BOM（推荐给 SMT 下单）
+│   ├── pir_led_switch_bom.xlsx          # 嘉立创EDA导出 BOM（溯源用）
 │   ├── pir_led_switch_bom.csv           # 由官方导出转换的 UTF-8 逗号分隔版本
 │   └── pir_led_switch_bom_lceda_utf16.tsv # 嘉立创EDA原始导出（UTF-16LE、Tab 分隔）
 └── cpl/
-    ├── pir_led_switch_cpl.xlsx          # 嘉立创EDA导出坐标文件（mm）
+    ├── pir_led_switch_cpl.xlsx          # 嘉立创EDA导出坐标文件（mm，溯源用）
     ├── pir_led_switch_cpl.csv           # 由官方导出转换的 UTF-8 逗号分隔版本
     └── pir_led_switch_cpl_lceda_utf16.tsv # 嘉立创EDA原始导出（UTF-16LE、Tab 分隔）
 ```
@@ -63,8 +67,8 @@ production/
 ### 制板/贴片注意事项
 
 1. **Gerber 下单**：直接上传 `production/gerber/pir_led_switch_gerber.zip`，2 层、1.6 mm、1 oz 铜、无阻抗要求、绿色阻焊/白色丝印即可。
-2. **SMT 贴片**：BOM 使用 `pir_led_switch_bom.xlsx`（或转换后的 CSV），CPL 使用 `pir_led_switch_cpl.xlsx`（mm）。所有器件均为顶层，单面贴片。
-3. **J1 的 CPL 字段**：J1 封装含 4 个金属化外壳槽孔与 2 个 NPTH 定位孔，因此嘉立创EDA导出的 `SMD` 字段标为 `No`；J1 本体为贴片 USB-C 座（型号 `TYPE-C-31-M-12`）。若 SMT 系统据此按插件处理，可选手工焊接/波峰焊，或在下单前与审核确认按 SMD 贴装。
+2. **SMT 贴片**：嘉立创 PCBA/SMT 下单直接上传 `production/jlc/pir_led_switch_bom_jlc.csv` 与 `production/jlc/pir_led_switch_cpl_jlc.csv`；系统按 `LCSC Part #` 匹配料号并按坐标贴装。标准模板共 17 行 BOM（合计 24 个位号）与 24 行 CPL，已完成换算与一致性校验：CPL 坐标去掉 `mm` 后缀、单位 mm（板内 X 5.232–36.830、Y 4.572–31.496），`Layer` 统一 `Top`，`Rotation` 仅 J1 为 270°、其余 0°。`bom/`、`cpl/` 下的官方导出留作溯源，**不要和标准模板重复上传**。下单时仍应在页面核对物料匹配、库存/价格、贴片预览和极性方向。
+3. **J1 的插件风险**：官方导出中 J1 的 `SMD` 字段为 `No`；标准模板虽已去掉该列，但不会改变 J1 的物理封装——J1 含 4 个金属化外壳槽孔与 2 个 NPTH 定位孔，嘉立创审单时仍可能按“含插件焊盘/需人工确认”处理。若系统不接受 J1 走标准 SMT，可让嘉立创审核确认，或从 BOM/CPL 中排除 J1 后手工焊接该座。J2、J3 虽然也有 NPTH 定位孔，但信号焊盘为 SMD，风险低于 J1。
 4. **不贴片器件**：HC-SR501 PIR 模块不采购、不贴片，由用户插到 J3；J3 丝印已标注 `5V / OUT / GND`，插接前仍请核对模块批次引脚丝印。
 5. **极性/方向**：C1 为 470µF 贴片电解，注意极性；D1 阴极接 +5V；Q1 为 AO3400A 低边 NMOS；J2 pin2 为 `LED_RET`，不是 GND，不能接外壳。
 6. **电流限制**：AO3400A 方案建议灯条总电流 ≤1.5 A；若使用更大电流灯条，请按主目录 README 更换 Q1 并重新评估走线/散热。
