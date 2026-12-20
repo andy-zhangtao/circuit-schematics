@@ -1,0 +1,25 @@
+Designator,Quantity,Value,Description,Suggested MPN,Package,Notes
+J1,1,USB-C 5V IN,USB-C power-only receptacle,USB-C 16P/6P SMD,USB-C SMD,Only power; D+/D- NC; CC1/CC2 need 5.1k pulldowns
+R1,1,5.1k,Resistor 1%,,0805,CC1 pulldown
+R2,1,5.1k,Resistor 1%,,0805,CC2 pulldown
+F1,1,2A PTC,Resettable fuse hold 2A,,1812,Voltage rating >= 6V
+D1,1,SMF5.0A,Unidirectional TVS 5V,SMF5.0A,SOD-123FL,Cathode to +5V; anode to GND
+C2,1,100nF/16V,MLCC X7R,,0805,Input decoupling
+C1,1,470uF/10V,Aluminum electrolytic SMD polarized,,SMD electrolytic,Place near J2; observe polarity
+Q2,1,SMD phototransistor,2-pin NPN phototransistor,PT19-21C/L41/TR8 or equivalent,SMD 2-pin,Collector to LIGHT; emitter to GND
+R3,1,10k,Resistor 1%,,0805,LIGHT pull-up to +5V
+RP1,1,100k,Trimmer potentiometer 3-pin SMD,,SMD 3-pin,Wiper to THRESH; ends across +5V/GND
+R4,1,100k,Resistor 1%,,0805,PIR_REF divider top
+R5,1,100k,Resistor 1%,,0805,PIR_REF divider bottom
+J3,1,1x3 2.54mm SMD female header,PIR module socket,,1x3 SMD female 2.54mm,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501
+C5,1,100nF/16V,MLCC X7R,,0805,PIR VCC decoupling
+U1,1,LM393DR,Dual differential comparator open-collector,LM393DR,SOIC-8,Pin8 +5V; pin4 GND
+R6,1,100k,Resistor 1%,,0805,Hysteresis LIGHT-Ctrl (approx 0.45V)
+R7,1,100k,Resistor 1%,,0805,CTRL pull-up to +5V
+C6,1,100nF/16V,MLCC X7R,,0805,CTRL noise filter
+C3,1,10uF/16V,MLCC X5R/X7R,,0805,U1 supply decoupling
+C4,1,100nF/16V,MLCC X7R,,0805,U1 supply decoupling
+R8,1,100 ohm,Resistor 1%,,0805,Gate series resistor
+R9,1,1M,Resistor 1%,,0805,Gate pull-down to GND
+Q1,1,AO3400A,N-channel logic-level MOSFET,AO3400A,SOT-23,Pin1 G; pin2 S; pin3 D; use AOD4184 (TO-252) if strip >1.5A
+J2,1,2P output >=2A,Pluggable terminal block or JST-XH 2P SMD,,SMD 3.81/5.08mm or JST-XH 2P SMD,Pin1 +5V; pin2 LED_RET (strip negative)
