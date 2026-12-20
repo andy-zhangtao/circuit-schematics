@@ -1,0 +1,25 @@
+﻿Designator,Device,Footprint,Mid X,Mid Y,Ref X,Ref Y,Pad X,Pad Y,Pins,Layer,Rotation,SMD,Comment,Value,Type,Supplier,Datasheet
+C1,RYHV10V470UF6*7,CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD-1,18.796mm,4.572mm,18.796mm,4.572mm,16.126mm,4.572mm,2,T,0,Yes,470uF,470uF,聚合物,LCSC,https://item.szlcsc.com/datasheet/RYHV10V470UF6*7/51295549.html
+C2,CC0805KRX7R9BB104,C0805,13.97mm,24.638mm,13.97mm,24.638mm,12.97mm,24.638mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+C3,CL21A106KAYNNNE_C15850,C0805,23.876mm,26.924mm,23.876mm,26.924mm,22.876mm,26.924mm,2,T,0,Yes,10uF,10uF,,LCSC,https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html
+C4,CC0805KRX7R9BB104,C0805,28.448mm,26.416mm,28.448mm,26.416mm,27.448mm,26.416mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+C5,CC0805KRX7R9BB104,C0805,36.83mm,26.924mm,36.83mm,26.924mm,35.83mm,26.924mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+C6,CC0805KRX7R9BB104,C0805,30.48mm,15.748mm,30.48mm,15.748mm,29.48mm,15.748mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0805KRX7R9BB104/50686.html
+D1,SMF5.0A,SOD-123FL_L2.8-W1.7-LS3.6-RD,13.97mm,27.178mm,13.97mm,27.178mm,12.385mm,27.178mm,2,T,0,Yes,SMF5.0A,,TVS,LCSC,https://item.szlcsc.com/datasheet/SMF5.0A/3402139.html
+F1,SMD1812P200TF16,F1812,13.97mm,30.734mm,13.97mm,30.734mm,12.117mm,30.734mm,2,T,0,Yes,SMD1812P200TF16,,,LCSC,https://item.szlcsc.com/datasheet/SMD1812P200TF16/21524.html
+J1,TYPE-C-31-M-12,USB-C_SMD-TYPE-C-31-M-12_1,5.232mm,28.448mm,5.232mm,28.448mm,6.938mm,24.123mm,16,T,270,No,TYPE-C-31-M-12,,,LCSC,https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html
+J2,BX-XH2.54-2PLT,CONN-SMD_2P-P2.50_BX-XH2.54-2PLT,34.798mm,5.588mm,34.798mm,5.588mm,33.548mm,7.463mm,4,T,0,Yes,BX-XH2.54-2PLT,,,LCSC,https://item.szlcsc.com/datasheet/BX-XH2.54-2PLT/19218282.html
+J3,M20-7860346,HDR-SMD_3P-P2.54-V-F_M20-7860346,30.988mm,31.496mm,30.988mm,31.496mm,28.448mm,33.146mm,3,T,0,Yes,M20-7860346,,,LCSC,https://item.szlcsc.com/datasheet/M20-7860346/7167395.html
+Q1,AO3400A_C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,25.908mm,8.128mm,25.908mm,8.128mm,26.908mm,7.178mm,3,T,0,Yes,AO3400A,,N沟道,LCSC,https://item.szlcsc.com/datasheet/AO3400A/21629.html
+Q2,PT19-21C/L41/TR8,SENSOR-SMD_L1.6-W0.8-C131276,12.192mm,18.288mm,12.192mm,18.288mm,11.341mm,18.288mm,2,T,0,Yes,PT19-21C/L41/TR8,,,LCSC,https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/PT19-21C-L41-TR8.pdf
+R1,RMC08055.1K1%N,R0805,19.304mm,25.4mm,19.304mm,25.4mm,18.304mm,25.4mm,2,T,0,Yes,5.1kΩ,5.1kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/RMC08055.1K1%2525N/259188.html
+R2,RMC08055.1K1%N,R0805,19.304mm,22.86mm,19.304mm,22.86mm,18.304mm,22.86mm,2,T,0,Yes,5.1kΩ,5.1kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/RMC08055.1K1%2525N/259188.html
+R3,0805W8F1002T5E_C17414,R0805,16.51mm,19.304mm,16.51mm,19.304mm,15.51mm,19.304mm,2,T,0,Yes,10kΩ,10kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+R4,0805W8F1003T5E,R0805,36.322mm,23.368mm,36.322mm,23.368mm,35.322mm,23.368mm,2,T,0,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+R5,0805W8F1003T5E,R0805,36.322mm,20.32mm,36.322mm,20.32mm,35.322mm,20.32mm,2,T,0,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+R6,0805W8F1003T5E,R0805,20.32mm,17.272mm,20.32mm,17.272mm,19.32mm,17.272mm,2,T,0,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+R7,0805W8F1003T5E,R0805,30.48mm,18.796mm,30.48mm,18.796mm,29.48mm,18.796mm,2,T,0,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1003T5E/160838.html
+R8,0805W8F1000T5E_C146168,R0805,23.876mm,14.224mm,23.876mm,14.224mm,22.876mm,14.224mm,2,T,0,Yes,100Ω,100Ω,厚膜电阻,LCSC,
+R9,0805W8F1004T5E,R0805,27.178mm,11.43mm,27.178mm,11.43mm,26.178mm,11.43mm,2,T,0,Yes,1MΩ,1MΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0805W8F1004T5E/18202.html
+RP1,3314J-1-104E,RES-ADJ-SMD_3P-L4.5-W4.5-P2.30-BL-FS,16.51mm,13.208mm,16.51mm,13.208mm,14.51mm,12.058mm,3,T,0,Yes,100kΩ,100kΩ,,LCSC,https://item.szlcsc.com/datasheet/3314J-1-104E/52297.html
+U1,MCP6547-E/SN,SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL,25.4mm,19.812mm,25.4mm,19.812mm,23.495mm,17.107mm,8,T,0,Yes,MCP6547-E/SN,,,LCSC,https://atta.szlcsc.com/upload/public/pdf/source/20140510/1457707063250.pdf

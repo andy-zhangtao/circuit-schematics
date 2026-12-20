@@ -9,8 +9,10 @@
 | 文件 | 说明 |
 | --- | --- |
 | `schematic.svg` | 电路原理图（5 个功能区块，可读矢量图） |
-| `bom.csv` | 贴片 BOM（位号、参数、建议封装与备注） |
-| `simulation/ltspice/pir_led_switch_ltspice.zip` | 可导入嘉立创EDA专业版的 LTspice 仿真工程包 |
+| `bom.csv` | 贴片 BOM（位号、参数、建议封装与备注；LCSC 生产料号见 `pcb/production/bom/`） |
+| `pcb/README.md` | PCB 板卡规格、布局、DRC 验证与生产文件说明 |
+| `pcb/production/` | Gerber、钻孔、生产 BOM 与 CPL 坐标文件（嘉立创EDA专业版导出） |
+| `simulation/ltspice/pir_led_switch_ltspice.zip` | 可直接导入嘉立创EDA专业版的 LTspice 仿真工程包 |
 | `simulation/README.md` | 仿真导入步骤、模型绑定、嘉立创EDA在线 NGspice 验证结果与波形说明 |
 | `simulation/waveforms.svg` | 嘉立创EDA在线 NGspice 实测波形（已验证逻辑与回差） |
 | `README.md` | 本文：需求、实现点、网表、使用说明、成本估算 |
@@ -26,7 +28,7 @@
    - 板上器件全部选择 SMD 封装，尽量使用嘉立创基础库/商城现有器件，由嘉立创贴片；
    - PIR 模块不在嘉立创 SMT 贴片库中，板上用 **1×3 SMD 排母**插接，自己购买 HC-SR501 插上即可；
    - 输出用 2P 插拔式接线端子或 JST-XH 2P 座（额定 ≥2A），接线后直接使用。
-7. **目标板型**：2 层 1.6mm FR-4，尺寸约 40×35mm（待 PCB 布局确定），板边或四角预留安装孔。
+7. **目标板型**：2 层 1.6mm FR-4，实际尺寸 40.64×35.56mm，四角 R1.52mm 圆角，预留 4×Ø2.2mm（M2）安装孔，详见 `pcb/README.md`。
 
 ## 工作逻辑
 
@@ -130,13 +132,13 @@ U1B：`PIR_OUT`（pin5，+）vs `PIR_REF`（pin6，−），输出 pin7 = `CTRL`
 | `CTRL` | U1.1(OUT A), U1.7(OUT B), R6.2, R7.2, C6.1, R8.1 |
 | `GATE` | R8.2, R9.1, Q1.G(pin1) |
 | `LED_RET` | J2.2, Q1.D(pin3) |
-| 未连接 | J1.D+, J1.D−, J1.SHIELD（仅取电） |
+| 未连接 | J1.D+、J1.D−（仅取电）；J1 外壳焊盘 1–4 与 J2 机械焊盘 3/4 接 GND |
 
 ## BOM 与嘉立创贴片说明
 
 见 `bom.csv`。要点：
 
-- 板上 24 个位号全部选 SMD；优先嘉立创基础库料号（电阻/电容/三极管/AO3400A 等常见件），具体料号与库存下单前在嘉立创商城核对并填入 C 编号。
+- 板上 24 个位号全部选 SMD；生产 BOM（`pcb/production/bom/`）已按嘉立创商城器件库填写 LCSC C 编号，下单前仍请核对实时库存与价格。
 - **U1 MCP6547** 为轨到轨输入开漏双比较器，与 LM393 引脚兼容；下单时确认嘉立创商城库存，缺货可选同为轨到轨输入开漏的 TLV3702（SOIC-8，引脚兼容）等替代。
 - **Q2 光敏三极管、RP1 微调电位器、J2 插拔端子/座、J3 SMD 排母**可能是扩展库器件，会产生扩展料费；若库存不足可选择电气参数兼容的替代料，但需确认封装和极性。
 - **PIR 模块（HC-SR501）不贴片**：它不在嘉立创 SMT 贴片库；用户自行购买，插到板上 J3 排母。HC-SR501 为 5V 供电、输出高约 3.3V、延时约 5s–300s 可调（板上电位器），支持 H 可重复触发。
@@ -168,7 +170,7 @@ U1B：`PIR_OUT`（pin5，+）vs `PIR_REF`（pin6，−），输出 pin7 = `CTRL`
 
 ## 后续待办
 
-- [ ] PCB 布局布线：按本原理图生成 2 层板，增加安装孔与接口丝印。
-- [ ] 按嘉立创商城实时库存确认 Q2 / RP1 / J2 / J3 的具体料号并填写 BOM 的 C 编号。
-- [ ] 导出 Gerber + 钻孔、BOM、坐标文件（CPL）并上传嘉立创审单。
-- [ ] 核对 HC-SR501 实物引脚顺序和 J3 排母方向后再投板。
+- [x] PCB 布局布线：已生成 2 层板，增加 4×M2 安装孔与接口丝印，严格 DRC 0 违规。
+- [x] 生产 BOM 已填写全部 24 个位号的 LCSC C 编号（见 `pcb/production/bom/`）；下单前仍需按嘉立创商城实时库存复核 Q2 / RP1 / J2 / J3 等扩展库料号。
+- [x] 已导出 Gerber + 钻孔、BOM、坐标文件（CPL）到 `pcb/production/` 并通过文件完整性检查。
+- [ ] 核对 HC-SR501 实物引脚顺序和 J3 排母方向后再投板（J3 丝印已标注 `5V / OUT / GND`）。
