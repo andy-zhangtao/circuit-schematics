@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1040" viewBox="0 0 1720 1040">
 <title>PIR + 光敏 5V LED 灯条开关电路原理图</title>
-<desc>USB-C 5V 供电，光敏三极管与 PIR 模块经 LM393 双比较器线与逻辑控制 N-MOS，输出 5V LED 灯条接口。</desc>
+<desc>USB-C 5V 供电，光敏三极管与 PIR 模块经 MCP6547 双比较器线与逻辑控制 N-MOS，输出 5V LED 灯条接口。</desc>
 <style>
   text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
   .wire { stroke: #1f2937; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -34,7 +34,7 @@
 <rect x="590" y="80" width="570" height="330" rx="10" class="section"/>
 <text x="610" y="108" class="sec-title" text-anchor="start" >3. PIR 模块接口与参考电压</text>
 <rect x="590" y="440" width="570" height="350" rx="10" class="section"/>
-<text x="610" y="468" class="sec-title" text-anchor="start" >4. 比较与线与逻辑（LM393）</text>
+<text x="610" y="468" class="sec-title" text-anchor="start" >4. 比较与线与逻辑（MCP6547）</text>
 <rect x="1190" y="80" width="490" height="710" rx="10" class="section"/>
 <text x="1210" y="108" class="sec-title" text-anchor="start" >5. MOS 开关与 LED 灯条输出</text>
 <rect x="62" y="140" width="108" height="170" rx="8" class="sym"/>

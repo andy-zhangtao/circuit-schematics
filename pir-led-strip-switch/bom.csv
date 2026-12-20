@@ -13,7 +13,7 @@ R4,1,100k,Resistor 1%,,0805,PIR_REF divider top
 R5,1,100k,Resistor 1%,,0805,PIR_REF divider bottom
 J3,1,1x3 2.54mm SMD female header,PIR module socket,,1x3 SMD female 2.54mm,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501
 C5,1,100nF/16V,MLCC X7R,,0805,PIR VCC decoupling
-U1,1,LM393DR,Dual differential comparator open-collector,LM393DR,SOIC-8,Pin8 +5V; pin4 GND
+U1,1,MCP6547,Dual comparator rail-to-rail input open-drain output,MCP6547T-I/SN or MCP6547-E/SN,SOIC-8,Rail-to-rail inputs; pin-compatible with LM393; pin8 +5V pin4 GND
 R6,1,100k,Resistor 1%,,0805,Hysteresis LIGHT-Ctrl (approx 0.45V)
 R7,1,100k,Resistor 1%,,0805,CTRL pull-up to +5V
 C6,1,100nF/16V,MLCC X7R,,0805,CTRL noise filter
