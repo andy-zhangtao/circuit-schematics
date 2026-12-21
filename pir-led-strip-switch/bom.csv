@@ -3,7 +3,7 @@ J1,1,USB-C 5V IN,USB-C power-only receptacle,USB-C 16P/6P SMD,USB-C SMD,Only pow
 R1,1,5.1k,Resistor 1%,,0805,CC1 pulldown
 R2,1,5.1k,Resistor 1%,,0805,CC2 pulldown
 F1,1,2A PTC,Resettable fuse hold 2A,,1812,Voltage rating >= 6V
-D1,1,SMF5.0A,Unidirectional TVS 5V,SMF5.0A,SOD-123FL,Cathode to +5V; anode to GND
+D1,1,SMF6.0A,Unidirectional TVS 6.0V,SMF6.0A,SOD-123FL,Cathode to +5V; anode to GND; LCSC C2980406
 C2,1,100nF/16V,MLCC X7R,,0805,Input decoupling
 C1,1,470uF/10V,Aluminum electrolytic SMD polarized,,SMD electrolytic,Place near J2; observe polarity
 Q2,1,SMD phototransistor,2-pin NPN phototransistor,PT19-21C/L41/TR8 or equivalent,SMD 2-pin,Collector to LIGHT; emitter to GND
@@ -11,7 +11,8 @@ R3,1,10k,Resistor 1%,,0805,LIGHT pull-up to +5V
 RP1,1,100k,Trimmer potentiometer 3-pin SMD,,SMD 3-pin,Wiper to THRESH; ends across +5V/GND
 R4,1,100k,Resistor 1%,,0805,PIR_REF divider top
 R5,1,100k,Resistor 1%,,0805,PIR_REF divider bottom
-J3,1,1x3 2.54mm SMD female header,PIR module socket,,1x3 SMD female 2.54mm,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501
+R13,1,100k,Resistor 1%,,0805,PIR_OUT pulldown to GND
+J3,1,1x3 2.54mm SMD female header,PIR module socket,SSM-103-L-SV (LCSC C5760831),1x3 SMD female 2.54mm,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501
 C5,1,100nF/16V,MLCC X7R,,0805,PIR VCC decoupling
 U1,1,MCP6547,Dual comparator rail-to-rail input open-drain output,MCP6547T-I/SN or MCP6547-E/SN,SOIC-8,Rail-to-rail inputs; pin-compatible with LM393; pin8 +5V pin4 GND
 R6,1,100k,Resistor 1%,,0805,Hysteresis LIGHT-Ctrl (approx 0.45V)
