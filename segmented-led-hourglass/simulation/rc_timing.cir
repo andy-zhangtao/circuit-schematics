@@ -1,0 +1,58 @@
+* Segmented LED hourglass - RC ramp timing check (behavioral comparators)
+* Verifies threshold crossing times with ideal LM324 (IB=0) and input-bias injection.
+* Usage: ngspice -b rc_timing.cir
+*
+* R13+R14+R15 = 3 MOhm, C6||C7||C8 = 30 uF -> tau = 90 s
+* Expected ideal crossings: 20.08 s, 32.11 s, 45.95 s, 62.38 s
+
+.param IB = 0
+.param VOH = 3.5
+
+Vcc vcc 0 5
+
+* Slow RC ramp
+R13 vcc ramp_a 1meg
+R14 ramp_a ramp_b 1meg
+R15 ramp_b ramp 1meg
+C6  ramp 0 10u
+C7  ramp 0 10u
+C8  ramp 0 10u
+
+* LM324 input bias current seen by RAMP (4 inverting inputs, PNP input sources current into node)
+Ibias 0 ramp {4*IB}
+
+* 10 x 10k threshold ladder: 2.5 / 2.0 / 1.5 / 1.0 V
+R3  vcc lad1 10k
+R4  lad1 lad2 10k
+R5  lad2 lad3 10k
+R6  lad3 lad4 10k
+R7  lad4 vth4 10k
+R8  vth4 vth3 10k
+R9  vth3 vth2 10k
+R10 vth2 vth1 10k
+R11 vth1 lad5 10k
+R12 lad5 0 10k
+
+* Four open-loop comparators (IN+ = threshold, IN- = ramp), VOH ~ 3.5 V at 5 V supply
+B1 seg1_g 0 V = (V(vth1) > V(ramp)) ? {VOH} : 0
+B2 seg2_g 0 V = (V(vth2) > V(ramp)) ? {VOH} : 0
+B3 seg3_g 0 V = (V(vth3) > V(ramp)) ? {VOH} : 0
+B4 seg4_g 0 V = (V(vth4) > V(ramp)) ? {VOH} : 0
+
+* Gate pull-downs
+R18 seg1_g 0 100k
+R19 seg2_g 0 100k
+R20 seg3_g 0 100k
+R21 seg4_g 0 100k
+
+.control
+set filetype=ascii
+tran 0.05 80 0 0.05 uic
+print v(ramp) v(seg1_g) v(seg2_g) v(seg3_g) v(seg4_g)
+meas tran t1 when v(seg1_g)=1.75 fall=1
+meas tran t2 when v(seg2_g)=1.75 fall=1
+meas tran t3 when v(seg3_g)=1.75 fall=1
+meas tran t4 when v(seg4_g)=1.75 fall=1
+quit
+.endc
+.end

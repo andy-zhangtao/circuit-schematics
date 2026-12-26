@@ -1,0 +1,503 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1200" viewBox="0 0 1740 1200">
+<title>分段 LED 沙漏电路原理图（4 段，5V，两种扩展料）</title>
+<desc>4 段 5V 两线 LED 灯带沙漏：USB-C 5V 供电、LM324DT 四比较器、10×10k 阈值梯、3MΩ×30uF RC 斜坡、AO3400A 低边分段驱动、触摸复位铜皮焊盘；仅 J1/J2 两种扩展料，其余全部嘉立创基础库，全 SMT。</desc>
+<style>
+  text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+  .wire { stroke: #1f2937; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .symline { stroke: #111827; stroke-width: 2.1; fill: none; stroke-linecap: round; }
+  .sym { fill: #ffffff; stroke: #111827; stroke-width: 2.0; }
+  .ref { font-size: 12px; font-weight: 700; fill: #111827; }
+  .val { font-size: 11px; fill: #4b5563; }
+  .pin { font-size: 11px; fill: #374151; }
+  .nettext { font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
+  .section { fill: #fbfdff; stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 6 5; }
+  .sec-title { font-size: 15px; font-weight: 700; fill: #334155; }
+  .h1 { font-size: 26px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 13px; fill: #64748b; }
+  .note { font-size: 11.5px; fill: #475569; }
+  .warn { font-size: 11.5px; font-weight: 700; fill: #b45309; }
+  .th { font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+  .td { font-size: 11px; fill: #334155; }
+  .small { font-size: 10px; fill: #64748b; }
+</style>
+<rect x="0" y="0" width="1740" height="1200" fill="#ffffff"/>
+<text x="40" y="44" class="h1" text-anchor="start">分段 LED 沙漏电路（4 段）</text>
+<text x="40" y="66" class="sub" text-anchor="start">5V USB-C · 无 MCU · LM324 四比较器 + RC 90s 斜坡 · 4×AO3400A 低边分段驱动 · 仅 2 种扩展料 · 全 SMD 嘉立创 SMT</text>
+<text x="40" y="84" class="small" text-anchor="start">Rev A / v1.0  ·  2026-12-26  ·  由 EasyEDA Pro 工程与生产文件导出结果整理</text>
+<rect x="40" y="96" width="540" height="324" rx="10" class="section"/>
+<text x="60" y="122" class="sec-title" text-anchor="start">1. USB-C 5V 电源输入（纯受电，无 D+/D−）</text>
+<rect x="65" y="142" width="175" height="190" rx="8" class="sym"/>
+<text x="76" y="164" class="ref" text-anchor="start">J1  USB-C 6P SMD</text>
+<text x="76" y="182" class="val" text-anchor="start">HYCW579-USBC06-650B</text>
+<text x="76" y="199" class="pin" text-anchor="start">LCSC C42400240（扩展1/2）</text>
+<text x="76" y="220" class="pin" text-anchor="start">A9 / B9  → +5V</text>
+<text x="76" y="237" class="pin" text-anchor="start">A5 → CC1，B5 → CC2</text>
+<text x="76" y="254" class="pin" text-anchor="start">A12 / B12 + 7–10 → GND</text>
+<text x="76" y="271" class="pin" text-anchor="start">仅取电，无 D+/D−</text>
+<text x="76" y="288" class="pin" text-anchor="start">额定 2A；卧贴纯 SMD</text>
+<text x="76" y="305" class="small" text-anchor="start">无 PTH 槽孔 / 定位孔</text>
+<line x1="240" y1="168" x2="570" y2="168" class="wire"/>
+<text x="246" y="161" class="nettext" text-anchor="start">+5V</text>
+<line x1="65" y1="388" x2="570" y2="388" class="wire"/>
+<text x="65" y="405" class="nettext" text-anchor="start">GND</text>
+<line x1="240" y1="238" x2="270" y2="238" class="wire"/>
+<text x="246" y="231" class="nettext" text-anchor="start">CC1</text>
+<line x1="277" y1="238" x2="301" y2="238" class="wire"/>
+<rect x="293" y="230" width="44" height="16" rx="2" class="sym"/>
+<line x1="337" y1="238" x2="353" y2="238" class="wire"/>
+<text x="315" y="225" class="ref" text-anchor="middle">R1</text>
+<text x="315" y="261" class="val" text-anchor="middle">5.1k</text>
+<line x1="357" y1="238" x2="392" y2="238" class="wire"/>
+<text x="398" y="242" class="nettext" text-anchor="start">GND</text>
+<line x1="240" y1="294" x2="270" y2="294" class="wire"/>
+<text x="246" y="287" class="nettext" text-anchor="start">CC2</text>
+<line x1="277" y1="294" x2="301" y2="294" class="wire"/>
+<rect x="293" y="286" width="44" height="16" rx="2" class="sym"/>
+<line x1="337" y1="294" x2="353" y2="294" class="wire"/>
+<text x="315" y="281" class="ref" text-anchor="middle">R2</text>
+<text x="315" y="317" class="val" text-anchor="middle">5.1k</text>
+<line x1="357" y1="294" x2="392" y2="294" class="wire"/>
+<text x="398" y="298" class="nettext" text-anchor="start">GND</text>
+<line x1="422" y1="168" x2="422" y2="275.0" class="wire"/>
+<line x1="412" y1="275.0" x2="432" y2="275.0" class="symline"/>
+<line x1="412" y1="281.0" x2="432" y2="281.0" class="symline"/>
+<line x1="422" y1="281.0" x2="422" y2="388" class="wire"/>
+<text x="426" y="244" class="ref" text-anchor="start">C1</text>
+<text x="426" y="308" class="val" text-anchor="start">10µF</text>
+<line x1="464" y1="168" x2="464" y2="275.0" class="wire"/>
+<line x1="454" y1="275.0" x2="474" y2="275.0" class="symline"/>
+<line x1="454" y1="281.0" x2="474" y2="281.0" class="symline"/>
+<line x1="464" y1="281.0" x2="464" y2="388" class="wire"/>
+<text x="468" y="244" class="ref" text-anchor="start">C2</text>
+<text x="468" y="308" class="val" text-anchor="start">100nF</text>
+<line x1="506" y1="168" x2="506" y2="275.0" class="wire"/>
+<line x1="496" y1="275.0" x2="516" y2="275.0" class="symline"/>
+<line x1="496" y1="281.0" x2="516" y2="281.0" class="symline"/>
+<line x1="506" y1="281.0" x2="506" y2="388" class="wire"/>
+<text x="510" y="244" class="ref" text-anchor="start">C3</text>
+<text x="510" y="308" class="val" text-anchor="start">10µF</text>
+<line x1="548" y1="168" x2="548" y2="275.0" class="wire"/>
+<line x1="538" y1="275.0" x2="558" y2="275.0" class="symline"/>
+<line x1="538" y1="281.0" x2="558" y2="281.0" class="symline"/>
+<line x1="548" y1="281.0" x2="548" y2="388" class="wire"/>
+<text x="552" y="244" class="ref" text-anchor="start">C4</text>
+<text x="552" y="308" class="val" text-anchor="start">100nF</text>
+<rect x="600" y="96" width="380" height="324" rx="10" class="section"/>
+<text x="620" y="122" class="sec-title" text-anchor="start">2. 10×10k 阈值梯（每级 0.5V）</text>
+<line x1="675" y1="152" x2="675" y2="392" class="wire"/>
+<text x="675" y="144" class="nettext" text-anchor="middle">+5V</text>
+<rect x="666" y="156" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="168" class="ref" text-anchor="end">R3</text>
+<rect x="666" y="180" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="192" class="ref" text-anchor="end">R4</text>
+<rect x="666" y="204" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="216" class="ref" text-anchor="end">R5</text>
+<rect x="666" y="228" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="240" class="ref" text-anchor="end">R6</text>
+<rect x="666" y="252" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="264" class="ref" text-anchor="end">R7</text>
+<rect x="666" y="276" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="288" class="ref" text-anchor="end">R8</text>
+<rect x="666" y="300" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="312" class="ref" text-anchor="end">R9</text>
+<rect x="666" y="324" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="336" class="ref" text-anchor="end">R10</text>
+<rect x="666" y="348" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="360" class="ref" text-anchor="end">R11</text>
+<rect x="666" y="372" width="18" height="16" rx="2" class="sym"/>
+<text x="659" y="384" class="ref" text-anchor="end">R12</text>
+<text x="675" y="410" class="nettext" text-anchor="middle">GND</text>
+<line x1="675" y1="272" x2="697" y2="272" class="wire"/>
+<circle cx="675" cy="272" r="3.2" fill="#1d4ed8"/>
+<text x="702" y="276" class="nettext" text-anchor="start">VTH4 = 2.5V</text>
+<line x1="675" y1="296" x2="697" y2="296" class="wire"/>
+<circle cx="675" cy="296" r="3.2" fill="#1d4ed8"/>
+<text x="702" y="300" class="nettext" text-anchor="start">VTH3 = 2.0V</text>
+<line x1="675" y1="320" x2="697" y2="320" class="wire"/>
+<circle cx="675" cy="320" r="3.2" fill="#1d4ed8"/>
+<text x="702" y="324" class="nettext" text-anchor="start">VTH2 = 1.5V</text>
+<line x1="675" y1="344" x2="697" y2="344" class="wire"/>
+<circle cx="675" cy="344" r="3.2" fill="#1d4ed8"/>
+<text x="702" y="348" class="nettext" text-anchor="start">VTH1 = 1.0V</text>
+<text x="785" y="190" class="note" text-anchor="start">10 只 10kΩ 串联</text>
+<text x="785" y="207" class="small" text-anchor="start">总 100kΩ，静态 50µA</text>
+<text x="785" y="232" class="small" text-anchor="start">中间节点 LAD1–LAD5 不可短接</text>
+<text x="800" y="276" class="th" text-anchor="start">VTH4 2.5V</text>
+<text x="800" y="290" class="small" text-anchor="start">U1D → SEG4</text>
+<text x="800" y="300" class="th" text-anchor="start">VTH3 2.0V</text>
+<text x="800" y="314" class="small" text-anchor="start">U1C → SEG3</text>
+<text x="800" y="324" class="th" text-anchor="start">VTH2 1.5V</text>
+<text x="800" y="338" class="small" text-anchor="start">U1B → SEG2</text>
+<text x="800" y="348" class="th" text-anchor="start">VTH1 1.0V</text>
+<text x="800" y="362" class="small" text-anchor="start">U1A → SEG1</text>
+<rect x="1000" y="96" width="700" height="324" rx="10" class="section"/>
+<text x="1020" y="122" class="sec-title" text-anchor="start">3. RC 慢速斜坡（上电自动计时）</text>
+<text x="1022" y="180" class="nettext" text-anchor="start">+5V</text>
+<line x1="1048" y1="176" x2="1086" y2="176" class="wire"/>
+<rect x="1086" y="166" width="68" height="20" rx="3" class="sym"/>
+<text x="1120" y="160" class="ref" text-anchor="middle">R13</text>
+<text x="1120" y="200" class="val" text-anchor="middle">1MΩ</text>
+<rect x="1186" y="166" width="68" height="20" rx="3" class="sym"/>
+<text x="1220" y="160" class="ref" text-anchor="middle">R14</text>
+<text x="1220" y="200" class="val" text-anchor="middle">1MΩ</text>
+<rect x="1286" y="166" width="68" height="20" rx="3" class="sym"/>
+<text x="1320" y="160" class="ref" text-anchor="middle">R15</text>
+<text x="1320" y="200" class="val" text-anchor="middle">1MΩ</text>
+<line x1="1086" y1="176" x2="1154" y2="176" class="wire"/>
+<line x1="1154" y1="176" x2="1186" y2="176" class="wire"/>
+<line x1="1254" y1="176" x2="1286" y2="176" class="wire"/>
+<line x1="1354" y1="176" x2="1610" y2="176" class="wire"/>
+<circle cx="1372" cy="176" r="3.2" fill="#1d4ed8"/>
+<text x="1378" y="164" class="nettext" text-anchor="start">RAMP</text>
+<line x1="1450" y1="176" x2="1450" y2="249.0" class="wire"/>
+<line x1="1440" y1="249.0" x2="1460" y2="249.0" class="symline"/>
+<line x1="1440" y1="255.0" x2="1460" y2="255.0" class="symline"/>
+<line x1="1450" y1="255.0" x2="1450" y2="328" class="wire"/>
+<text x="1463" y="245.0" class="ref" text-anchor="start">C6</text>
+<text x="1463" y="261.0" class="val" text-anchor="start">10µF</text>
+<line x1="1530" y1="176" x2="1530" y2="249.0" class="wire"/>
+<line x1="1520" y1="249.0" x2="1540" y2="249.0" class="symline"/>
+<line x1="1520" y1="255.0" x2="1540" y2="255.0" class="symline"/>
+<line x1="1530" y1="255.0" x2="1530" y2="328" class="wire"/>
+<text x="1543" y="245.0" class="ref" text-anchor="start">C7</text>
+<text x="1543" y="261.0" class="val" text-anchor="start">10µF</text>
+<line x1="1610" y1="176" x2="1610" y2="249.0" class="wire"/>
+<line x1="1600" y1="249.0" x2="1620" y2="249.0" class="symline"/>
+<line x1="1600" y1="255.0" x2="1620" y2="255.0" class="symline"/>
+<line x1="1610" y1="255.0" x2="1610" y2="328" class="wire"/>
+<text x="1623" y="245.0" class="ref" text-anchor="start">C8</text>
+<text x="1623" y="261.0" class="val" text-anchor="start">10µF</text>
+<line x1="1420" y1="328" x2="1640" y2="328" class="wire"/>
+<text x="1645" y="332" class="nettext" text-anchor="start">GND</text>
+<text x="1020" y="242" class="note" text-anchor="start">τ = (R13+R14+R15) × (C6+C7+C8) = 3MΩ × 30µF = 90s</text>
+<text x="1020" y="268" class="note" text-anchor="start">V_RAMP(t) = 5V × [1 − e^(−t/τ)]</text>
+<text x="1020" y="286" class="note" text-anchor="start">理想 RC 到达 2.5V：约 62.4s</text>
+<text x="1020" y="312" class="small" text-anchor="start">RAMP 接 U1 的 4 个反相输入：pin2 / 6 / 9 / 13；</text>
+<text x="1020" y="328" class="small" text-anchor="start">PCB 上走线短，远离开关大电流路径。</text>
+<text x="1020" y="364" class="warn" text-anchor="start">注意：RAMP 为高阻节点，LM324 输入偏置电流与电容漏电会造成计时偏差；</text>
+<text x="1020" y="382" class="warn" text-anchor="start">本设计为“约 60 秒”RC 近似沙漏，不是精密时钟（见右下角仿真）。</text>
+<rect x="40" y="436" width="900" height="384" rx="10" class="section"/>
+<text x="60" y="462" class="sec-title" text-anchor="start">4. U1 LM324DT 四运放，全部作开环比较器</text>
+<line x1="205" y1="535" x2="205" y2="775" class="wire"/>
+<text x="200" y="500" class="nettext" text-anchor="start">RAMP 总线</text>
+<polygon points="315,510 315,560 378,535" class="sym"/>
+<text x="346" y="504" class="ref" text-anchor="middle">U1A</text>
+<line x1="240" y1="522" x2="315" y2="522" class="wire"/>
+<line x1="205" y1="548" x2="315" y2="548" class="wire"/>
+<circle cx="205" cy="548" r="3.2" fill="#1d4ed8"/>
+<text x="232" y="518" class="nettext" text-anchor="start">VTH 1.0V</text>
+<text x="232" y="563" class="nettext" text-anchor="start">RAMP</text>
+<text x="307" y="518" class="small" text-anchor="end">pin3</text>
+<text x="307" y="563" class="small" text-anchor="end">pin2</text>
+<text x="385" y="527" class="small" text-anchor="start">pin1</text>
+<line x1="378" y1="535" x2="412" y2="535" class="wire"/>
+<text x="420" y="539" class="nettext" text-anchor="start">SEG1_G</text>
+<text x="420" y="523" class="small" text-anchor="start">→ Q1 栅极 / R18 100k↓</text>
+<polygon points="315,590 315,640 378,615" class="sym"/>
+<text x="346" y="584" class="ref" text-anchor="middle">U1B</text>
+<line x1="240" y1="602" x2="315" y2="602" class="wire"/>
+<line x1="205" y1="628" x2="315" y2="628" class="wire"/>
+<circle cx="205" cy="628" r="3.2" fill="#1d4ed8"/>
+<text x="232" y="598" class="nettext" text-anchor="start">VTH 1.5V</text>
+<text x="232" y="643" class="nettext" text-anchor="start">RAMP</text>
+<text x="307" y="598" class="small" text-anchor="end">pin5</text>
+<text x="307" y="643" class="small" text-anchor="end">pin6</text>
+<text x="385" y="607" class="small" text-anchor="start">pin7</text>
+<line x1="378" y1="615" x2="412" y2="615" class="wire"/>
+<text x="420" y="619" class="nettext" text-anchor="start">SEG2_G</text>
+<text x="420" y="603" class="small" text-anchor="start">→ Q2 栅极 / R19 100k↓</text>
+<polygon points="315,670 315,720 378,695" class="sym"/>
+<text x="346" y="664" class="ref" text-anchor="middle">U1C</text>
+<line x1="240" y1="682" x2="315" y2="682" class="wire"/>
+<line x1="205" y1="708" x2="315" y2="708" class="wire"/>
+<circle cx="205" cy="708" r="3.2" fill="#1d4ed8"/>
+<text x="232" y="678" class="nettext" text-anchor="start">VTH 2.0V</text>
+<text x="232" y="723" class="nettext" text-anchor="start">RAMP</text>
+<text x="307" y="678" class="small" text-anchor="end">pin10</text>
+<text x="307" y="723" class="small" text-anchor="end">pin9</text>
+<text x="385" y="687" class="small" text-anchor="start">pin8</text>
+<line x1="378" y1="695" x2="412" y2="695" class="wire"/>
+<text x="420" y="699" class="nettext" text-anchor="start">SEG3_G</text>
+<text x="420" y="683" class="small" text-anchor="start">→ Q3 栅极 / R20 100k↓</text>
+<polygon points="315,750 315,800 378,775" class="sym"/>
+<text x="346" y="744" class="ref" text-anchor="middle">U1D</text>
+<line x1="240" y1="762" x2="315" y2="762" class="wire"/>
+<line x1="205" y1="788" x2="315" y2="788" class="wire"/>
+<circle cx="205" cy="788" r="3.2" fill="#1d4ed8"/>
+<text x="232" y="758" class="nettext" text-anchor="start">VTH 2.5V</text>
+<text x="232" y="803" class="nettext" text-anchor="start">RAMP</text>
+<text x="307" y="758" class="small" text-anchor="end">pin12</text>
+<text x="307" y="803" class="small" text-anchor="end">pin13</text>
+<text x="385" y="767" class="small" text-anchor="start">pin14</text>
+<line x1="378" y1="775" x2="412" y2="775" class="wire"/>
+<text x="420" y="779" class="nettext" text-anchor="start">SEG4_G</text>
+<text x="420" y="763" class="small" text-anchor="start">→ Q4 栅极 / R21 100k↓</text>
+<text x="650" y="498" class="th" text-anchor="start">开环比较规则：</text>
+<text x="650" y="516" class="note" text-anchor="start">V(IN+) &gt; V(RAMP) → OUT ≈ 3.5V（高）</text>
+<text x="650" y="534" class="note" text-anchor="start">V(IN+) &lt; V(RAMP) → OUT ≈ 0V（低）</text>
+<text x="650" y="558" class="note" text-anchor="start">上电时 RAMP = 0V → 4 路全高 → 4 段全亮；</text>
+<text x="650" y="576" class="note" text-anchor="start">RAMP 依次越过 1.0 / 1.5 / 2.0 / 2.5V，</text>
+<text x="650" y="594" class="note" text-anchor="start">U1A → U1B → U1C → U1D 依次翻转，</text>
+<text x="650" y="612" class="note" text-anchor="start">SEG1 → SEG2 → SEG3 → SEG4 逐段熄灭。</text>
+<rect x="650" y="650" width="270" height="132" rx="4" class="sym"/>
+<line x1="650" y1="676" x2="920" y2="676" class="symline"/>
+<line x1="698" y1="650" x2="698" y2="782" class="symline"/>
+<line x1="746" y1="650" x2="746" y2="782" class="symline"/>
+<line x1="808" y1="650" x2="808" y2="782" class="symline"/>
+<text x="655" y="668" class="th" text-anchor="start">运放</text>
+<text x="702" y="668" class="th" text-anchor="start">IN+</text>
+<text x="750" y="668" class="th" text-anchor="start">IN−</text>
+<text x="812" y="668" class="th" text-anchor="start">输出</text>
+<text x="878" y="668" class="th" text-anchor="start">灯段</text>
+<text x="655" y="691" class="td" text-anchor="start">U1A</text>
+<text x="702" y="691" class="td" text-anchor="start">pin3</text>
+<text x="750" y="691" class="td" text-anchor="start">pin2</text>
+<text x="812" y="691" class="td" text-anchor="start">SEG1_G</text>
+<text x="878" y="691" class="td" text-anchor="start">SEG1</text>
+<text x="655" y="714" class="td" text-anchor="start">U1B</text>
+<text x="702" y="714" class="td" text-anchor="start">pin5</text>
+<text x="750" y="714" class="td" text-anchor="start">pin6</text>
+<text x="812" y="714" class="td" text-anchor="start">SEG2_G</text>
+<text x="878" y="714" class="td" text-anchor="start">SEG2</text>
+<text x="655" y="737" class="td" text-anchor="start">U1C</text>
+<text x="702" y="737" class="td" text-anchor="start">pin10</text>
+<text x="750" y="737" class="td" text-anchor="start">pin9</text>
+<text x="812" y="737" class="td" text-anchor="start">SEG3_G</text>
+<text x="878" y="737" class="td" text-anchor="start">SEG3</text>
+<text x="655" y="760" class="td" text-anchor="start">U1D</text>
+<text x="702" y="760" class="td" text-anchor="start">pin12</text>
+<text x="750" y="760" class="td" text-anchor="start">pin13</text>
+<text x="812" y="760" class="td" text-anchor="start">SEG4_G</text>
+<text x="878" y="760" class="td" text-anchor="start">SEG4</text>
+<text x="650" y="804" class="small" text-anchor="start">U1 pin4 = +5V，pin11 = GND；每路输出另有 100k 栅极下拉 R18–R21。</text>
+<rect x="980" y="436" width="720" height="384" rx="10" class="section"/>
+<text x="1000" y="462" class="sec-title" text-anchor="start">5. 低边驱动 Q1–Q4 与 5P 灯带接口 J2</text>
+<text x="1005" y="509" class="nettext" text-anchor="start">SEG1_G</text>
+<line x1="1062" y1="505" x2="1096" y2="505" class="wire"/>
+<circle cx="1074" cy="505" r="3.2" fill="#1d4ed8"/>
+<line x1="1074" y1="505" x2="1074" y2="515" class="wire"/>
+<rect x="1067" y="515" width="14" height="22" rx="2" class="sym"/>
+<line x1="1074" y1="537" x2="1074" y2="547" class="symline"/>
+<line x1="1067" y1="547" x2="1081" y2="547" class="symline"/>
+<line x1="1070" y1="551" x2="1078" y2="551" class="symline"/>
+<line x1="1072" y1="555" x2="1076" y2="555" class="symline"/>
+<text x="1088" y="524" class="ref" text-anchor="start">R18</text>
+<text x="1088" y="538" class="val" text-anchor="start">100k</text>
+<line x1="1096" y1="491" x2="1096" y2="519" class="symline"/>
+<line x1="1105" y1="487" x2="1105" y2="523" class="symline"/>
+<line x1="1105" y1="494" x2="1140" y2="494" class="wire"/>
+<line x1="1105" y1="516" x2="1140" y2="516" class="wire"/>
+<line x1="1140" y1="494" x2="1140" y2="479" class="wire"/>
+<text x="1142" y="475" class="nettext" text-anchor="start">SEG1</text>
+<line x1="1140" y1="516" x2="1140" y2="527" class="wire"/>
+<line x1="1132" y1="527" x2="1148" y2="527" class="symline"/>
+<line x1="1135" y1="532" x2="1145" y2="532" class="symline"/>
+<line x1="1138" y1="537" x2="1142" y2="537" class="symline"/>
+<text x="1124" y="509" class="ref" text-anchor="middle">Q1</text>
+<text x="1150" y="509" class="small" text-anchor="start">AO3400A</text>
+<text x="1026" y="499" class="small" text-anchor="start">G</text>
+<text x="1150" y="487" class="small" text-anchor="start">D</text>
+<text x="1150" y="527" class="small" text-anchor="start">S</text>
+<text x="1005" y="584" class="nettext" text-anchor="start">SEG2_G</text>
+<line x1="1062" y1="580" x2="1096" y2="580" class="wire"/>
+<circle cx="1074" cy="580" r="3.2" fill="#1d4ed8"/>
+<line x1="1074" y1="580" x2="1074" y2="590" class="wire"/>
+<rect x="1067" y="590" width="14" height="22" rx="2" class="sym"/>
+<line x1="1074" y1="612" x2="1074" y2="622" class="symline"/>
+<line x1="1067" y1="622" x2="1081" y2="622" class="symline"/>
+<line x1="1070" y1="626" x2="1078" y2="626" class="symline"/>
+<line x1="1072" y1="630" x2="1076" y2="630" class="symline"/>
+<text x="1088" y="599" class="ref" text-anchor="start">R19</text>
+<text x="1088" y="613" class="val" text-anchor="start">100k</text>
+<line x1="1096" y1="566" x2="1096" y2="594" class="symline"/>
+<line x1="1105" y1="562" x2="1105" y2="598" class="symline"/>
+<line x1="1105" y1="569" x2="1140" y2="569" class="wire"/>
+<line x1="1105" y1="591" x2="1140" y2="591" class="wire"/>
+<line x1="1140" y1="569" x2="1140" y2="554" class="wire"/>
+<text x="1142" y="550" class="nettext" text-anchor="start">SEG2</text>
+<line x1="1140" y1="591" x2="1140" y2="602" class="wire"/>
+<line x1="1132" y1="602" x2="1148" y2="602" class="symline"/>
+<line x1="1135" y1="607" x2="1145" y2="607" class="symline"/>
+<line x1="1138" y1="612" x2="1142" y2="612" class="symline"/>
+<text x="1124" y="584" class="ref" text-anchor="middle">Q2</text>
+<text x="1150" y="584" class="small" text-anchor="start">AO3400A</text>
+<text x="1026" y="574" class="small" text-anchor="start">G</text>
+<text x="1150" y="562" class="small" text-anchor="start">D</text>
+<text x="1150" y="602" class="small" text-anchor="start">S</text>
+<text x="1005" y="659" class="nettext" text-anchor="start">SEG3_G</text>
+<line x1="1062" y1="655" x2="1096" y2="655" class="wire"/>
+<circle cx="1074" cy="655" r="3.2" fill="#1d4ed8"/>
+<line x1="1074" y1="655" x2="1074" y2="665" class="wire"/>
+<rect x="1067" y="665" width="14" height="22" rx="2" class="sym"/>
+<line x1="1074" y1="687" x2="1074" y2="697" class="symline"/>
+<line x1="1067" y1="697" x2="1081" y2="697" class="symline"/>
+<line x1="1070" y1="701" x2="1078" y2="701" class="symline"/>
+<line x1="1072" y1="705" x2="1076" y2="705" class="symline"/>
+<text x="1088" y="674" class="ref" text-anchor="start">R20</text>
+<text x="1088" y="688" class="val" text-anchor="start">100k</text>
+<line x1="1096" y1="641" x2="1096" y2="669" class="symline"/>
+<line x1="1105" y1="637" x2="1105" y2="673" class="symline"/>
+<line x1="1105" y1="644" x2="1140" y2="644" class="wire"/>
+<line x1="1105" y1="666" x2="1140" y2="666" class="wire"/>
+<line x1="1140" y1="644" x2="1140" y2="629" class="wire"/>
+<text x="1142" y="625" class="nettext" text-anchor="start">SEG3</text>
+<line x1="1140" y1="666" x2="1140" y2="677" class="wire"/>
+<line x1="1132" y1="677" x2="1148" y2="677" class="symline"/>
+<line x1="1135" y1="682" x2="1145" y2="682" class="symline"/>
+<line x1="1138" y1="687" x2="1142" y2="687" class="symline"/>
+<text x="1124" y="659" class="ref" text-anchor="middle">Q3</text>
+<text x="1150" y="659" class="small" text-anchor="start">AO3400A</text>
+<text x="1026" y="649" class="small" text-anchor="start">G</text>
+<text x="1150" y="637" class="small" text-anchor="start">D</text>
+<text x="1150" y="677" class="small" text-anchor="start">S</text>
+<text x="1005" y="734" class="nettext" text-anchor="start">SEG4_G</text>
+<line x1="1062" y1="730" x2="1096" y2="730" class="wire"/>
+<circle cx="1074" cy="730" r="3.2" fill="#1d4ed8"/>
+<line x1="1074" y1="730" x2="1074" y2="740" class="wire"/>
+<rect x="1067" y="740" width="14" height="22" rx="2" class="sym"/>
+<line x1="1074" y1="762" x2="1074" y2="772" class="symline"/>
+<line x1="1067" y1="772" x2="1081" y2="772" class="symline"/>
+<line x1="1070" y1="776" x2="1078" y2="776" class="symline"/>
+<line x1="1072" y1="780" x2="1076" y2="780" class="symline"/>
+<text x="1088" y="749" class="ref" text-anchor="start">R21</text>
+<text x="1088" y="763" class="val" text-anchor="start">100k</text>
+<line x1="1096" y1="716" x2="1096" y2="744" class="symline"/>
+<line x1="1105" y1="712" x2="1105" y2="748" class="symline"/>
+<line x1="1105" y1="719" x2="1140" y2="719" class="wire"/>
+<line x1="1105" y1="741" x2="1140" y2="741" class="wire"/>
+<line x1="1140" y1="719" x2="1140" y2="704" class="wire"/>
+<text x="1142" y="700" class="nettext" text-anchor="start">SEG4</text>
+<line x1="1140" y1="741" x2="1140" y2="752" class="wire"/>
+<line x1="1132" y1="752" x2="1148" y2="752" class="symline"/>
+<line x1="1135" y1="757" x2="1145" y2="757" class="symline"/>
+<line x1="1138" y1="762" x2="1142" y2="762" class="symline"/>
+<text x="1124" y="734" class="ref" text-anchor="middle">Q4</text>
+<text x="1150" y="734" class="small" text-anchor="start">AO3400A</text>
+<text x="1026" y="724" class="small" text-anchor="start">G</text>
+<text x="1150" y="712" class="small" text-anchor="start">D</text>
+<text x="1150" y="752" class="small" text-anchor="start">S</text>
+<rect x="1395" y="470" width="280" height="282" rx="8" class="sym"/>
+<text x="1410" y="493" class="ref" text-anchor="start">J2  XH2.54 5P SMD</text>
+<text x="1410" y="511" class="val" text-anchor="start">BX-XH2.54-5PLT</text>
+<text x="1410" y="528" class="pin" text-anchor="start">LCSC C18077884（扩展2/2）</text>
+<text x="1410" y="556" class="th" text-anchor="start">1</text>
+<text x="1450" y="556" class="nettext" text-anchor="start">+5V</text>
+<text x="1520" y="556" class="small" text-anchor="start">公共正极</text>
+<text x="1410" y="586" class="th" text-anchor="start">2</text>
+<text x="1450" y="586" class="nettext" text-anchor="start">SEG1</text>
+<text x="1520" y="586" class="small" text-anchor="start">SEG1 负极</text>
+<text x="1410" y="616" class="th" text-anchor="start">3</text>
+<text x="1450" y="616" class="nettext" text-anchor="start">SEG2</text>
+<text x="1520" y="616" class="small" text-anchor="start">SEG2 负极</text>
+<text x="1410" y="646" class="th" text-anchor="start">4</text>
+<text x="1450" y="646" class="nettext" text-anchor="start">SEG3</text>
+<text x="1520" y="646" class="small" text-anchor="start">SEG3 负极</text>
+<text x="1410" y="676" class="th" text-anchor="start">5</text>
+<text x="1450" y="676" class="nettext" text-anchor="start">SEG4</text>
+<text x="1520" y="676" class="small" text-anchor="start">SEG4 负极</text>
+<text x="1410" y="706" class="th" text-anchor="start">6 / 7</text>
+<text x="1450" y="706" class="nettext" text-anchor="start">GND</text>
+<text x="1520" y="706" class="small" text-anchor="start">机械焊盘 / 外壳</text>
+<text x="1000" y="802" class="small" text-anchor="start">灯带接法：4 段 5V 两线非可寻址灯带，公共 +5V 接 J2.1，SEG1–SEG4 接 J2.2–J2.5。</text>
+<text x="1000" y="816" class="warn" text-anchor="start">限制：单段 ≤0.3A，总 ≤1.2A；必须使用带限流保护的 5V ≥2A USB 适配器。</text>
+<rect x="40" y="840" width="900" height="316" rx="10" class="section"/>
+<text x="60" y="866" class="sec-title" text-anchor="start">6. 手动触摸复位（PCB 顶面暴露铜皮焊盘，不占 BOM 器件）</text>
+<text x="65" y="929" class="nettext" text-anchor="start">+5V</text>
+<line x1="100" y1="925" x2="122" y2="925" class="wire"/>
+<rect x="128" y="917" width="52" height="16" rx="2" class="sym"/>
+<text x="154" y="911" class="ref" text-anchor="middle">R17</text>
+<text x="154" y="947" class="val" text-anchor="middle">100k</text>
+<line x1="180" y1="925" x2="230" y2="925" class="wire"/>
+<text x="238" y="920" class="nettext" text-anchor="start">TOUCH_A</text>
+<rect x="300" y="890" width="92" height="70" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<rect x="408" y="890" width="92" height="70" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="346" y="881" class="nettext" text-anchor="middle">TOUCH_A 铜皮</text>
+<text x="454" y="881" class="nettext" text-anchor="middle">RESET_G 铜皮</text>
+<text x="400" y="923" class="small" text-anchor="middle">手指桥接</text>
+<text x="400" y="939" class="small" text-anchor="middle">≈1mm 间隙</text>
+<line x1="230" y1="925" x2="300" y2="925" class="wire"/>
+<circle cx="300" cy="925" r="3.2" fill="#1d4ed8"/>
+<line x1="500" y1="925" x2="560" y2="925" class="wire"/>
+<line x1="560" y1="925" x2="560" y2="939" class="wire"/>
+<rect x="553" y="939" width="14" height="22" rx="2" class="sym"/>
+<line x1="560" y1="961" x2="560" y2="971" class="symline"/>
+<line x1="553" y1="971" x2="567" y2="971" class="symline"/>
+<line x1="556" y1="975" x2="564" y2="975" class="symline"/>
+<text x="536" y="953" class="ref" text-anchor="end">R16</text>
+<text x="536" y="967" class="val" text-anchor="end">1MΩ</text>
+<line x1="610" y1="925" x2="610" y2="939" class="wire"/>
+<line x1="600" y1="939" x2="620" y2="939" class="symline"/>
+<line x1="600" y1="945" x2="620" y2="945" class="symline"/>
+<line x1="610" y1="945" x2="610" y2="965" class="symline"/>
+<line x1="603" y1="965" x2="617" y2="965" class="symline"/>
+<line x1="606" y1="969" x2="614" y2="969" class="symline"/>
+<text x="626" y="937" class="ref" text-anchor="start">C5</text>
+<text x="626" y="951" class="val" text-anchor="start">100nF</text>
+<line x1="560" y1="925" x2="700" y2="925" class="wire"/>
+<line x1="700" y1="911" x2="700" y2="939" class="symline"/>
+<line x1="709" y1="911" x2="709" y2="939" class="symline"/>
+<line x1="709" y1="925" x2="700" y2="925" class="wire"/>
+<line x1="709" y1="911" x2="756" y2="911" class="wire"/>
+<line x1="709" y1="939" x2="756" y2="939" class="wire"/>
+<line x1="756" y1="911" x2="756" y2="898" class="wire"/>
+<text x="760" y="895" class="nettext" text-anchor="start">RESET_D</text>
+<line x1="756" y1="939" x2="756" y2="953" class="wire"/>
+<line x1="748" y1="953" x2="764" y2="953" class="symline"/>
+<line x1="751" y1="957" x2="761" y2="957" class="symline"/>
+<text x="700" y="975" class="small" text-anchor="start">Q5  AO3400A 复位放电</text>
+<text x="716" y="909" class="small" text-anchor="start">G</text>
+<text x="760" y="917" class="small" text-anchor="start">D</text>
+<text x="760" y="933" class="small" text-anchor="start">S</text>
+<line x1="756" y1="898" x2="860" y2="898" class="wire"/>
+<rect x="860" y="890" width="48" height="16" rx="2" class="sym"/>
+<text x="884" y="884" class="ref" text-anchor="middle">R22</text>
+<text x="884" y="915" class="val" text-anchor="middle">100Ω</text>
+<line x1="908" y1="898" x2="940" y2="898" class="wire"/>
+<text x="936" y="892" class="nettext" text-anchor="end">RAMP</text>
+<text x="65" y="1012" class="note" text-anchor="start">触摸分压：V_RESET_G = 5V × R16 / (R17 + R_finger + R16)</text>
+<text x="65" y="1031" class="note" text-anchor="start">典型潮湿手指 100kΩ → Vg ≈ 4.2V；建议 R_finger &lt; 1.5MΩ（Q5 Vgs(th) ≤ 1.45V）</text>
+<text x="65" y="1050" class="note" text-anchor="start">按下：Q5 导通，C6–C8 经 R22=100Ω 快速放电（τ≈3ms）；松开：R16 拉低 Q5 关断，</text>
+<text x="65" y="1069" class="note" text-anchor="start">RAMP 从 0V 重新充电，4 段重新全亮并开始新一轮约 60s 倒计时。</text>
+<text x="65" y="1094" class="warn" text-anchor="start">注意：铜皮直接接触手指，无 ESD/TVS 保护；干燥皮肤或隔着绝缘层可能无法触发。</text>
+<text x="65" y="1116" class="small" text-anchor="start">PCB：顶面两块 4.57×5.59mm 焊盘（180×220mil），间隙 1.0mm，阻焊开窗、无钢网锡膏。</text>
+<text x="65" y="1134" class="small" text-anchor="start">触摸焊盘为裸铜/沉金或喷锡表面，不算 BOM 器件、不进入 CPL。</text>
+<rect x="980" y="840" width="720" height="316" rx="10" class="section"/>
+<text x="1000" y="866" class="sec-title" text-anchor="start">7. 时序计算、NGspice 检查与设计边界</text>
+<rect x="1000" y="884" width="350" height="138" rx="4" class="sym"/>
+<line x1="1086" y1="884" x2="1086" y2="1022" class="symline"/>
+<line x1="1170" y1="884" x2="1170" y2="1022" class="symline"/>
+<line x1="1252" y1="884" x2="1252" y2="1022" class="symline"/>
+<line x1="1000" y1="910" x2="1350" y2="910" class="symline"/>
+<line x1="1000" y1="932" x2="1350" y2="932" class="symline"/>
+<line x1="1000" y1="954" x2="1350" y2="954" class="symline"/>
+<line x1="1000" y1="976" x2="1350" y2="976" class="symline"/>
+<line x1="1000" y1="998" x2="1350" y2="998" class="symline"/>
+<text x="1005" y="902" class="th" text-anchor="start">灯段 / 阈值</text>
+<text x="1091" y="902" class="th" text-anchor="start">理想 RC</text>
+<text x="1175" y="902" class="th" text-anchor="start">IB=20nA/路</text>
+<text x="1257" y="902" class="th" text-anchor="start">IB=100nA/路</text>
+<text x="1005" y="924" class="td" text-anchor="start">SEG1 / 1.0V</text>
+<text x="1091" y="924" class="td" text-anchor="start">20.08s</text>
+<text x="1175" y="924" class="td" text-anchor="start">19.07s</text>
+<text x="1257" y="924" class="td" text-anchor="start">15.82s</text>
+<text x="1005" y="946" class="td" text-anchor="start">SEG2 / 1.5V</text>
+<text x="1091" y="946" class="td" text-anchor="start">32.11s</text>
+<text x="1175" y="946" class="td" text-anchor="start">30.37s</text>
+<text x="1257" y="946" class="td" text-anchor="start">24.92s</text>
+<text x="1005" y="968" class="td" text-anchor="start">SEG3 / 2.0V</text>
+<text x="1091" y="968" class="td" text-anchor="start">45.95s</text>
+<text x="1175" y="968" class="td" text-anchor="start">43.27s</text>
+<text x="1257" y="968" class="td" text-anchor="start">35.07s</text>
+<text x="1005" y="990" class="td" text-anchor="start">SEG4 / 2.5V</text>
+<text x="1091" y="990" class="td" text-anchor="start">62.38s</text>
+<text x="1175" y="990" class="td" text-anchor="start">58.37s</text>
+<text x="1257" y="990" class="td" text-anchor="start">46.47s</text>
+<text x="1000" y="1042" class="small" text-anchor="start">NGspice-47 行为级检查（rc_timing.cir，见 simulation/）：4 路比较器 + RC 斜坡；</text>
+<text x="1000" y="1058" class="small" text-anchor="start">20nA/路为 LM324 典型偏置，100nA/路为偏置上限估算；直流偏置使 C6–C8 被额外充电，</text>
+<text x="1000" y="1074" class="small" text-anchor="start">因此实际熄灭时间偏短。RC 元件 ±20% 容差进一步扩大离散性，实物需以实测为准。</text>
+<text x="1000" y="1098" class="note" text-anchor="start">• 计时为 RC 近似（非晶振/数字钟），建议按实测在物料允许范围内筛选 C6–C8；</text>
+<text x="1000" y="1116" class="warn" text-anchor="start">• 未做实物验证：上电顺序、LM324 输出高电平、触摸灵敏度需首板实测确认；</text>
+<text x="1000" y="1134" class="warn" text-anchor="start">• 无 ESD/TVS/PTC/反接保护；仅适配带限流保护的 5V USB 适配器；灯带总电流 ≤1.2A。</text>
+<text x="1000" y="1150" class="note" text-anchor="start">• 生产：仅 J1/J2 为扩展料；其余 36 个位号全部嘉立创基础库；全 SMD，无手焊。</text>
+<text x="40" y="1184" class="small" text-anchor="start">网表与生产文件：EasyEDA Pro 工程 “Segmented LED Hourglass.eprj2” · 2 层 65.0×45.0mm · 29 vias · 底层 GND 铺铜 · DRC 0 / 飞线 0</text>
+</svg>

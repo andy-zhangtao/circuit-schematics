@@ -1,0 +1,10 @@
+Segmented LED hourglass - NGspice-47 behavioral timing check
+Netlist: rc_timing.cir
+R13+R14+R15 = 3 MOhm; C6||C7||C8 = 30 uF; tau = 90 s; VCC = 5 V
+Comparator: ideal behavioral, VOH = 3.5 V
+
+IB per inverting input (4 inputs total) | SEG1 off | SEG2 off | SEG3 off | SEG4 off
+IB=0n   (total 0nA  )                | 20.07   32.12   45.97   62.37   
+IB=20n  (total 80nA )                | 19.07   30.37   43.27   58.37   
+IB=100n (total 400nA)                | 15.82   24.92   35.07   46.47   
+IB=300n (total 1200nA)                | 11.12   17.27   23.82   30.92   
