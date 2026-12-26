@@ -1,0 +1,32 @@
+* v2.0 hysteresis test: PIR held high (always motion), light ramp dark->bright->dark.
+* R7 fixed to 5.1k. Run from simulation/ so .include resolves.
+.include v2_mos_models.lib
+VV1 v5 0 DC 5
+II1 light 0 PULSE(0 0.45m 1.5 0.5 0.5 2.5 7)
+VV2 pir_out 0 DC 3.3
+CC1 v5 0 10u
+CC2 v5 0 100n
+CC3 v5 0 10u
+CC4 v5 0 100n
+CC5 v5 0 100n
+CC6 ctrl 0 100n
+RR3 v5 light 10k
+RR6 light ctrl 100k
+RR10 light light_g 100k
+RR11 light_g 0 100k
+RR7 ctrl 0 5.1k
+RR8 ctrl gate 100
+RR9 gate 0 1meg
+RR12 v5 gp 100k
+RR13 pir_out 0 100k
+RLOAD v5 led_ret 5
+XQ1 led_ret gate 0 AO3400A
+XQ3 gp light_g n_mid AO3400A
+XQ4 n_mid pir_out 0 AO3400A
+XQ5 ctrl gp v5 AO3401A
+.tran 1m 8 0 1m
+.control
+run
+quit
+.endc
+.end

@@ -1,26 +1,26 @@
-Designator,Quantity,Value,Description,Suggested MPN,Package,Notes
-J1,1,USB-C 5V IN,USB-C power-only receptacle,USB-C 16P/6P SMD,USB-C SMD,Only power; D+/D- NC; CC1/CC2 need 5.1k pulldowns
-R1,1,5.1k,Resistor 1%,,0805,CC1 pulldown
-R2,1,5.1k,Resistor 1%,,0805,CC2 pulldown
-F1,1,2A PTC,Resettable fuse hold 2A,,1812,Voltage rating >= 6V
-D1,1,SMF6.0A,Unidirectional TVS 6.0V,SMF6.0A,SOD-123FL,Cathode to +5V; anode to GND; LCSC C2980406
-C2,1,100nF/16V,MLCC X7R,,0805,Input decoupling
-C1,1,470uF/10V,Aluminum electrolytic SMD polarized,,SMD electrolytic,Place near J2; observe polarity
-Q2,1,SMD phototransistor,2-pin NPN phototransistor,PT19-21C/L41/TR8 or equivalent,SMD 2-pin,Collector to LIGHT; emitter to GND
-R3,1,10k,Resistor 1%,,0805,LIGHT pull-up to +5V
-RP1,1,100k,Trimmer potentiometer 3-pin SMD,,SMD 3-pin,Wiper to THRESH; ends across +5V/GND
-R4,1,100k,Resistor 1%,,0805,PIR_REF divider top
-R5,1,100k,Resistor 1%,,0805,PIR_REF divider bottom
-R13,1,100k,Resistor 1%,,0805,PIR_OUT pulldown to GND
-J3,1,1x3 2.54mm SMD female header,PIR module socket,SSM-103-L-SV (LCSC C5760831),1x3 SMD female 2.54mm,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501
-C5,1,100nF/16V,MLCC X7R,,0805,PIR VCC decoupling
-U1,1,MCP6547,Dual comparator rail-to-rail input open-drain output,MCP6547T-I/SN or MCP6547-E/SN,SOIC-8,Rail-to-rail inputs; pin-compatible with LM393; pin8 +5V pin4 GND
-R6,1,100k,Resistor 1%,,0805,Hysteresis LIGHT-Ctrl (approx 0.45V)
-R7,1,100k,Resistor 1%,,0805,CTRL pull-up to +5V
-C6,1,100nF/16V,MLCC X7R,,0805,CTRL noise filter
-C3,1,10uF/16V,MLCC X5R/X7R,,0805,U1 supply decoupling
-C4,1,100nF/16V,MLCC X7R,,0805,U1 supply decoupling
-R8,1,100 ohm,Resistor 1%,,0805,Gate series resistor
-R9,1,1M,Resistor 1%,,0805,Gate pull-down to GND
-Q1,1,AO3400A,N-channel logic-level MOSFET,AO3400A,SOT-23,Pin1 G; pin2 S; pin3 D; use AOD4184 (TO-252) if strip >1.5A
-J2,1,2P output >=2A,Pluggable terminal block or JST-XH 2P SMD,,SMD 3.81/5.08mm or JST-XH 2P SMD,Pin1 +5V; pin2 LED_RET (strip negative)
+Designator,Quantity,Value,Description,Suggested MPN,LCSC Part,Package,Library,Assembly,Notes
+J1,1,USB-C 6P SMD,HOAUC HYCW579-USBC06-650B USB-C power-only 6P SMD,HYCW579-USBC06-650B,C42400240,USB-C-SMD_HYCW579-USBC06-650B,Extended,SMT,Pure SMD; no PTH slots; A9/B9 VBUS; A5/B5 CC; A12/B12+shell GND
+R1,1,5.1k,Resistor 1%,0805W8F5101T5E,C27834,R0805,Basic,SMT,CC1 pulldown
+R2,1,5.1k,Resistor 1%,0805W8F5101T5E,C27834,R0805,Basic,SMT,CC2 pulldown
+C1,1,10uF/25V,MLCC X7R,CL21A106KAYNNNE,C15850,C0805,Basic,SMT,+5V bulk decoupling near J2 output
+C2,1,100nF,MLCC X7R,CC0805KRX7R9BB104,C49678,C0805,Basic,SMT,Input high-frequency decoupling
+C3,1,10uF/25V,MLCC X7R,CL21A106KAYNNNE,C15850,C0805,Basic,SMT,Logic supply decoupling
+C4,1,100nF,MLCC X7R,CC0805KRX7R9BB104,C49678,C0805,Basic,SMT,Logic supply decoupling
+C5,1,100nF,MLCC X7R,CC0805KRX7R9BB104,C49678,C0805,Basic,SMT,PIR VCC decoupling
+C6,1,100nF,MLCC X7R,CC0805KRX7R9BB104,C49678,C0805,Basic,SMT,CTRL noise filter (with R7)
+R3,1,10k,Resistor 1%,0805W8F1002T5E,C17414,R0805,Basic,SMT,LIGHT pull-up to +5V
+Q2,1,SMD phototransistor,Chau Light ZSPT-1608C-08-Z3 NPN phototransistor,ZSPT-1608C-08-Z3,C5337510,OPTO-SMD_L1.6-W0.8_PT0603,Extended,SMT,Pin1 E=GND; pin2 C=LIGHT; keep away from LED light
+R10,1,100k,Resistor 1%,0805W8F1003T5E,C149504,R0805,Basic,SMT,LIGHT to LIGHT_G divider top
+R11,1,100k,Resistor 1%,0805W8F1003T5E,C149504,R0805,Basic,SMT,LIGHT_G to GND divider bottom
+R6,1,100k,Resistor 1%,0805W8F1003T5E,C149504,R0805,Basic,SMT,Positive feedback CTRL to LIGHT
+R13,1,100k,Resistor 1%,0805W8F1003T5E,C149504,R0805,Basic,SMT,PIR_OUT pulldown to GND
+R12,1,100k,Resistor 1%,0805W8F1003T5E,C149504,R0805,Basic,SMT,G_P pull-up to +5V
+R7,1,5.1k,Resistor 1%,0805W8F5101T5E,C27834,R0805,Basic,SMT,CTRL pulldown to GND; critical off-state fix (5.1k rejects R6/LIGHT crosstalk)
+R8,1,100,Resistor 1%,0805W8F1000T5E,C17408,R0805,Basic,SMT,Gate series resistor
+R9,1,1M,Resistor 1%,0805W8F1004T5E,C17514,R0805,Basic,SMT,Gate pulldown to GND
+Q3,1,AO3400A,N-channel logic-level MOSFET,AO3400A,C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,Basic,SMT,Pin1 G=LIGHT_G; pin2 S=N_MID; pin3 D=G_P
+Q4,1,AO3400A,N-channel logic-level MOSFET,AO3400A,C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,Basic,SMT,Pin1 G=PIR_OUT; pin2 S=GND; pin3 D=N_MID
+Q5,1,AO3401A,P-channel logic-level MOSFET,AO3401A,C15127,SOT-23_L2.9-W1.3-P1.90-LS2.4-BR,Basic,SMT,Pin1 G=G_P; pin2 S=+5V; pin3 D=CTRL
+Q1,1,AO3400A,N-channel logic-level MOSFET,AO3400A,C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,Basic,SMT,Low-side LED strip switch; pin1 G=GATE; pin2 S=GND; pin3 D=LED_RET
+J2,1,XH2.54 2P SMD,2P SMD wire-to-board header (>=2A),BX-XH2.54-2PLT,C18077881,CONN-SMD_2P-P2.50_BX-XH2.54-2PLT,Extended,SMT,Pin1 +5V; pin2 LED_RET (strip negative)
+J3,1,1x3 2.54mm SMD female header,Samtec SSM-103-L-SV PIR socket,SSM-103-L-SV,C5760831,HDR-SMD_SSM-103-L-SV,Extended,SMT,Pin1 +5V; pin2 PIR_OUT; pin3 GND; plug HC-SR501 (not soldered)

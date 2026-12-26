@@ -1,437 +1,347 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1040" viewBox="0 0 1720 1040">
-<title>PIR + 光敏 5V LED 灯条开关电路原理图</title>
-<desc>USB-C 5V 供电，光敏三极管与 PIR 模块经 MCP6547 双比较器线与逻辑控制 N-MOS，输出 5V LED 灯条接口。</desc>
+<title>PIR + 光敏 5V LED 灯条开关电路原理图 v2.0</title>
+<desc>v2.0：USB-C 5V 供电，光敏三极管与 PIR 经离散 MOS 逻辑（Q3/Q4/Q5）控制低边 N-MOS，全 SMD 嘉立创 SMT，无比较器、无手焊件。</desc>
 <style>
   text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
-  .wire { stroke: #1f2937; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .symline { stroke: #111827; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .sym { fill: #ffffff; stroke: #111827; stroke-width: 2.4; }
-  .pwrline { stroke: #b91c1c; stroke-width: 2.2; fill: none; }
-  .lightline { stroke: #d97706; stroke-width: 2; fill: none; }
+  .wire { stroke: #1f2937; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .symline { stroke: #111827; stroke-width: 2.3; fill: none; stroke-linecap: round; }
+  .sym { fill: #ffffff; stroke: #111827; stroke-width: 2.1; }
   .ref { font-size: 13px; font-weight: 700; fill: #111827; }
   .val { font-size: 12px; fill: #4b5563; }
-  .pin { font-size: 10.5px; fill: #6b7280; }
-  .pinmid { font-size: 16px; font-weight: 700; fill: #111827; }
-  .pinnum { font-size: 9.5px; fill: #6b7280; }
-  .pwrtxt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
-  .nettext { font-size: 12px; font-weight: 700; fill: #1d4ed8; }
+  .pin { font-size: 11px; fill: #374151; }
+  .nettext { font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
   .section { fill: #fbfdff; stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 6 5; }
   .sec-title { font-size: 15px; font-weight: 700; fill: #334155; }
   .h1 { font-size: 26px; font-weight: 700; fill: #0f172a; }
   .sub { font-size: 13px; fill: #64748b; }
   .note { font-size: 12px; fill: #475569; }
-  .legend { font-size: 12.5px; fill: #334155; }
-  .tb { fill: #ffffff; stroke: #334155; stroke-width: 1.6; }
-  .tbl { stroke: #94a3b8; stroke-width: 1; }
+  .warn { font-size: 12px; font-weight: 700; fill: #b45309; }
+  .th { font-size: 12px; font-weight: 700; fill: #1e293b; }
+  .td { font-size: 12px; fill: #334155; }
 </style>
 <rect x="0" y="0" width="1720" height="1040" fill="#ffffff"/>
-<text x="40" y="46" class="h1" text-anchor="start" >PIR + 光敏 5V LED 灯条开关电路</text>
-<text x="40" y="68" class="sub" text-anchor="start" >纯硬件 · 无 MCU · USB-C 5V 供电 · 嘉立创 SMT 贴片（PIR 模块通过排母插接）· Rev B / v1.1</text>
+<text x="40" y="46" class="h1" text-anchor="start">PIR + 光敏 5V LED 灯条开关电路</text>
+<text x="40" y="68" class="sub" text-anchor="start">纯硬件 · 无 MCU · USB-C 5V 供电 · 全 SMD 嘉立创 SMT（无手焊件）· 离散 MOS 逻辑（无比较器）· Rev C / v2.0</text>
 <rect x="40" y="80" width="520" height="350" rx="10" class="section"/>
-<text x="60" y="108" class="sec-title" text-anchor="start" >1. 电源输入（USB-C 5V）</text>
+<text x="60" y="108" class="sec-title" text-anchor="start">1. 电源输入（USB-C 5V，纯 SMD 6P）</text>
+<rect x="70" y="130" width="165" height="190" rx="8" class="sym"/>
+<text x="82" y="152" class="ref" text-anchor="start">J1</text>
+<text x="82" y="170" class="val" text-anchor="start">HYCW579-USBC06-650B</text>
+<text x="82" y="192" class="pin" text-anchor="start">USB-C 6P SMD 卧贴</text>
+<text x="82" y="209" class="pin" text-anchor="start">LCSC C42400240（扩展料）</text>
+<text x="82" y="226" class="pin" text-anchor="start">A9 / B9  → +5V</text>
+<text x="82" y="243" class="pin" text-anchor="start">A5 → CC1，B5 → CC2</text>
+<text x="82" y="260" class="pin" text-anchor="start">A12 / B12 + 7-10 → GND</text>
+<text x="82" y="277" class="pin" text-anchor="start">仅取电，无 D+/D−</text>
+<text x="82" y="294" class="pin" text-anchor="start">无 PTH 槽孔 / 定位孔</text>
+<circle cx="240" cy="152" r="4" fill="#1d4ed8"/>
+<text x="248" y="156" class="nettext" text-anchor="start">+5V</text>
+<line x1="248" y1="152" x2="518" y2="152" class="wire"/>
+<line x1="235" y1="222" x2="285" y2="222" class="wire"/>
+<text x="246" y="214" class="nettext" text-anchor="start">CC1</text>
+<line x1="261" y1="222" x2="285" y2="222" class="wire"/>
+<line x1="367" y1="222" x2="391" y2="222" class="wire"/>
+<rect x="285" y="208" width="82" height="28" rx="4" class="sym"/>
+<text x="326.0" y="202" class="ref" text-anchor="middle">R1</text>
+<text x="326.0" y="227" class="val" text-anchor="middle">5.1k</text>
+<text x="397" y="226" class="nettext" text-anchor="start">GND</text>
+<line x1="235" y1="272" x2="285" y2="272" class="wire"/>
+<text x="246" y="264" class="nettext" text-anchor="start">CC2</text>
+<line x1="261" y1="272" x2="285" y2="272" class="wire"/>
+<line x1="367" y1="272" x2="391" y2="272" class="wire"/>
+<rect x="285" y="258" width="82" height="28" rx="4" class="sym"/>
+<text x="326.0" y="252" class="ref" text-anchor="middle">R2</text>
+<text x="326.0" y="277" class="val" text-anchor="middle">5.1k</text>
+<text x="397" y="276" class="nettext" text-anchor="start">GND</text>
+<line x1="388" y1="152" x2="388" y2="178" class="wire"/>
+<line x1="388" y1="178" x2="388" y2="190" class="wire"/>
+<line x1="373" y1="190" x2="403" y2="190" class="symline"/>
+<line x1="373" y1="198" x2="403" y2="198" class="symline"/>
+<line x1="388" y1="198" x2="388" y2="212" class="wire"/>
+<text x="410" y="191" class="ref" text-anchor="start">C2</text>
+<text x="410" y="206" class="val" text-anchor="start">100nF</text>
+<line x1="388" y1="260" x2="388" y2="270" class="wire"/>
+<line x1="378" y1="270" x2="398" y2="270" class="symline"/>
+<line x1="382" y1="276" x2="394" y2="276" class="symline"/>
+<line x1="386" y1="282" x2="390" y2="282" class="symline"/>
+<line x1="447" y1="152" x2="447" y2="178" class="wire"/>
+<line x1="447" y1="178" x2="447" y2="190" class="wire"/>
+<line x1="432" y1="190" x2="462" y2="190" class="symline"/>
+<line x1="432" y1="198" x2="462" y2="198" class="symline"/>
+<line x1="447" y1="198" x2="447" y2="212" class="wire"/>
+<text x="469" y="191" class="ref" text-anchor="start">C3</text>
+<text x="469" y="206" class="val" text-anchor="start">10uF</text>
+<line x1="447" y1="260" x2="447" y2="270" class="wire"/>
+<line x1="437" y1="270" x2="457" y2="270" class="symline"/>
+<line x1="441" y1="276" x2="453" y2="276" class="symline"/>
+<line x1="445" y1="282" x2="449" y2="282" class="symline"/>
+<line x1="506" y1="152" x2="506" y2="178" class="wire"/>
+<line x1="506" y1="178" x2="506" y2="190" class="wire"/>
+<line x1="491" y1="190" x2="521" y2="190" class="symline"/>
+<line x1="491" y1="198" x2="521" y2="198" class="symline"/>
+<line x1="506" y1="198" x2="506" y2="212" class="wire"/>
+<text x="528" y="191" class="ref" text-anchor="start">C1</text>
+<text x="528" y="206" class="val" text-anchor="start">10uF</text>
+<line x1="506" y1="260" x2="506" y2="270" class="wire"/>
+<line x1="496" y1="270" x2="516" y2="270" class="symline"/>
+<line x1="500" y1="276" x2="512" y2="276" class="symline"/>
+<line x1="504" y1="282" x2="508" y2="282" class="symline"/>
+<text x="70" y="366" class="note" text-anchor="start">+5V：顶层 20 mil + 底层 50 mil 并联母线到 J2；C1/C3 10µF，C2/C4 100nF</text>
+<text x="70" y="388" class="warn" text-anchor="start">已移除 F1 PTC、D1 TVS 与 470µF 电解；输入保护依赖 USB 适配器</text>
+<text x="70" y="410" class="note" text-anchor="start">全部 25 个位号 SMD；扩展料仅 J1 / Q2 / J2 / J3 四种</text>
 <rect x="40" y="440" width="520" height="350" rx="10" class="section"/>
-<text x="60" y="468" class="sec-title" text-anchor="start" >2. 环境亮度检测</text>
+<text x="60" y="468" class="sec-title" text-anchor="start">2. 环境亮度检测（固定阈值，R6 正反馈）</text>
+<rect x="70" y="500" width="150" height="105" rx="8" class="sym"/>
+<text x="82" y="522" class="ref" text-anchor="start">Q2</text>
+<text x="82" y="540" class="val" text-anchor="start">ZSPT-1608C-08-Z3</text>
+<text x="82" y="562" class="pin" text-anchor="start">0603 光敏三极管</text>
+<text x="82" y="579" class="pin" text-anchor="start">pin2 C → LIGHT</text>
+<text x="82" y="596" class="pin" text-anchor="start">pin1 E → GND</text>
+<circle cx="235" cy="532" r="4" fill="#1d4ed8"/>
+<text x="243" y="536" class="nettext" text-anchor="start">LIGHT</text>
+<circle cx="235" cy="580" r="4" fill="#1d4ed8"/>
+<text x="243" y="584" class="nettext" text-anchor="start">GND</text>
+<line x1="296" y1="505" x2="320" y2="505" class="wire"/>
+<line x1="412" y1="505" x2="436" y2="505" class="wire"/>
+<rect x="320" y="491" width="92" height="28" rx="4" class="sym"/>
+<text x="366.0" y="485" class="ref" text-anchor="middle">R3</text>
+<text x="366.0" y="510" class="val" text-anchor="middle">10k</text>
+<text x="292" y="509" class="nettext" text-anchor="end">+5V</text>
+<text x="440" y="509" class="nettext" text-anchor="start">LIGHT</text>
+<line x1="296" y1="568" x2="320" y2="568" class="wire"/>
+<line x1="412" y1="568" x2="436" y2="568" class="wire"/>
+<rect x="320" y="554" width="92" height="28" rx="4" class="sym"/>
+<text x="366.0" y="548" class="ref" text-anchor="middle">R6</text>
+<text x="366.0" y="573" class="val" text-anchor="middle">100k</text>
+<text x="292" y="572" class="nettext" text-anchor="end">LIGHT</text>
+<text x="440" y="572" class="nettext" text-anchor="start">CTRL</text>
+<line x1="296" y1="631" x2="320" y2="631" class="wire"/>
+<line x1="412" y1="631" x2="436" y2="631" class="wire"/>
+<rect x="320" y="617" width="92" height="28" rx="4" class="sym"/>
+<text x="366.0" y="611" class="ref" text-anchor="middle">R10</text>
+<text x="366.0" y="636" class="val" text-anchor="middle">100k</text>
+<text x="292" y="635" class="nettext" text-anchor="end">LIGHT</text>
+<text x="440" y="635" class="nettext" text-anchor="start">LIGHT_G</text>
+<line x1="296" y1="694" x2="320" y2="694" class="wire"/>
+<line x1="412" y1="694" x2="436" y2="694" class="wire"/>
+<rect x="320" y="680" width="92" height="28" rx="4" class="sym"/>
+<text x="366.0" y="674" class="ref" text-anchor="middle">R11</text>
+<text x="366.0" y="699" class="val" text-anchor="middle">100k</text>
+<text x="292" y="698" class="nettext" text-anchor="end">LIGHT_G</text>
+<text x="440" y="698" class="nettext" text-anchor="start">GND</text>
+<text x="65" y="744" class="note" text-anchor="start">R6 从 CTRL 反馈到 LIGHT：灯亮时抬高 LIGHT，形成回差</text>
+<text x="65" y="764" class="warn" text-anchor="start">取消 RP1 后无手动阈值；Q2 必须避开灯条直射</text>
+<text x="65" y="784" class="note" text-anchor="start">LIGHT_G = LIGHT/2；亮环境 Q2 导通 → Q3 关断</text>
 <rect x="590" y="80" width="570" height="330" rx="10" class="section"/>
-<text x="610" y="108" class="sec-title" text-anchor="start" >3. PIR 模块接口与参考电压</text>
+<text x="610" y="108" class="sec-title" text-anchor="start">3. PIR 模块接口（排母插接，不贴片）</text>
+<rect x="620" y="130" width="200" height="170" rx="8" class="sym"/>
+<text x="632" y="152" class="ref" text-anchor="start">J3</text>
+<text x="632" y="170" class="val" text-anchor="start">SSM-103-L-SV</text>
+<text x="632" y="192" class="pin" text-anchor="start">1×3 2.54mm SMD 排母</text>
+<text x="632" y="209" class="pin" text-anchor="start">LCSC C5760831（扩展料）</text>
+<text x="632" y="226" class="pin" text-anchor="start">pin1 → +5V</text>
+<text x="632" y="243" class="pin" text-anchor="start">pin2 → PIR_OUT</text>
+<text x="632" y="260" class="pin" text-anchor="start">pin3 → GND</text>
+<text x="632" y="277" class="pin" text-anchor="start">插 HC-SR501（自备）</text>
+<circle cx="832" cy="167" r="4" fill="#1d4ed8"/>
+<text x="840" y="171" class="nettext" text-anchor="start">+5V</text>
+<circle cx="832" cy="202" r="4" fill="#1d4ed8"/>
+<text x="840" y="206" class="nettext" text-anchor="start">PIR_OUT</text>
+<circle cx="832" cy="237" r="4" fill="#1d4ed8"/>
+<text x="840" y="241" class="nettext" text-anchor="start">GND</text>
+<line x1="836" y1="290" x2="860" y2="290" class="wire"/>
+<line x1="952" y1="290" x2="976" y2="290" class="wire"/>
+<rect x="860" y="276" width="92" height="28" rx="4" class="sym"/>
+<text x="906.0" y="270" class="ref" text-anchor="middle">R13</text>
+<text x="906.0" y="295" class="val" text-anchor="middle">100k</text>
+<text x="832" y="294" class="nettext" text-anchor="end">PIR_OUT</text>
+<text x="980" y="294" class="nettext" text-anchor="start">GND</text>
+<line x1="1000" y1="155" x2="1000" y2="167" class="wire"/>
+<line x1="985" y1="167" x2="1015" y2="167" class="symline"/>
+<line x1="985" y1="175" x2="1015" y2="175" class="symline"/>
+<line x1="1000" y1="175" x2="1000" y2="189" class="wire"/>
+<text x="1022" y="168" class="ref" text-anchor="start">C5</text>
+<text x="1022" y="183" class="val" text-anchor="start">100nF</text>
+<text x="1000" y="147" class="nettext" text-anchor="middle">+5V</text>
+<line x1="1000" y1="240" x2="1000" y2="250" class="wire"/>
+<line x1="990" y1="250" x2="1010" y2="250" class="symline"/>
+<line x1="994" y1="256" x2="1006" y2="256" class="symline"/>
+<line x1="998" y1="262" x2="1002" y2="262" class="symline"/>
+<text x="610" y="330" class="note" text-anchor="start">HC-SR501 输出高约 3.3V 驱动 Q4；R13 下拉防悬浮</text>
+<text x="610" y="352" class="note" text-anchor="start">3 针顺序可能因批次不同；J3 丝印已标 5V / OUT / GND</text>
+<text x="610" y="374" class="note" text-anchor="start">C5 就近去耦；模块预热 30–60s，延时由模块电位器设定</text>
 <rect x="590" y="440" width="570" height="350" rx="10" class="section"/>
-<text x="610" y="468" class="sec-title" text-anchor="start" >4. 比较与线与逻辑（MCP6547）</text>
+<text x="610" y="468" class="sec-title" text-anchor="start">4. 离散 MOS 逻辑（暗 AND PIR → 高边驱动 CTRL）</text>
+<rect x="610" y="480" width="140" height="115" rx="8" class="sym"/>
+<text x="622" y="502" class="ref" text-anchor="start">Q3</text>
+<text x="622" y="520" class="val" text-anchor="start">AO3400A N-MOS</text>
+<text x="622" y="542" class="pin" text-anchor="start">pin1 G ← LIGHT_G</text>
+<text x="622" y="559" class="pin" text-anchor="start">pin2 S → N_MID</text>
+<text x="622" y="576" class="pin" text-anchor="start">pin3 D → G_P</text>
+<rect x="950" y="480" width="165" height="115" rx="8" class="sym"/>
+<text x="962" y="502" class="ref" text-anchor="start">Q5</text>
+<text x="962" y="520" class="val" text-anchor="start">AO3401A P-MOS</text>
+<text x="962" y="542" class="pin" text-anchor="start">pin1 G ← G_P</text>
+<text x="962" y="559" class="pin" text-anchor="start">pin2 S → +5V</text>
+<text x="962" y="576" class="pin" text-anchor="start">pin3 D → CTRL</text>
+<line x1="750" y1="520" x2="950" y2="520" class="wire"/>
+<circle cx="840" cy="520" r="4" fill="#1d4ed8"/>
+<text x="840" y="512" class="nettext" text-anchor="middle">G_P</text>
+<circle cx="755" cy="565" r="4" fill="#1d4ed8"/>
+<text x="763" y="569" class="nettext" text-anchor="start">N_MID</text>
+<circle cx="1118" cy="530" r="4" fill="#1d4ed8"/>
+<text x="1126" y="534" class="nettext" text-anchor="start">CTRL</text>
+<circle cx="1118" cy="570" r="4" fill="#1d4ed8"/>
+<text x="1126" y="574" class="nettext" text-anchor="start">+5V</text>
+<rect x="610" y="630" width="140" height="105" rx="8" class="sym"/>
+<text x="622" y="652" class="ref" text-anchor="start">Q4</text>
+<text x="622" y="670" class="val" text-anchor="start">AO3400A N-MOS</text>
+<text x="622" y="692" class="pin" text-anchor="start">pin1 G ← PIR_OUT</text>
+<text x="622" y="709" class="pin" text-anchor="start">pin2 S → GND</text>
+<text x="622" y="726" class="pin" text-anchor="start">pin3 D → N_MID</text>
+<line x1="766" y1="655" x2="790" y2="655" class="wire"/>
+<line x1="882" y1="655" x2="906" y2="655" class="wire"/>
+<rect x="790" y="641" width="92" height="28" rx="4" class="sym"/>
+<text x="836.0" y="635" class="ref" text-anchor="middle">R12</text>
+<text x="836.0" y="660" class="val" text-anchor="middle">100k</text>
+<text x="766" y="647" class="nettext" text-anchor="start">+5V</text>
+<text x="886" y="647" class="nettext" text-anchor="start">G_P</text>
+<line x1="951" y1="655" x2="975" y2="655" class="wire"/>
+<line x1="1067" y1="655" x2="1091" y2="655" class="wire"/>
+<rect x="975" y="641" width="92" height="28" rx="4" class="sym"/>
+<text x="1021.0" y="635" class="ref" text-anchor="middle">R7</text>
+<text x="1021.0" y="660" class="val" text-anchor="middle">5.1k</text>
+<text x="951" y="647" class="nettext" text-anchor="start">CTRL</text>
+<text x="1071" y="647" class="nettext" text-anchor="start">GND</text>
+<line x1="1095" y1="690" x2="1095" y2="702" class="wire"/>
+<line x1="1080" y1="702" x2="1110" y2="702" class="symline"/>
+<line x1="1080" y1="710" x2="1110" y2="710" class="symline"/>
+<line x1="1095" y1="710" x2="1095" y2="724" class="wire"/>
+<text x="1117" y="703" class="ref" text-anchor="start">C6</text>
+<text x="1117" y="718" class="val" text-anchor="start">100nF</text>
+<text x="1095" y="682" class="nettext" text-anchor="middle">CTRL</text>
+<line x1="1095" y1="760" x2="1095" y2="770" class="wire"/>
+<line x1="1085" y1="770" x2="1105" y2="770" class="symline"/>
+<line x1="1089" y1="776" x2="1101" y2="776" class="symline"/>
+<line x1="1093" y1="782" x2="1097" y2="782" class="symline"/>
+<text x="610" y="758" class="note" text-anchor="start">Q3/Q4 同时导通 → G_P 低 → Q5 开 → CTRL≈5V</text>
+<text x="610" y="778" class="note" text-anchor="start">否则 R12 拉高 G_P → Q5 关，R7 把 CTRL 拉低</text>
 <rect x="1190" y="80" width="490" height="710" rx="10" class="section"/>
-<text x="1210" y="108" class="sec-title" text-anchor="start" >5. MOS 开关与 LED 灯条输出</text>
-<rect x="62" y="140" width="108" height="170" rx="8" class="sym"/>
-<text x="72" y="163" class="ref" text-anchor="start" >J1</text>
-<text x="72" y="185" class="val" text-anchor="start" >USB-C</text>
-<text x="72" y="201" class="val" text-anchor="start" >5V 输入</text>
-<text x="164" y="165" class="pin" text-anchor="end" >VBUS</text>
-<text x="164" y="200" class="pin" text-anchor="end" >CC1</text>
-<text x="164" y="230" class="pin" text-anchor="end" >CC2</text>
-<text x="164" y="270" class="pin" text-anchor="end" >GND</text>
-<polyline class="wire" points="170,170 230,170"/>
-<rect x="230" y="161" width="60" height="18" rx="0" class="sym"/>
-<line x1="230" y1="170" x2="290" y2="170" class="symline"/>
-<text x="260" y="153" class="ref" text-anchor="middle" >F1</text>
-<text x="260" y="196" class="val" text-anchor="middle" >2A PTC</text>
-<polyline class="wire" points="290,170 335,170"/>
-<circle cx="335" cy="170" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="335,170 495,170"/>
-<line x1="495" y1="170" x2="495" y2="158" class="pwrline"/>
-<polygon points="495,150 489,159 501,159" fill="#b91c1c"/>
-<text x="495" y="144" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="335,170 335,202"/>
-<line x1="335" y1="202" x2="335" y2="212" class="symline"/>
-<line x1="335" y1="228" x2="335" y2="238" class="symline"/>
-<line x1="325" y1="212" x2="345" y2="212" class="symline"/>
-<polygon points="335,212 326,228 344,228" fill="#fff" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
-<text x="351" y="220" class="ref" text-anchor="start" >D1</text>
-<text x="351" y="235" class="val" text-anchor="start" >SMF6.0A</text>
-<polyline class="wire" points="335,238 335,275"/>
-<line x1="335" y1="275" x2="335" y2="285" class="symline"/>
-<line x1="324" y1="285" x2="346" y2="285" class="symline"/>
-<line x1="328" y1="291" x2="342" y2="291" class="symline"/>
-<line x1="332" y1="297" x2="338" y2="297" class="symline"/>
-<circle cx="435" cy="170" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="435,170 435,203"/>
-<line x1="435" y1="203" x2="435" y2="221" class="symline"/>
-<line x1="435" y1="229" x2="435" y2="247" class="symline"/>
-<line x1="422" y1="221" x2="448" y2="221" class="symline"/>
-<line x1="422" y1="229" x2="448" y2="229" class="symline"/>
-<text x="453" y="223" class="ref" text-anchor="start" >C2</text>
-<text x="453" y="238" class="val" text-anchor="start" >100nF</text>
-<polyline class="wire" points="435,247 435,280"/>
-<line x1="435" y1="280" x2="435" y2="290" class="symline"/>
-<line x1="424" y1="290" x2="446" y2="290" class="symline"/>
-<line x1="428" y1="296" x2="442" y2="296" class="symline"/>
-<line x1="432" y1="302" x2="438" y2="302" class="symline"/>
-<polyline class="wire" points="170,205 285,205 285,246"/>
-<rect x="278.0" y="246.0" width="14" height="44" rx="0" class="sym"/>
-<text x="301" y="261" class="ref" text-anchor="start" >R1</text>
-<text x="301" y="276" class="val" text-anchor="start" >5.1k</text>
-<polyline class="wire" points="285,290 285,312"/>
-<line x1="285" y1="312" x2="285" y2="322" class="symline"/>
-<line x1="274" y1="322" x2="296" y2="322" class="symline"/>
-<line x1="278" y1="328" x2="292" y2="328" class="symline"/>
-<line x1="282" y1="334" x2="288" y2="334" class="symline"/>
-<polyline class="wire" points="170,235 220,235 220,246"/>
-<rect x="213.0" y="246.0" width="14" height="44" rx="0" class="sym"/>
-<text x="236" y="261" class="ref" text-anchor="start" >R2</text>
-<text x="236" y="276" class="val" text-anchor="start" >5.1k</text>
-<polyline class="wire" points="220,290 220,312"/>
-<line x1="220" y1="312" x2="220" y2="322" class="symline"/>
-<line x1="209" y1="322" x2="231" y2="322" class="symline"/>
-<line x1="213" y1="328" x2="227" y2="328" class="symline"/>
-<line x1="217" y1="334" x2="223" y2="334" class="symline"/>
-<polyline class="wire" points="170,275 190,275 190,340"/>
-<line x1="190" y1="340" x2="190" y2="350" class="symline"/>
-<line x1="179" y1="350" x2="201" y2="350" class="symline"/>
-<line x1="183" y1="356" x2="197" y2="356" class="symline"/>
-<line x1="187" y1="362" x2="193" y2="362" class="symline"/>
-<text x="62" y="372" class="note" text-anchor="start" >D+/D− 悬空（仅取电）</text>
-<text x="62" y="394" class="note" text-anchor="start" >5V 大电流路径：J1 → F1 → +5V 母线 → J2；C1 470µF 放在灯条座旁（见第 5 区）</text>
-<text x="62" y="416" class="note" text-anchor="start" >CC1/CC2 各接 5.1kΩ 到地，让 USB-C 电源输出 5V</text>
-<line x1="130" y1="500" x2="130" y2="488" class="pwrline"/>
-<polygon points="130,480 124,489 136,489" fill="#b91c1c"/>
-<text x="130" y="474" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="130,500 130,528"/>
-<rect x="123.0" y="528.0" width="14" height="44" rx="0" class="sym"/>
-<text x="146" y="541" class="ref" text-anchor="start" >R3</text>
-<text x="146" y="556" class="val" text-anchor="start" >10k</text>
-<polyline class="wire" points="130,572 130,600"/>
-<circle cx="130" cy="600" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="130,600 250,600"/>
-<rect x="255" y="590" width="52.0" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="281.0" y="604.2" class="nettext" text-anchor="middle" >LIGHT</text>
-<circle cx="130" cy="650" r="28" fill="#fff" stroke="#111827" stroke-width="2.4"/>
-<line x1="130" y1="600" x2="130" y2="622" class="symline"/>
-<line x1="130" y1="678" x2="130" y2="700" class="symline"/>
-<line x1="122" y1="635" x2="122" y2="665" class="symline"/>
-<line x1="122" y1="643" x2="130" y2="622" class="symline"/>
-<line x1="122" y1="657" x2="130" y2="678" class="symline"/>
-<polygon points="126,673 133,663 124,662" fill="#111827"/>
-<line x1="182" y1="612" x2="154" y2="628" class="lightline"/>
-<polygon points="154,628 163,626 158,620" fill="#d97706"/>
-<line x1="182" y1="632" x2="154" y2="648" class="lightline"/>
-<polygon points="154,648 163,646 158,640" fill="#d97706"/>
-<text x="192" y="646" class="ref" text-anchor="start" >Q2</text>
-<text x="192" y="662" class="val" text-anchor="start" >光敏三极管 SMD</text>
-<polyline class="wire" points="130,700 130,725"/>
-<line x1="130" y1="725" x2="130" y2="735" class="symline"/>
-<line x1="119" y1="735" x2="141" y2="735" class="symline"/>
-<line x1="123" y1="741" x2="137" y2="741" class="symline"/>
-<line x1="127" y1="747" x2="133" y2="747" class="symline"/>
-<line x1="370" y1="505" x2="370" y2="493" class="pwrline"/>
-<polygon points="370,485 364,494 376,494" fill="#b91c1c"/>
-<text x="370" y="479" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="370,505 370,550"/>
-<rect x="363" y="550" width="14" height="70" rx="0" class="sym"/>
-<line x1="412" y1="585" x2="386" y2="585" class="symline"/>
-<polygon points="378,585 388,580 388,590" fill="#111827"/>
-<text x="354" y="579" class="ref" text-anchor="end" >RP1</text>
-<text x="354" y="595" class="val" text-anchor="end" >100k 微调</text>
-<polyline class="wire" points="370,620 370,660"/>
-<line x1="370" y1="660" x2="370" y2="670" class="symline"/>
-<line x1="359" y1="670" x2="381" y2="670" class="symline"/>
-<line x1="363" y1="676" x2="377" y2="676" class="symline"/>
-<line x1="367" y1="682" x2="373" y2="682" class="symline"/>
-<polyline class="wire" points="412,585 445,585"/>
-<rect x="450" y="575" width="59.6" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="479.8" y="589.2" class="nettext" text-anchor="middle" >THRESH</text>
-<text x="62" y="762" class="note" text-anchor="start" >暗环境：Q2 截止，LIGHT 被 R3 上拉到高；亮环境：Q2 导通，LIGHT 拉低。</text>
-<text x="62" y="783" class="note" text-anchor="start" >旋转 RP1 设定起控亮度；光敏三极管必须避开灯条直射光。</text>
-<rect x="615" y="145" width="95" height="145" rx="8" class="sym"/>
-<text x="625" y="167" class="ref" text-anchor="start" >J3</text>
-<text x="625" y="189" class="val" text-anchor="start" >PIR 模块</text>
-<text x="625" y="206" class="val" text-anchor="start" >1×3 排母</text>
-<text x="704" y="170" class="pin" text-anchor="end" >VCC</text>
-<text x="704" y="205" class="pin" text-anchor="end" >OUT</text>
-<text x="704" y="240" class="pin" text-anchor="end" >GND</text>
-<polyline class="wire" points="710,175 775,175"/>
-<circle cx="775" cy="175" r="3.4" fill="#1f2937"/>
-<line x1="775" y1="175" x2="775" y2="163" class="pwrline"/>
-<polygon points="775,155 769,164 781,164" fill="#b91c1c"/>
-<text x="775" y="149" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="775,175 900,175 900,203"/>
-<line x1="900" y1="203" x2="900" y2="221" class="symline"/>
-<line x1="900" y1="229" x2="900" y2="247" class="symline"/>
-<line x1="887" y1="221" x2="913" y2="221" class="symline"/>
-<line x1="887" y1="229" x2="913" y2="229" class="symline"/>
-<text x="916" y="223" class="ref" text-anchor="start" >C5</text>
-<text x="916" y="238" class="val" text-anchor="start" >100nF</text>
-<polyline class="wire" points="900,247 900,280"/>
-<line x1="900" y1="280" x2="900" y2="290" class="symline"/>
-<line x1="889" y1="290" x2="911" y2="290" class="symline"/>
-<line x1="893" y1="296" x2="907" y2="296" class="symline"/>
-<line x1="897" y1="302" x2="903" y2="302" class="symline"/>
-<polyline class="wire" points="710,210 775,210"/>
-<circle cx="745" cy="210" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="745,210 745,240"/>
-<rect x="738" y="240" width="14" height="44" rx="0" class="sym"/>
-<text x="758" y="258" class="ref" text-anchor="start" >R13</text>
-<text x="758" y="273" class="val" text-anchor="start" >100k</text>
-<polyline class="wire" points="745,284 745,290"/>
-<line x1="745" y1="290" x2="745" y2="300" class="symline"/>
-<line x1="734" y1="300" x2="756" y2="300" class="symline"/>
-<line x1="738" y1="306" x2="752" y2="306" class="symline"/>
-<line x1="742" y1="312" x2="748" y2="312" class="symline"/>
-<rect x="780" y="200" width="67.2" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="813.6" y="214.2" class="nettext" text-anchor="middle" >PIR_OUT</text>
-<polyline class="wire" points="710,245 775,245 775,275"/>
-<line x1="775" y1="275" x2="775" y2="285" class="symline"/>
-<line x1="764" y1="285" x2="786" y2="285" class="symline"/>
-<line x1="768" y1="291" x2="782" y2="291" class="symline"/>
-<line x1="772" y1="297" x2="778" y2="297" class="symline"/>
-<line x1="1035" y1="150" x2="1035" y2="138" class="pwrline"/>
-<polygon points="1035,130 1029,139 1041,139" fill="#b91c1c"/>
-<text x="1035" y="124" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="1035,150 1035,178"/>
-<rect x="1028.0" y="178.0" width="14" height="44" rx="0" class="sym"/>
-<text x="1005" y="193" class="ref" text-anchor="end" >R4</text>
-<text x="1005" y="208" class="val" text-anchor="end" >100k</text>
-<polyline class="wire" points="1035,222 1035,235"/>
-<circle cx="1035" cy="235" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="1035,235 1070,235"/>
-<rect x="1075" y="225" width="67.2" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="1108.6" y="239.2" class="nettext" text-anchor="middle" >PIR_REF</text>
-<polyline class="wire" points="1035,235 1035,253"/>
-<rect x="1028.0" y="253.0" width="14" height="44" rx="0" class="sym"/>
-<text x="1005" y="268" class="ref" text-anchor="end" >R5</text>
-<text x="1005" y="283" class="val" text-anchor="end" >100k</text>
-<polyline class="wire" points="1035,297 1035,320"/>
-<line x1="1035" y1="320" x2="1035" y2="330" class="symline"/>
-<line x1="1024" y1="330" x2="1046" y2="330" class="symline"/>
-<line x1="1028" y1="336" x2="1042" y2="336" class="symline"/>
-<line x1="1032" y1="342" x2="1038" y2="342" class="symline"/>
-<text x="610" y="335" class="note" text-anchor="start" >HC-SR501：4.5–20V 供电，OUT 3.3V；板上电位器调延时（约 60s）</text>
-<text x="610" y="357" class="note" text-anchor="start" >跳线选 H 可重复触发；插接前核对模块丝印 VCC / OUT / GND 顺序</text>
-<text x="610" y="379" class="note" text-anchor="start" >不检测静止人体；上电需 30–60s 预热</text>
-<rect x="778.0" y="540" width="52.0" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="804.0" y="554.2" class="nettext" text-anchor="middle" >LIGHT</text>
-<polyline class="wire" points="830,550 858,550"/>
-<rect x="858.0" y="543.0" width="44" height="14" rx="0" class="sym"/>
-<text x="880" y="520" class="ref" text-anchor="middle" >R6</text>
-<text x="880" y="535" class="val" text-anchor="middle" >100k 回差</text>
-<polyline class="wire" points="902,550 925,550"/>
-<rect x="925" y="540" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="947.2" y="554.2" class="nettext" text-anchor="middle" >CTRL</text>
-<polygon points="720,578 720,662 806,620" fill="#fff" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
-<line x1="682" y1="600" x2="720" y2="600" class="symline"/>
-<line x1="682" y1="640" x2="720" y2="640" class="symline"/>
-<line x1="806" y1="620" x2="850" y2="620" class="symline"/>
-<line x1="762" y1="598.5" x2="762" y2="558" class="symline"/>
-<line x1="762" y1="641.5" x2="762" y2="682" class="symline"/>
-<text x="730" y="593" class="pinmid" text-anchor="start" >+</text>
-<text x="730" y="653" class="pinmid" text-anchor="start" >−</text>
-<text x="692" y="594" class="pin" text-anchor="end" >3</text>
-<text x="692" y="651" class="pin" text-anchor="end" >2</text>
-<text x="811" y="612" class="pin" text-anchor="start" >1</text>
-<text x="766" y="572" class="pin" text-anchor="start" >8</text>
-<text x="766" y="675" class="pin" text-anchor="start" >4</text>
-<text x="744" y="663" class="ref" text-anchor="middle" >U1A</text>
-<rect x="630.0" y="590" width="52.0" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="656.0" y="604.2" class="nettext" text-anchor="middle" >LIGHT</text>
-<rect x="622.4" y="630" width="59.6" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="652.1999999999999" y="644.2" class="nettext" text-anchor="middle" >THRESH</text>
-<polyline class="wire" points="850,620 867,620"/>
-<rect x="867" y="610" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="889.2" y="624.2" class="nettext" text-anchor="middle" >CTRL</text>
-<line x1="762" y1="558" x2="762" y2="546" class="pwrline"/>
-<polygon points="762,538 756,547 768,547" fill="#b91c1c"/>
-<text x="762" y="532" class="pwrtxt" text-anchor="middle" >+5V</text>
-<line x1="762" y1="682" x2="762" y2="692" class="symline"/>
-<line x1="751" y1="692" x2="773" y2="692" class="symline"/>
-<line x1="755" y1="698" x2="769" y2="698" class="symline"/>
-<line x1="759" y1="704" x2="765" y2="704" class="symline"/>
-<polygon points="960,648 960,732 1046,690" fill="#fff" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
-<line x1="922" y1="670" x2="960" y2="670" class="symline"/>
-<line x1="922" y1="710" x2="960" y2="710" class="symline"/>
-<line x1="1046" y1="690" x2="1090" y2="690" class="symline"/>
-<line x1="1002" y1="668.5" x2="1002" y2="628" class="symline"/>
-<line x1="1002" y1="711.5" x2="1002" y2="752" class="symline"/>
-<text x="970" y="663" class="pinmid" text-anchor="start" >+</text>
-<text x="970" y="723" class="pinmid" text-anchor="start" >−</text>
-<text x="932" y="664" class="pin" text-anchor="end" >5</text>
-<text x="932" y="721" class="pin" text-anchor="end" >6</text>
-<text x="1051" y="682" class="pin" text-anchor="start" >7</text>
-<text x="1006" y="642" class="pin" text-anchor="start" >8</text>
-<text x="1006" y="745" class="pin" text-anchor="start" >4</text>
-<text x="984" y="733" class="ref" text-anchor="middle" >U1B</text>
-<rect x="854.8" y="660" width="67.2" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="888.4" y="674.2" class="nettext" text-anchor="middle" >PIR_OUT</text>
-<rect x="854.8" y="700" width="67.2" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="888.4" y="714.2" class="nettext" text-anchor="middle" >PIR_REF</text>
-<polyline class="wire" points="1090,690 1100,690"/>
-<rect x="1100" y="680" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="1122.2" y="694.2" class="nettext" text-anchor="middle" >CTRL</text>
-<line x1="1002" y1="628" x2="1002" y2="616" class="pwrline"/>
-<polygon points="1002,608 996,617 1008,617" fill="#b91c1c"/>
-<text x="1002" y="602" class="pwrtxt" text-anchor="middle" >+5V</text>
-<line x1="1002" y1="752" x2="1002" y2="762" class="symline"/>
-<line x1="991" y1="762" x2="1013" y2="762" class="symline"/>
-<line x1="995" y1="768" x2="1009" y2="768" class="symline"/>
-<line x1="999" y1="774" x2="1005" y2="774" class="symline"/>
-<line x1="630" y1="690" x2="630" y2="678" class="pwrline"/>
-<polygon points="630,670 624,679 636,679" fill="#b91c1c"/>
-<text x="630" y="664" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="630,690 630,700"/>
-<circle cx="630" cy="700" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="630,700 630,703"/>
-<line x1="630" y1="703" x2="630" y2="721" class="symline"/>
-<line x1="630" y1="729" x2="630" y2="747" class="symline"/>
-<line x1="617" y1="721" x2="643" y2="721" class="symline"/>
-<line x1="617" y1="729" x2="643" y2="729" class="symline"/>
-<text x="648" y="723" class="ref" text-anchor="start" >C3</text>
-<text x="648" y="738" class="val" text-anchor="start" >10µF</text>
-<polyline class="wire" points="630,747 630,765"/>
-<line x1="630" y1="765" x2="630" y2="775" class="symline"/>
-<line x1="619" y1="775" x2="641" y2="775" class="symline"/>
-<line x1="623" y1="781" x2="637" y2="781" class="symline"/>
-<line x1="627" y1="787" x2="633" y2="787" class="symline"/>
-<polyline class="wire" points="630,700 710,700 710,703"/>
-<line x1="710" y1="703" x2="710" y2="721" class="symline"/>
-<line x1="710" y1="729" x2="710" y2="747" class="symline"/>
-<line x1="697" y1="721" x2="723" y2="721" class="symline"/>
-<line x1="697" y1="729" x2="723" y2="729" class="symline"/>
-<text x="728" y="723" class="ref" text-anchor="start" >C4</text>
-<text x="728" y="738" class="val" text-anchor="start" >100nF</text>
-<polyline class="wire" points="710,747 710,765"/>
-<line x1="710" y1="765" x2="710" y2="775" class="symline"/>
-<line x1="699" y1="775" x2="721" y2="775" class="symline"/>
-<line x1="703" y1="781" x2="717" y2="781" class="symline"/>
-<line x1="707" y1="787" x2="713" y2="787" class="symline"/>
-<rect x="1210" y="205" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="1232.2" y="219.2" class="nettext" text-anchor="middle" >CTRL</text>
-<polyline class="wire" points="1266,215 1330,215"/>
-<circle cx="1330" cy="215" r="3.4" fill="#1f2937"/>
-<line x1="1330" y1="150" x2="1330" y2="138" class="pwrline"/>
-<polygon points="1330,130 1324,139 1336,139" fill="#b91c1c"/>
-<text x="1330" y="124" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="1330,150 1330,153"/>
-<rect x="1323.0" y="153.0" width="14" height="44" rx="0" class="sym"/>
-<text x="1314" y="168" class="ref" text-anchor="end" >R7</text>
-<text x="1314" y="183" class="val" text-anchor="end" >100k</text>
-<polyline class="wire" points="1330,197 1330,215"/>
-<polyline class="wire" points="1330,215 1330,238"/>
-<line x1="1330" y1="238" x2="1330" y2="256" class="symline"/>
-<line x1="1330" y1="264" x2="1330" y2="282" class="symline"/>
-<line x1="1317" y1="256" x2="1343" y2="256" class="symline"/>
-<line x1="1317" y1="264" x2="1343" y2="264" class="symline"/>
-<text x="1348" y="258" class="ref" text-anchor="start" >C6</text>
-<text x="1348" y="273" class="val" text-anchor="start" >100nF</text>
-<polyline class="wire" points="1330,282 1330,305"/>
-<line x1="1330" y1="305" x2="1330" y2="315" class="symline"/>
-<line x1="1319" y1="315" x2="1341" y2="315" class="symline"/>
-<line x1="1323" y1="321" x2="1337" y2="321" class="symline"/>
-<line x1="1327" y1="327" x2="1333" y2="327" class="symline"/>
-<polyline class="wire" points="1330,215 1370,215"/>
-<rect x="1370.0" y="208.0" width="44" height="14" rx="0" class="sym"/>
-<text x="1392" y="197" class="ref" text-anchor="middle" >R8</text>
-<text x="1392" y="212" class="val" text-anchor="middle" >100Ω</text>
-<polyline class="wire" points="1414,215 1460,215"/>
-<circle cx="1460" cy="215" r="3.4" fill="#1f2937"/>
-<polyline class="wire" points="1460,215 1460,238"/>
-<rect x="1453.0" y="238.0" width="14" height="44" rx="0" class="sym"/>
-<text x="1476" y="253" class="ref" text-anchor="start" >R9</text>
-<text x="1476" y="268" class="val" text-anchor="start" >1M</text>
-<polyline class="wire" points="1460,282 1460,305"/>
-<line x1="1460" y1="305" x2="1460" y2="315" class="symline"/>
-<line x1="1449" y1="315" x2="1471" y2="315" class="symline"/>
-<line x1="1453" y1="321" x2="1467" y2="321" class="symline"/>
-<line x1="1457" y1="327" x2="1463" y2="327" class="symline"/>
-<polyline class="wire" points="1460,215 1505,215"/>
-<rect x="1510" y="205" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="1532.2" y="219.2" class="nettext" text-anchor="middle" >GATE</text>
-<line x1="1300" y1="495" x2="1336" y2="495" class="symline"/>
-<line x1="1336" y1="473" x2="1336" y2="517" class="symline"/>
-<line x1="1354" y1="467" x2="1354" y2="523" class="symline"/>
-<line x1="1354" y1="477" x2="1380" y2="477" class="symline"/>
-<line x1="1380" y1="477" x2="1380" y2="425" class="symline"/>
-<line x1="1354" y1="513" x2="1380" y2="513" class="symline"/>
-<line x1="1380" y1="513" x2="1380" y2="565" class="symline"/>
-<line x1="1354" y1="495" x2="1380" y2="495" class="symline"/>
-<polygon points="1354,495 1365,490 1365,500" fill="#111827"/>
-<text x="1324" y="487" class="pin" text-anchor="start" >G</text>
-<text x="1350" y="504" class="pinnum" text-anchor="start" >1</text>
-<text x="1384" y="445" class="pinnum" text-anchor="start" >3</text>
-<text x="1384" y="537" class="pinnum" text-anchor="start" >2</text>
-<text x="1398" y="489" class="ref" text-anchor="start" >Q1</text>
-<text x="1398" y="505" class="val" text-anchor="start" >AO3400A</text>
-<rect x="1205" y="485" width="44.4" height="20" rx="3" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
-<text x="1227.2" y="499.2" class="nettext" text-anchor="middle" >GATE</text>
-<polyline class="wire" points="1249,495 1300,495"/>
-<polyline class="wire" points="1380,425 1490,425"/>
-<text x="1435" y="417" class="nettext" text-anchor="middle" >LED_RET</text>
-<polyline class="wire" points="1380,565 1380,600"/>
-<line x1="1380" y1="600" x2="1380" y2="610" class="symline"/>
-<line x1="1369" y1="610" x2="1391" y2="610" class="symline"/>
-<line x1="1373" y1="616" x2="1387" y2="616" class="symline"/>
-<line x1="1377" y1="622" x2="1383" y2="622" class="symline"/>
-<text x="1205" y="650" class="note" text-anchor="start" >Q1 pin1=G · pin2=S · pin3=D；Vgs ≈ 4.5V（R7 上拉，R9 下拉）</text>
-<text x="1205" y="672" class="note" text-anchor="start" >灯条电流 &gt;1.5A 时换 AOD4184（TO-252），并加粗 5V/GND 走线</text>
-<text x="1205" y="694" class="note" text-anchor="start" >输出回路：+5V → 灯条 → LED_RET → Q1 漏极 → 源极 → GND（低边开关）</text>
-<text x="1205" y="716" class="note" text-anchor="start" >J2 用 2P 插拔式接线端子或 JST-XH 2P（额定 ≥2A），丝印标清极性</text>
-<rect x="1490" y="335" width="150" height="125" rx="8" class="sym"/>
-<text x="1500" y="357" class="ref" text-anchor="start" >J2  5V LED 灯条</text>
-<text x="1500" y="385" class="val" text-anchor="start" >1 = +5V</text>
-<text x="1500" y="435" class="val" text-anchor="start" >2 = LED− (RET)</text>
-<text x="1500" y="453" class="val" text-anchor="start" >≤ 1.5A</text>
-<text x="1496" y="369" class="pinnum" text-anchor="start" >1</text>
-<text x="1496" y="419" class="pinnum" text-anchor="start" >2</text>
-<polyline class="wire" points="1490,375 1450,375"/>
-<line x1="1450" y1="375" x2="1450" y2="363" class="pwrline"/>
-<polygon points="1450,355 1444,364 1456,364" fill="#b91c1c"/>
-<text x="1450" y="349" class="pwrtxt" text-anchor="middle" >+5V</text>
-<line x1="1560" y1="500" x2="1560" y2="488" class="pwrline"/>
-<polygon points="1560,480 1554,489 1566,489" fill="#b91c1c"/>
-<text x="1560" y="474" class="pwrtxt" text-anchor="middle" >+5V</text>
-<polyline class="wire" points="1560,500 1560,518"/>
-<line x1="1560" y1="518" x2="1560" y2="536" class="symline"/>
-<line x1="1560" y1="544" x2="1560" y2="562" class="symline"/>
-<line x1="1547" y1="536" x2="1573" y2="536" class="symline"/>
-<path d="M 1547 545 Q 1560 553 1573 545" class="symline"/>
-<text x="1540" y="532" class="pin" text-anchor="middle" >+</text>
-<text x="1578" y="536" class="ref" text-anchor="start" >C1</text>
-<text x="1578" y="551" class="val" text-anchor="start" >470µF/10V</text>
-<polyline class="wire" points="1560,562 1560,585"/>
-<line x1="1560" y1="585" x2="1560" y2="595" class="symline"/>
-<line x1="1549" y1="595" x2="1571" y2="595" class="symline"/>
-<line x1="1553" y1="601" x2="1567" y2="601" class="symline"/>
-<line x1="1557" y1="607" x2="1563" y2="607" class="symline"/>
-<rect x="40" y="820" width="1110" height="170" rx="10" class="tb"/>
-<text x="60" y="850" class="sec-title" text-anchor="start" >工作逻辑与注意事项</text>
-<text x="60" y="880" class="legend" text-anchor="start" >1. 环境暗时 LIGHT 为高；PIR 检测到移动时 PIR_OUT 为高（约 3.3V）。</text>
-<text x="60" y="903" class="legend" text-anchor="start" >2. U1A/U1B 两个开漏输出并线做“线与”：任一条件不满足即拉低 CTRL；同时满足时 R7 把 CTRL 拉到 5V，Q1 导通点亮灯条。</text>
-<text x="60" y="926" class="legend" text-anchor="start" >3. RP1 调天黑阈值（R6 提供约 0.45V 回差，避免黄昏闪烁）；HC-SR501 板载电位器调延时，约 60s，跳线 H 为可重复触发。</text>
-<text x="60" y="949" class="legend" text-anchor="start" >4. PIR 只检测移动，不检测静止人体；光敏三极管需远离灯条直射光，否则亮灯后会振荡闪烁。</text>
-<text x="60" y="972" class="legend" text-anchor="start" >5. 无 MCU、无固件；USB-C 用 5V 2A 及以上适配器；灯条 5V、总电流不超过 1.5A；PIR 模块预热约 30–60s。</text>
-<rect x="1190" y="820" width="490" height="170" rx="10" class="tb"/>
-<line x1="1190" y1="862" x2="1680" y2="862" class="tbl"/>
-<line x1="1190" y1="930" x2="1680" y2="930" class="tbl"/>
-<line x1="1440" y1="862" x2="1440" y2="930" class="tbl"/>
-<text x="1210" y="850" class="ref" text-anchor="start" >PIR + 光敏 5V LED 灯条开关</text>
-<text x="1460" y="850" class="pin" text-anchor="start" >DWG No. PIR-LED-01</text>
-<text x="1210" y="886" class="val" text-anchor="start" >图名：电路原理图</text>
-<text x="1210" y="908" class="val" text-anchor="start" >版本：Rev A</text>
-<text x="1460" y="886" class="val" text-anchor="start" >日期：2026-12-20</text>
-<text x="1460" y="908" class="val" text-anchor="start" >页：1 / 1</text>
-<text x="1210" y="946" class="val" text-anchor="start" >电源：USB-C 5V（CC 5.1kΩ 下拉）</text>
-<text x="1210" y="965" class="val" text-anchor="start" >输出：5V LED 灯条接口，≤1.5A（低边 N-MOS）</text>
-<text x="1210" y="984" class="val" text-anchor="start" >工艺：2 层 PCB，全贴片 SMD；PIR 模块经 1×3 排母插接</text>
+<text x="1210" y="108" class="sec-title" text-anchor="start">5. MOS 开关与 LED 灯条输出</text>
+<line x1="1226" y1="170" x2="1250" y2="170" class="wire"/>
+<line x1="1350" y1="170" x2="1374" y2="170" class="wire"/>
+<rect x="1250" y="156" width="100" height="28" rx="4" class="sym"/>
+<text x="1300.0" y="150" class="ref" text-anchor="middle">R8</text>
+<text x="1300.0" y="175" class="val" text-anchor="middle">100Ω</text>
+<text x="1222" y="174" class="nettext" text-anchor="end">CTRL</text>
+<text x="1378" y="174" class="nettext" text-anchor="start">GATE</text>
+<line x1="1226" y1="230" x2="1250" y2="230" class="wire"/>
+<line x1="1350" y1="230" x2="1374" y2="230" class="wire"/>
+<rect x="1250" y="216" width="100" height="28" rx="4" class="sym"/>
+<text x="1300.0" y="210" class="ref" text-anchor="middle">R9</text>
+<text x="1300.0" y="235" class="val" text-anchor="middle">1M</text>
+<text x="1222" y="234" class="nettext" text-anchor="end">GATE</text>
+<text x="1378" y="234" class="nettext" text-anchor="start">GND</text>
+<rect x="1250" y="350" width="180" height="125" rx="8" class="sym"/>
+<text x="1262" y="372" class="ref" text-anchor="start">Q1</text>
+<text x="1262" y="390" class="val" text-anchor="start">AO3400A N-MOS</text>
+<text x="1262" y="412" class="pin" text-anchor="start">pin1 G ← GATE</text>
+<text x="1262" y="429" class="pin" text-anchor="start">pin2 S → GND</text>
+<text x="1262" y="446" class="pin" text-anchor="start">pin3 D → LED_RET</text>
+<text x="1262" y="463" class="pin" text-anchor="start">低边开关，≤1.5A</text>
+<circle cx="1445" cy="450" r="4" fill="#1d4ed8"/>
+<text x="1453" y="454" class="nettext" text-anchor="start">LED_RET</text>
+<line x1="1300" y1="585" x2="1300" y2="597" class="wire"/>
+<line x1="1285" y1="597" x2="1315" y2="597" class="symline"/>
+<line x1="1285" y1="605" x2="1315" y2="605" class="symline"/>
+<line x1="1300" y1="605" x2="1300" y2="619" class="wire"/>
+<text x="1322" y="598" class="ref" text-anchor="start">C1</text>
+<text x="1322" y="613" class="val" text-anchor="start">10uF</text>
+<text x="1300" y="577" class="nettext" text-anchor="middle">+5V</text>
+<line x1="1300" y1="680" x2="1300" y2="690" class="wire"/>
+<line x1="1290" y1="690" x2="1310" y2="690" class="symline"/>
+<line x1="1294" y1="696" x2="1306" y2="696" class="symline"/>
+<line x1="1298" y1="702" x2="1302" y2="702" class="symline"/>
+<rect x="1450" y="520" width="190" height="155" rx="8" class="sym"/>
+<text x="1462" y="542" class="ref" text-anchor="start">J2</text>
+<text x="1462" y="560" class="val" text-anchor="start">BX-XH2.54-2PLT</text>
+<text x="1462" y="582" class="pin" text-anchor="start">JST-XH 2P SMD 座</text>
+<text x="1462" y="599" class="pin" text-anchor="start">LCSC C18077881（扩展料）</text>
+<text x="1462" y="616" class="pin" text-anchor="start">pin1 → +5V</text>
+<text x="1462" y="633" class="pin" text-anchor="start">pin2 → LED_RET（灯条负极）</text>
+<text x="1462" y="650" class="pin" text-anchor="start">pin3/4 → GND（机械焊盘）</text>
+<circle cx="1440" cy="542" r="4" fill="#1d4ed8"/>
+<text x="1432" y="546" class="nettext" text-anchor="end">+5V</text>
+<circle cx="1440" cy="572" r="4" fill="#1d4ed8"/>
+<text x="1432" y="576" class="nettext" text-anchor="end">LED_RET</text>
+<text x="1210" y="255" class="note" text-anchor="start">CTRL 高 → R8 → GATE ≈ 4.55V → Q1 导通 → 灯亮</text>
+<text x="1210" y="277" class="note" text-anchor="start">CTRL 低 → R7/R9 下拉 → Q1 关断 → 灯灭</text>
+<text x="1210" y="315" class="warn" text-anchor="start">Q1 漏极 = LED_RET；关断时被灯条拉到接近 +5V</text>
+<text x="1210" y="337" class="warn" text-anchor="start">不要把 LED_RET 当 GND，也不要接金属外壳</text>
+<text x="1210" y="735" class="note" text-anchor="start">+5V：顶层 20 mil + 底层 50 mil 并联；LED_RET：底层 50 mil 并联</text>
+<text x="1210" y="757" class="note" text-anchor="start">GND：底层铺铜 + 13 个缝合过孔；灯条电流建议 ≤1.5A</text>
+<text x="1210" y="779" class="note" text-anchor="start">灯条建议 5V 每米 ≤5W；USB-C 适配器 5V 2A 及以上</text>
+<text x="40" y="830" class="sec-title" text-anchor="start">逻辑真值表</text>
+<rect x="40" y="845" width="100" height="28" rx="0" class="sym"/>
+<text x="90.0" y="864" class="th" text-anchor="middle">环境</text>
+<rect x="140" y="845" width="110" height="28" rx="0" class="sym"/>
+<text x="195.0" y="864" class="th" text-anchor="middle">PIR 移动</text>
+<rect x="250" y="845" width="110" height="28" rx="0" class="sym"/>
+<text x="305.0" y="864" class="th" text-anchor="middle">LIGHT</text>
+<rect x="360" y="845" width="130" height="28" rx="0" class="sym"/>
+<text x="425.0" y="864" class="th" text-anchor="middle">LIGHT_G</text>
+<rect x="490" y="845" width="90" height="28" rx="0" class="sym"/>
+<text x="535.0" y="864" class="th" text-anchor="middle">G_P</text>
+<rect x="580" y="845" width="100" height="28" rx="0" class="sym"/>
+<text x="630.0" y="864" class="th" text-anchor="middle">Q5 / CTRL</text>
+<rect x="680" y="845" width="80" height="28" rx="0" class="sym"/>
+<text x="720.0" y="864" class="th" text-anchor="middle">灯条</text>
+<rect x="40" y="873" width="100" height="29" rx="0" class="sym"/>
+<text x="90.0" y="892" class="td" text-anchor="middle">亮</text>
+<rect x="140" y="873" width="110" height="29" rx="0" class="sym"/>
+<text x="195.0" y="892" class="td" text-anchor="middle">有/无</text>
+<rect x="250" y="873" width="110" height="29" rx="0" class="sym"/>
+<text x="305.0" y="892" class="td" text-anchor="middle">低</text>
+<rect x="360" y="873" width="130" height="29" rx="0" class="sym"/>
+<text x="425.0" y="892" class="td" text-anchor="middle">低</text>
+<rect x="490" y="873" width="90" height="29" rx="0" class="sym"/>
+<text x="535.0" y="892" class="td" text-anchor="middle">高（R12）</text>
+<rect x="580" y="873" width="100" height="29" rx="0" class="sym"/>
+<text x="630.0" y="892" class="td" text-anchor="middle">关 / 低</text>
+<rect x="680" y="873" width="80" height="29" rx="0" class="sym"/>
+<text x="720.0" y="892" class="td" text-anchor="middle">灭</text>
+<rect x="40" y="902" width="100" height="29" rx="0" class="sym"/>
+<text x="90.0" y="921" class="td" text-anchor="middle">暗</text>
+<rect x="140" y="902" width="110" height="29" rx="0" class="sym"/>
+<text x="195.0" y="921" class="td" text-anchor="middle">无</text>
+<rect x="250" y="902" width="110" height="29" rx="0" class="sym"/>
+<text x="305.0" y="921" class="td" text-anchor="middle">高</text>
+<rect x="360" y="902" width="130" height="29" rx="0" class="sym"/>
+<text x="425.0" y="921" class="td" text-anchor="middle">≈2.5V</text>
+<rect x="490" y="902" width="90" height="29" rx="0" class="sym"/>
+<text x="535.0" y="921" class="td" text-anchor="middle">高（Q3 通、Q4 断）</text>
+<rect x="580" y="902" width="100" height="29" rx="0" class="sym"/>
+<text x="630.0" y="921" class="td" text-anchor="middle">关 / 低</text>
+<rect x="680" y="902" width="80" height="29" rx="0" class="sym"/>
+<text x="720.0" y="921" class="td" text-anchor="middle">灭</text>
+<rect x="40" y="931" width="100" height="29" rx="0" class="sym"/>
+<text x="90.0" y="950" class="td" text-anchor="middle">暗</text>
+<rect x="140" y="931" width="110" height="29" rx="0" class="sym"/>
+<text x="195.0" y="950" class="td" text-anchor="middle">有</text>
+<rect x="250" y="931" width="110" height="29" rx="0" class="sym"/>
+<text x="305.0" y="950" class="td" text-anchor="middle">高</text>
+<rect x="360" y="931" width="130" height="29" rx="0" class="sym"/>
+<text x="425.0" y="950" class="td" text-anchor="middle">≈2.5V</text>
+<rect x="490" y="931" width="90" height="29" rx="0" class="sym"/>
+<text x="535.0" y="950" class="td" text-anchor="middle">低（Q3/Q4 同通）</text>
+<rect x="580" y="931" width="100" height="29" rx="0" class="sym"/>
+<text x="630.0" y="950" class="td" text-anchor="middle">开 / 高 ≈5V</text>
+<rect x="680" y="931" width="80" height="29" rx="0" class="sym"/>
+<text x="720.0" y="950" class="td" text-anchor="middle">亮</text>
+<text x="810" y="830" class="sec-title" text-anchor="start">设计说明</text>
+<text x="810" y="858" class="note" text-anchor="start">• v2.0 全 SMT：25 个位号 / 13 行 BOM，全部 SMD=Yes Top 面；无手焊件。</text>
+<text x="810" y="881" class="note" text-anchor="start">• 扩展料仅 4 种：J1 C42400240、Q2 C5337510、J2 C18077881、J3 C5760831。</text>
+<text x="810" y="904" class="note" text-anchor="start">• 其余 21 个位号全部嘉立创基础库：阻容 + AO3400A + AO3401A。</text>
+<text x="810" y="927" class="note" text-anchor="start">• 保护取舍：已移除 D1 TVS 与 F1 PTC，需使用带限流保护的 5V USB 适配器。</text>
+<text x="810" y="950" class="note" text-anchor="start">• 状态：ERC 0 / PCB DRC 0 / ratline 0；NGspice 四工况/瞬态/回差已验证；实物待测。</text>
 </svg>

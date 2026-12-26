@@ -1,64 +1,56 @@
-* LCEDA NGSPICE CIRCUIT: NGspice1
-VV1 v5 0 5V AC 1 0
-CC1 v5 0 470uF
-CC6 ctrl 0 100nF
-RR3 v5 light 10k
-RR10 v5 thresh 50k
-RR11 thresh 0 50k
-RR4 v5 pir_ref 100k
-RR5 pir_ref 0 100k
-RR6 light ctrl 100k
-RR7 ctrl v5 100k
-RR8 ctrl gate 100
-RR9 gate 0 1000k
-RR12 v5 led_ret 5
+* LCEDA NGSPICE CIRCUIT: v2.0 discrete MOS logic, 8s transient
+* Board: PIR + light 5V LED strip switch v2.0 (R7 fixed to 5.1k)
+* Stimulus: PIR pulses every 2s (high 1s, 0.2..1.2s etc);
+*           Q2 photocurrent dark->bright->dark (1.5..5.0s, 0.45mA bright).
+* Load: 5 ohm = 5V / 1A LED strip equivalent.
+VV1 v5 0 DC 5
 II1 light 0 PULSE(0 0.45m 1.5 0.5 0.5 2.5 7)
-VV2 pir_out 0 PULSE(0 3.3 0.2 1m 1m 1 2) AC 1 0
-XU1 ctrl thresh light 0 pir_out pir_ref ctrl v5 MCP6547
-XQ1 led_ret gate 0 2SK3136
-* MCP6547 dual open-drain rail-to-rail comparator
-* Behavioral model for circuit-level logic verification in NGspice.
-* Pin order: 1 OUTA, 2 INA-, 3 INA+, 4 VSS, 5 INB+, 6 INB-, 7 OUTB, 8 VDD
-* Outputs are open-drain: each output pulls low to VSS when IN+ < IN-,
-* and is high-impedance when IN+ > IN-.
-.subckt MCP6547 1 2 3 4 5 6 7 8
-S_A 1 4 2 3 SW_A
-S_B 7 4 6 5 SW_B
-.model SW_A sw(ron=50 Roff=100Meg Vt=0 Vh=1m)
-.model SW_B sw(ron=50 Roff=100Meg Vt=0 Vh=1m)
-.ends MCP6547
+VV2 pir_out 0 PULSE(0 3.3 0.2 1m 1m 1 2)
+CC1 v5 0 10u
+CC2 v5 0 100n
+CC3 v5 0 10u
+CC4 v5 0 100n
+CC5 v5 0 100n
+CC6 ctrl 0 100n
+RR3 v5 light 10k
+RR6 light ctrl 100k
+RR10 light light_g 100k
+RR11 light_g 0 100k
+RR7 ctrl 0 5.1k
+RR8 ctrl gate 100
+RR9 gate 0 1meg
+RR12 v5 gp 100k
+RR13 pir_out 0 100k
+RLOAD v5 led_ret 5
+XQ1 led_ret gate 0 AO3400A
+XQ3 gp light_g n_mid AO3400A
+XQ4 n_mid pir_out 0 AO3400A
+XQ5 ctrl gp v5 AO3401A
 
-.subckt 2SK3136 1 2 3
-* Node 1 -> Drain
-* Node 2 -> Gate
-* Node 3 -> Source
-M1 9 7 8 8 MM L=100u W=100u
-.model MM nmos (LEVEL=1 IS=1e-32
-+VTO=2.12258 LAMBDA=0.0001 KP=108.534
-+CGSO=6.34096e-05 CGDO=1.40185e-06)
-RS 8 3 0.0001
-D1 3 1 MD
-.model MD d( IS=5e-09 RS=0.01 N=1 BV=300
-+IBV=10 EG=1.11 XTI=3 TT=2.0016e-05
-+CJO=5.07214e-09 VJ=0.5 M=0.574689 FC=0.1)
-RDS 3 1 1e+06
-RD 9 1 0.00212297
-RG 2 7 26.2025
-D2 4 5 MD1
-.model MD1 d( IS=1e-32 N=50
-+CJO=1.02617e-09 VJ=0.5 M=0.479445 FC=1e-08)
-D3 0 5 MD2
-.model MD2 d( IS=1e-10 N=0.4 RS=3e-06)
-RL 5 10 1
-FI2 7 9 VFI2 -1
-VFI2 4 0 0
-EV16 10 0 9 7 1
-CAP 11 10 1.02617e-09
-FI1 7 9 VFI1 -1
-VFI1 11 6 0
-RCAP 6 10 1
-D4 0 6 MD3
-.model MD3 d( IS=1e-10 N=0.4)
-.ends
+* Simplified board-level MOSFET models (same as v2_mos_models.lib).
+* AO3400A: Vto=0.9V, Rds~52mOhm @ Vgs=2.5V, ~23mOhm @ Vgs=4.5V.
+.subckt AO3400A D G S
+M1 D G S S NMOS_AO L=1 W=1
+.model NMOS_AO nmos (LEVEL=1 VTO=0.90 KP=12 LAMBDA=0.01)
+Cgs G S 600p
+Cgd G D 60p
+Dbody S D DBODY_N
+.model DBODY_N d(IS=1e-12 N=1.2 RS=0.05 BV=30)
+.ends AO3400A
+
+* AO3401A: Vto=-0.9V, Rds~61mOhm @ Vgs=-5V, ~156mOhm @ Vgs=-2.5V.
+.subckt AO3401A D G S
+M1 D G S S PMOS_AO L=1 W=1
+.model PMOS_AO pmos (LEVEL=1 VTO=-0.90 KP=4 LAMBDA=0.02)
+Cgs G S 650p
+Cgd G D 100p
+Dbody D S DBODY_P
+.model DBODY_P d(IS=1e-12 N=1.2 RS=0.05 BV=30)
+.ends AO3401A
+
 .tran 1m 8 0 1m
+.control
+run
+quit
+.endc
 .end

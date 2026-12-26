@@ -1,0 +1,27 @@
+* v2.0 four-state DC logic check (use .alter not needed; run one case at a time).
+* Case shown: dark + PIR low. Change II1 to 0.45m and/or VV2 to 3.3 for other states.
+.include v2_mos_models.lib
+VV1 v5 0 DC 5
+II1 light 0 DC 0
+VV2 pir_out 0 DC 0
+CC6 ctrl 0 100n
+RR3 v5 light 10k
+RR6 light ctrl 100k
+RR10 light light_g 100k
+RR11 light_g 0 100k
+RR7 ctrl 0 5.1k
+RR8 ctrl gate 100
+RR9 gate 0 1meg
+RR12 v5 gp 100k
+RR13 pir_out 0 100k
+RLOAD v5 led_ret 5
+XQ1 led_ret gate 0 AO3400A
+XQ3 gp light_g n_mid AO3400A
+XQ4 n_mid pir_out 0 AO3400A
+XQ5 ctrl gp v5 AO3401A
+.control
+op
+print v(light) v(light_g) v(pir_out) v(n_mid) v(gp) v(ctrl) v(gate) v(led_ret) i(vv1)
+quit
+.endc
+.end

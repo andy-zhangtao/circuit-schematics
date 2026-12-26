@@ -1,0 +1,21 @@
+* v2.0 simplified board-level MOSFET models for logic-level verification.
+* These are NOT vendor models. Vto / Rds targets follow AO3400A & AO3401A datasheet typicals:
+*   AO3400A: Vto~0.9V, Rds~52mOhm @ Vgs=2.5V, ~23mOhm @ Vgs=4.5V
+*   AO3401A: Vto~-0.9V, Rds~61mOhm @ Vgs=-5V, ~156mOhm @ Vgs=-2.5V
+.subckt AO3400A D G S
+M1 D G S S NMOS_AO L=1 W=1
+.model NMOS_AO nmos (LEVEL=1 VTO=0.90 KP=12 LAMBDA=0.01)
+Cgs G S 600p
+Cgd G D 60p
+Dbody S D DBODY_N
+.model DBODY_N d(IS=1e-12 N=1.2 RS=0.05 BV=30)
+.ends AO3400A
+
+.subckt AO3401A D G S
+M1 D G S S PMOS_AO L=1 W=1
+.model PMOS_AO pmos (LEVEL=1 VTO=-0.90 KP=4 LAMBDA=0.02)
+Cgs G S 650p
+Cgd G D 100p
+Dbody D S DBODY_P
+.model DBODY_P d(IS=1e-12 N=1.2 RS=0.05 BV=30)
+.ends AO3401A
