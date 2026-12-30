@@ -7,18 +7,19 @@ U5,LSM6DS3TR-C,LGA-14 2.5x3mm,C967633,1,6-axis IMU,Extended library
 U6,SPL07-003,SMD-10P 2.0x2.0mm,C3253727,1,Barometric pressure sensor,Extended library; only waist bean uses it
 U7,W25Q128JVSIQ,SOIC-8 208mil,C97521,1,16MB SPI NOR Flash,Basic library
 Q1 Q2,AO3401A,SOT-23,C15127,2,P-channel MOSFET reverse protection,Basic library; Q1 VBUS / Q2 battery
-D1,1SMB5919BT3G,SMB (DO-214AA),C70260,1,5.6V 3W zener clamp,Extended library; handles PTC fault current better than 500mW SOD-123
-D2 D3 D4,PESD5V0S1BL,DFN1006-2,C84374,3,5V ESD protection,Extended library; D2 VBUS / D3 SWDIO / D4 SWCLK
+D1,1SMB5919BT3G,SMB (DO-214AA),C70260,1,5.6V 3W zener clamp,Extended library; zener not TVS; verify leakage at 5.25V and reverse insertion; OVP recommended next rev
+D2,PESD5V0S1BL,DFN1006-2,C84374,1,5V ESD protection,Extended library; VBUS ESD only; D1 is primary clamp
+D3 D4,PESD3V3S1BLYL,DFN1006-2,C552521,2,3.3V ESD protection,Extended library; SWDIO/SWCLK; clamp 6.5V @15A
 F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,LCSC query 2026-12-30; confirm JLC SMT availability
 Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,Basic library; verify E73 internal crystal before populating
-J1,4-contact magnetic gold pad,Custom PCB pad,STRUCTURAL,1,4-contact magnetic charging/SWD interface,SWDIO/VBUS/GND/SWCLK; mechanical keying required
+J1,4-contact magnetic gold pad,Custom PCB pad,STRUCTURAL,1,4-contact magnetic charging/SWD interface,SWDIO/VBUS/GND/SWCLK; straight-line 180deg reverse swaps VBUS/GND; asymmetric mechanical keying mandatory
 TP1,Test point pad,TP 1.0mm,CUSTOM,1,Reset test point,PCB pad only
 J2,MX1.25mm-2P-WT,SMD P=1.25mm horizontal,C53055348,1,1.25mm 2P battery connector,Extended library
-LED1 LED2 LED3 LED4,GL0603UG01,0603,C51933293,4,Green LED 0603,Extended library; 4-level battery indicator
+LED1 LED2 LED3 LED4,MHT192DUGCT,0603,C7470862,4,Green LED 0603 Vf 2.3-2.8V 565mcd @5mA,Extended library; 4-level battery indicator; verify brightness in light pipe
 R_G1 R_G2 R_CHRG R_ALRT R_VBUS1 R_VBUS2,100k,0603,C25803,6,1% resistor,Gate pulldowns / pullups / VBUS divider
 R_PROG R_RST R_CS R_WP R_HOLD,10k,0603,C25804,5,1% resistor,PROG / reset / Flash pullups
 R_I2C1 R_I2C2,4.7k,0603,C23162,2,1% resistor,I2C pullups
-R_LED1 R_LED2 R_LED3 R_LED4,1k,0603,C21190,4,1% resistor,LED current limit about 1.2mA
+R_LED1 R_LED2 R_LED3 R_LED4,330R,0603,C23138,4,1% resistor,LED current about 1.5-3.0mA at 3.3V with Vf 2.3-2.8V
 R_SWDIO R_SWCLK,100R,0603,C22775,2,1% resistor,SWD series resistors
 C_M1 C_U2_VCC1 C_U2_BAT C_U4_IN C_U4_OUT1,10uF 16V,0805,C1713,5,X5R ceramic capacitor,Module / charger / LDO bulk decoupling
 C_U6_VDD2 C_U7_VCC2,1uF 16V,0603,C1592,2,X5R ceramic capacitor,Pressure sensor / Flash decoupling

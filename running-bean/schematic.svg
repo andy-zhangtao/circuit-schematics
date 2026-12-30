@@ -32,7 +32,7 @@
 <text x="62" y="210" class="pin" text-anchor="start">2  VBUS_5V</text>
 <text x="62" y="225" class="pin" text-anchor="start">3  GND</text>
 <text x="62" y="240" class="pin" text-anchor="start">4  SWCLK_PAD</text>
-<text x="55" y="272" class="small" text-anchor="start">电源居中，反插仅换电源/信号</text>
+<text x="55" y="272" class="small" text-anchor="start">反插交换 VBUS/GND</text>
 <line x1="200" y1="210" x2="214" y2="210" class="wire"/>
 <line x1="214" y1="210" x2="214" y2="152" class="wire"/>
 <line x1="214" y1="152" x2="224" y2="152" class="wire"/>
@@ -45,6 +45,8 @@
 <rect x="270" y="168" width="24" height="18" rx="2" class="sym"/>
 <text x="282" y="204" class="ref" text-anchor="middle">D1</text>
 <text x="282" y="218" class="small" text-anchor="middle">5.6V</text>
+<text x="296" y="175" class="small" text-anchor="start">K</text>
+<text x="296" y="192" class="small" text-anchor="start">A</text>
 <line x1="282" y1="186" x2="282" y2="230" class="wire"/>
 <line x1="282" y1="152" x2="315" y2="152" class="wire"/>
 <line x1="315" y1="152" x2="315" y2="168" class="wire"/>
@@ -58,7 +60,9 @@
 <rect x="340" y="142" width="40" height="20" rx="2" class="sym"/>
 <text x="360" y="136" class="ref" text-anchor="middle">Q1</text>
 <text x="360" y="174" class="small" text-anchor="middle">AO3401A</text>
-<text x="330" y="190" class="small" text-anchor="start">R_G1 100k</text>
+<text x="334" y="156" class="small" text-anchor="start">D</text>
+<text x="386" y="156" class="small" text-anchor="start">S</text>
+<text x="330" y="190" class="small" text-anchor="start">G-R_G1 100k</text>
 <line x1="380" y1="152" x2="390" y2="152" class="wire"/>
 <text x="392" y="146" class="nettext" text-anchor="start">VBUS_IN</text>
 <text x="392" y="164" class="small" text-anchor="start">P-MOS 反接保护</text>
@@ -100,7 +104,7 @@
 <rect x="390" y="400" width="145" height="120" rx="8" class="sym"/>
 <text x="402" y="420" class="ref" text-anchor="start">U4  XC6206</text>
 <text x="402" y="437" class="val" text-anchor="start">SOT-23-3 · C5446</text>
-<text x="402" y="456" class="pin" text-anchor="start">3 VIN ← BAT_PROT (1µF/10µF)</text>
+<text x="402" y="456" class="pin" text-anchor="start">3 VIN ← BAT_PROT (10µF)</text>
 <text x="402" y="473" class="pin" text-anchor="start">2 VOUT → +3V3</text>
 <text x="402" y="490" class="pin" text-anchor="start">1 VSS → GND</text>
 <text x="402" y="507" class="pin" text-anchor="start">3.3V / 200mA / Iq 1µA</text>
@@ -138,6 +142,7 @@
 <text x="607" y="449.80000000000024" class="pin" text-anchor="start">20 P0.12 → LED2</text>
 <text x="607" y="462.60000000000025" class="pin" text-anchor="start">3  P0.03 → LED3</text>
 <text x="607" y="475.40000000000026" class="pin" text-anchor="start">1  P1.11 → LED4</text>
+<text x="607" y="488.2000000000003" class="pin" text-anchor="start">28/30 P0.15/P0.17 → NC</text>
 <rect x="960" y="140" width="150" height="115" rx="8" class="sym"/>
 <text x="972" y="160" class="ref" text-anchor="start">Y1  32.768kHz 12.5pF</text>
 <text x="972" y="177" class="small" text-anchor="start">C32346 · 当前规格书需外接</text>
@@ -204,8 +209,8 @@
 <text x="1602" y="301" class="pin" text-anchor="start">16MB ≈ 100Hz 6轴 3.7h</text>
 <rect x="1170" y="345" width="190" height="95" rx="8" class="sym"/>
 <text x="1182" y="365" class="ref" text-anchor="start">I2C 上拉</text>
-<text x="1182" y="384" class="pin" text-anchor="start">R_SDA 4.7k → +3V3</text>
-<text x="1182" y="400" class="pin" text-anchor="start">R_SCL 4.7k → +3V3</text>
+<text x="1182" y="384" class="pin" text-anchor="start">R_I2C1 4.7k → +3V3</text>
+<text x="1182" y="400" class="pin" text-anchor="start">R_I2C2 4.7k → +3V3</text>
 <text x="1182" y="417" class="small" text-anchor="start">IMU 0x6A / 气压计 0x76</text>
 <text x="1182" y="433" class="small" text-anchor="start">电量计 MAX17048 0x36</text>
 <rect x="1380" y="345" width="465" height="175" rx="8" class="sym"/>
@@ -224,52 +229,52 @@
 <text x="50" y="629" class="nettext" text-anchor="start">LED1</text>
 <line x1="88" y1="625" x2="118" y2="625" class="wire"/>
 <rect x="118" y="617" width="44" height="16" rx="2" class="sym"/>
-<text x="140.0" y="613" class="ref" text-anchor="middle">R_L1</text>
-<text x="140.0" y="649" class="val" text-anchor="middle">1k</text>
+<text x="140.0" y="613" class="ref" text-anchor="middle">R_LED1</text>
+<text x="140.0" y="649" class="val" text-anchor="middle">330R</text>
 <line x1="162" y1="625" x2="190" y2="625" class="wire"/>
 <polygon points="190,616 190,634 206,625" class="sym"/>
 <line x1="206" y1="616" x2="206" y2="634" class="symline"/>
 <line x1="206" y1="625" x2="238" y2="625" class="wire"/>
 <line x1="238" y1="625" x2="238" y2="635" class="wire"/>
 <text x="244" y="629" class="small" text-anchor="start">GND</text>
-<text x="50" y="613" class="small" text-anchor="start">P0.08 (pin16)</text>
+<text x="50" y="613" class="small" text-anchor="start">P0.08</text>
 <text x="50" y="661" class="nettext" text-anchor="start">LED2</text>
 <line x1="88" y1="657" x2="118" y2="657" class="wire"/>
 <rect x="118" y="649" width="44" height="16" rx="2" class="sym"/>
-<text x="140.0" y="645" class="ref" text-anchor="middle">R_L2</text>
-<text x="140.0" y="681" class="val" text-anchor="middle">1k</text>
+<text x="140.0" y="645" class="ref" text-anchor="middle">R_LED2</text>
+<text x="140.0" y="681" class="val" text-anchor="middle">330R</text>
 <line x1="162" y1="657" x2="190" y2="657" class="wire"/>
 <polygon points="190,648 190,666 206,657" class="sym"/>
 <line x1="206" y1="648" x2="206" y2="666" class="symline"/>
 <line x1="206" y1="657" x2="238" y2="657" class="wire"/>
 <line x1="238" y1="657" x2="238" y2="667" class="wire"/>
 <text x="244" y="661" class="small" text-anchor="start">GND</text>
-<text x="50" y="645" class="small" text-anchor="start">P0.12 (pin20)</text>
+<text x="50" y="645" class="small" text-anchor="start">P0.12</text>
 <text x="50" y="693" class="nettext" text-anchor="start">LED3</text>
 <line x1="88" y1="689" x2="118" y2="689" class="wire"/>
 <rect x="118" y="681" width="44" height="16" rx="2" class="sym"/>
-<text x="140.0" y="677" class="ref" text-anchor="middle">R_L3</text>
-<text x="140.0" y="713" class="val" text-anchor="middle">1k</text>
+<text x="140.0" y="677" class="ref" text-anchor="middle">R_LED3</text>
+<text x="140.0" y="713" class="val" text-anchor="middle">330R</text>
 <line x1="162" y1="689" x2="190" y2="689" class="wire"/>
 <polygon points="190,680 190,698 206,689" class="sym"/>
 <line x1="206" y1="680" x2="206" y2="698" class="symline"/>
 <line x1="206" y1="689" x2="238" y2="689" class="wire"/>
 <line x1="238" y1="689" x2="238" y2="699" class="wire"/>
 <text x="244" y="693" class="small" text-anchor="start">GND</text>
-<text x="50" y="677" class="small" text-anchor="start">P0.03 (pin3)</text>
+<text x="50" y="677" class="small" text-anchor="start">P0.03</text>
 <text x="50" y="725" class="nettext" text-anchor="start">LED4</text>
 <line x1="88" y1="721" x2="118" y2="721" class="wire"/>
 <rect x="118" y="713" width="44" height="16" rx="2" class="sym"/>
-<text x="140.0" y="709" class="ref" text-anchor="middle">R_L4</text>
-<text x="140.0" y="745" class="val" text-anchor="middle">1k</text>
+<text x="140.0" y="709" class="ref" text-anchor="middle">R_LED4</text>
+<text x="140.0" y="745" class="val" text-anchor="middle">330R</text>
 <line x1="162" y1="721" x2="190" y2="721" class="wire"/>
 <polygon points="190,712 190,730 206,721" class="sym"/>
 <line x1="206" y1="712" x2="206" y2="730" class="symline"/>
 <line x1="206" y1="721" x2="238" y2="721" class="wire"/>
 <line x1="238" y1="721" x2="238" y2="731" class="wire"/>
 <text x="244" y="725" class="small" text-anchor="start">GND</text>
-<text x="50" y="709" class="small" text-anchor="start">P1.11 (pin1)</text>
-<text x="50" y="775" class="note" text-anchor="start">绿色 0603 LED（C51933293）；1kΩ 约 1.2mA；导光柱分 4 段，不能显示数字百分比。</text>
+<text x="50" y="709" class="small" text-anchor="start">P1.11</text>
+<text x="50" y="775" class="note" text-anchor="start">绿色 0603 LED（C7470862，Vf 2.3–2.8V）；330Ω 约 1.5–3.0mA；导光柱分 4 段，不能显示数字百分比。</text>
 <text x="50" y="793" class="note" text-anchor="start">精确电量百分比由 MAX17048 → nRF52840 → BLE → App 显示。</text>
 <text x="50" y="811" class="note" text-anchor="start">充电中：当前格/流水；充满：4 格常亮；低电：1 格闪烁。</text>
 <rect x="360" y="600" width="270" height="185" rx="8" class="sym"/>
@@ -277,9 +282,9 @@
 <text x="372" y="640" class="pin" text-anchor="start">J1.1 SWDIO_PAD ─ R_SWDIO 100Ω ─ SWDIO (U1.37)</text>
 <text x="372" y="657" class="pin" text-anchor="start">J1.4 SWCLK_PAD ─ R_SWCLK 100Ω ─ SWCLK (U1.39)</text>
 <text x="372" y="674" class="pin" text-anchor="start">J1.2 VBUS_5V / J1.3 GND（见第 1 节）</text>
-<text x="372" y="691" class="pin" text-anchor="start">D3/D4 PESD5V0S1BL 对 GND ESD 保护</text>
+<text x="372" y="691" class="pin" text-anchor="start">D3/D4 PESD3V3S1BLYL 对 GND ESD 保护</text>
 <text x="372" y="708" class="warn" text-anchor="start">电源在中间：反插不把 5V 进 SWD</text>
-<text x="372" y="725" class="warn" text-anchor="start">仍做不对称磁极/错位触点机械防呆</text>
+<text x="372" y="725" class="warn" text-anchor="start">反插交换 VBUS/GND，必须机械防呆</text>
 <text x="372" y="742" class="note" text-anchor="start">触点镀金 + O 型圈；触点区不灌胶</text>
 <text x="372" y="759" class="note" text-anchor="start">4-pin 磁吸非跨品牌通用，配套专用座</text>
 <text x="372" y="776" class="small" text-anchor="start">RST：10k↑ + TP_RST（不在 4 触点内）</text>
@@ -297,7 +302,7 @@
 <text x="970" y="586" class="sec-title" text-anchor="start">5. 网络表摘要、关键料与评审整改</text>
 <text x="970" y="600" class="th" text-anchor="start">关键网络</text>
 <text x="970" y="620" class="th" text-anchor="start">+3V3</text>
-<text x="1130" y="620" class="pin" text-anchor="start">U1.19/23, U4.2, U5.5/8, U6.1/10, U7.8, LED 上拉/去耦</text>
+<text x="1130" y="620" class="pin" text-anchor="start">U1.19/23, U4.2, U5.5/8, U6.1/10, U7.8, 去耦/上拉（LED 经电阻到 GND）</text>
 <text x="970" y="638" class="th" text-anchor="start">BAT_RAW / BAT_PROT</text>
 <text x="1130" y="638" class="pin" text-anchor="start">J2.1→Q2→BAT_PROT→U2.3/U3.2/3/U4.3</text>
 <text x="970" y="656" class="th" text-anchor="start">VBUS_IN</text>
@@ -315,9 +320,9 @@
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
-<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · D1 C70260 · D2/D3/D4 C84374 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C51933293</text>
+<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · D1 C70260 · D2 C84374 · D3/D4 C552521 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C7470862</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
-<text x="970" y="851" class="warn" text-anchor="start">整改：J1 电源在中间；Q1/Q2 反接保护；VBUS_DET 用 ADC；32.768kHz 按当前规格书外接，首板拆模块确认。</text>
+<text x="970" y="851" class="warn" text-anchor="start">整改：J1 电源居中；Q1/Q2 反接保护；VBUS_DET ADC；D3/D4 3.3V ESD；32.768kHz 首板确认。</text>
 <text x="970" y="868" class="warn" text-anchor="start">注意：已补 netlist.csv/ERC 静态检查；仍未做 EasyEDA ERC/仿真，PCB 布局前需复核引脚与封装。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
@@ -461,7 +466,7 @@
 <text x="1600" y="1116" class="th" text-anchor="start">电阻与测试点</text>
 <text x="1600" y="1136" class="small" text-anchor="start">R_SWDIO/R_SWCLK 100Ω</text>
 <text x="1600" y="1152" class="small" text-anchor="start">R_PROG 10k · R_RST 10k</text>
-<text x="1600" y="1168" class="small" text-anchor="start">R_I2C1/2 4.7k · R_LED1-4 1k</text>
+<text x="1600" y="1168" class="small" text-anchor="start">R_I2C1/2 4.7k · R_LED1-4 330R</text>
 <text x="1600" y="1184" class="small" text-anchor="start">TP1 RST 测试点</text>
 <text x="50" y="1185" class="note" text-anchor="start">注：C_U2_VCC1/C_U2_VCC2 靠近 U2.4；C_M1/C_M2 靠近 U1 VCC/VDH；C_X1/C_X2 靠近 U1 XL1/XL2；其余各电容靠近对应器件电源脚。</text>
 <text x="40" y="1235" class="small" text-anchor="start">跑豆 Running Bean · 原理图初稿 Rev B · 2026-12-30</text>
