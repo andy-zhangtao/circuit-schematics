@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
   <title>跑豆 J1 4 触点磁吸焊盘不对称布局</title>
-  <desc>J1 4-contact asymmetric magnetic pad layout: 1 SWDIO (0,0), 2 VBUS (5,0), 3 GND (5,3.5), 4 SWCLK (2.5,6) mm; 180-degree rotation has no coincident pads.</desc>
+  <desc>J1 4-contact asymmetric magnetic pad layout: 1 SWDIO (0,0), 2 VBUS (5,0), 3 GND (5,3.5), 4 SWCLK (2.5,6) mm; 180-degree rotation has no coincident pads. Magnets M1 N (-3,0.5), M2 S (8,3) mm drawn to scale at 2x2 mm.</desc>
   <style>
     text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
     .title { font-size: 22px; font-weight: 700; fill: #111827; }
@@ -21,7 +21,7 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="900" height="680" fill="#ffffff"/>
+  <rect x="0" y="0" width="900" height="720" fill="#ffffff"/>
   <text x="30" y="36" class="title">J1 4 触点磁吸焊盘 · 不对称防反插布局</text>
   <text x="30" y="56" class="sub">单位 mm · 焊盘 Ø1.5mm 镀金 · 坐标原点为 1 号触点 · 180° 反插无焊盘重合</text>
 
@@ -30,12 +30,14 @@
   <text x="195" y="195" class="small">PCB 触点区（示意）</text>
 
   <!-- magnets (asymmetric) -->
-  <rect x="151" y="465" width="58" height="30" rx="6" class="mag"/>
-  <text x="180" y="485" class="small" text-anchor="middle">M1 N</text>
-  <text x="151" y="510" class="small">M1 (-3.0, 0.5)</text>
-  <rect x="591" y="365" width="58" height="30" rx="6" class="mag"/>
-  <text x="620" y="385" class="small" text-anchor="middle">M2 S</text>
-  <text x="591" y="410" class="small">M2 (8.0, 3.0)</text>
+  <rect x="140" y="440" width="80" height="80" rx="6" class="mag"/>
+  <text x="180" y="478" class="small" text-anchor="middle">M1 N</text>
+  <text x="180" y="494" class="small" text-anchor="middle">2×2mm</text>
+  <text x="140" y="432" class="small">M1 (-3.0, 0.5)</text>
+  <rect x="580" y="340" width="80" height="80" rx="6" class="mag"/>
+  <text x="620" y="378" class="small" text-anchor="middle">M2 S</text>
+  <text x="620" y="394" class="small" text-anchor="middle">2×2mm</text>
+  <text x="580" y="332" class="small">M2 (8.0, 3.0)</text>
 
   <!-- 180deg rotated ghost pads -->
   <circle cx="500" cy="260" r="30" class="padrot"/>
@@ -82,8 +84,9 @@
   <text x="350" y="165" class="dimtext" text-anchor="middle">2.5</text>
 
   <!-- notes -->
-  <text x="30" y="615" class="note">• 触点不共线：1/2 在下、3 在右上、4 在上方偏左；180° 旋转后 1′–4′ 均不落在任一实际焊盘上（最近中心距 2.5mm）。</text>
-  <text x="30" y="634" class="note">• 磁铁 M1 N (-3.0, 0.5)、M2 S (8.0, 3.0) 非对称布置；充电座磁铁用相反极性。按 2×2mm 磁铁估算，距最近焊盘中心 3.04mm，边缘间隙约 0.88mm。</text>
-  <text x="30" y="653" class="note">• 焊盘镀金、O 型圈密封；触点区不灌胶；充电座 pogo pin 按此坐标布置，不能改成等距一排。磁铁尺寸/高度和外壳避让需结构确认。</text>
-  <text x="30" y="672" class="warn">注意：本图只定义触点/磁铁相对坐标；PCB 封装、外壳开孔和公差需结构确认后再投板。</text>
+  <text x="30" y="600" class="note">• 触点不共线：1/2 在下、3 在右上、4 在上方偏左；180° 旋转后 1′–4′ 均不落在任一实际焊盘上（最近中心距 2.5mm）。</text>
+  <text x="30" y="618" class="note">• 磁铁 M1 N (-3.0, 0.5)、M2 S (8.0, 3.0) 非对称布置；充电座磁铁用相反极性；色块按 2×2mm 比例绘制（40px/mm）。</text>
+  <text x="30" y="636" class="note">• M1/M2 距最近焊盘中心 3.04mm，按磁铁角点估算边缘间隙约 0.88mm；实际磁铁尺寸/高度和外壳避让需结构确认。</text>
+  <text x="30" y="654" class="note">• 焊盘镀金、O 型圈密封；触点区不灌胶；充电座 pogo pin 按此坐标布置，不能改成等距一排。</text>
+  <text x="30" y="678" class="warn">注意：本图只定义触点/磁铁相对坐标；PCB 封装、外壳开孔和公差需结构确认后再投板。</text>
 </svg>

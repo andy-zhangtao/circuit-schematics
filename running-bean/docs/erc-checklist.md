@@ -9,10 +9,10 @@
 | 检查项 | 期望 | 状态 |
 |---|---|---|
 | J1 触点布局 | 1 SWDIO (0,0) / 2 VBUS (5,0) / 3 GND (5,3.5) / 4 SWCLK (2.5,6) mm；不对称布局，见 docs/j1-contact-layout.svg | 已定义；结构待确认 |
-| 磁吸反插 | 绕包围盒中心 (2.5,3.0) 180° 旋转后无焊盘重合（最近中心距 2.5mm）；M1 N (-3,0.5) / M2 S (8,3) 非对称磁铁；pogo pin 按布局图布置 | 已定义；外壳/公差待结构确认 |
-| VBUS 输入保护 | J1.2 → F1 PTC 200mA/12V → D1 5.6V/3W 稳压钳位（非 TVS；Vz 5.32–5.88V @66.9mA；IR 只保证到 3V）+ D2 5V ESD（10V max @1A / 14V max @12A）→ Q1 P-MOS → VBUS_IN | 已画入；5.25V 漏电/ESD 钳位待实测 |
+| 磁吸反插 | 绕包围盒中心 (2.5,3.0) 180° 旋转后无焊盘重合（最近中心距 2.5mm）；M1 N (-3,0.5) / M2 S (8,3) 非对称磁铁，色块按 2×2mm 比例绘制；pogo pin 按布局图布置 | 已定义；外壳/公差待结构确认 |
+| VBUS 输入保护 | J1.2 → F1 PTC 200mA/12V → D2 5V ESD（10V max @1A / 14V max @12A，只保护 Q1/U8 30V 输入）→ Q1 P-MOS → VBUS_PROT → U8 HT7550-1 5V LDO → VBUS_IN → TP4054 | 已画入；U8 压差/12V 故障温升、D2 钳位待实测 |
 | Q1/Q2 方向 | AO3401A SOT-23 pin1=G / pin2=S / pin3=D；体二极管 D→S；Q1 G 经 R_G1 100k、Q2 G 经 R_G2 100k 到 GND | 待 EasyEDA 封装复核 |
-| TP4054 VCC | 4.0–6.0V；首板实测 Q1 后 VBUS_IN、PTC 压降和充电电流 | 待实测 |
+| TP4054 VCC | 4.0–6.0V（绝对最大 7V）；U8 输出最高 5V；首板实测 VBUS_PROT、VBUS_IN、PTC 压降、U8 压差/温升和充电电流 | 待实测 |
 | 电池反接保护 | J2.1 BAT_RAW → Q2 P-MOS → BAT_PROT → U2.3/U3.2/U3.3/U4.3 | 已画入原理图/网表 |
 | 电池保护板 | 外购电池必须带保护板；PCB 丝印标 + / - | 待电池样品确认 |
 | VBUS_DET | VBUS_IN 100k/100k 分压 + 100nF → U1.7 AI0；ADC 阈值建议 1.5V | 已改，不用数字 GPIO |
@@ -23,9 +23,10 @@
 | 器件 | 检查项 | 状态 |
 |---|---|---|
 | U1 E73-2G4M08S1C | 19/23 接 +3V3；5/21/24/27 接 GND；VBS=GND、DCH=NC；去耦 C_M1 10µF + C_M2 100nF | 已按模块资料画；待 EasyEDA ERC |
-| U2 TP4054 | 1 CHRG、2 GND、3 BAT、4 VCC、5 PROG；VCC 10µF+100nF，BAT 10µF；Rprog 10k | 已画 |
+| U2 TP4054 | 1 CHRG、2 GND、3 BAT、4 VCC=VBUS_IN、5 PROG；VCC 10µF+100nF，BAT 10µF；Rprog 10k | 已画 |
 | U3 MAX17048 | 1 CTG=GND、2 CELL=BAT_PROT、3 VDD=BAT_PROT、4 GND、5 ALRT、6 QSTRT=GND、7 SCL、8 SDA、EP=GND；VDD 100nF | 已画 |
 | U4 XC6206 | 1 VSS=GND、2 VOUT=+3V3、3 VIN=BAT_PROT；输入 10µF，输出 10µF + 100nF | 已画 |
+| U8 HT7550-1 | SOT-89-3：1 GND、2 VIN=VBUS_PROT、3 VOUT=VBUS_IN；输入 C_U8_IN 1µF，输出复用 C_U2_VCC 10µF+100nF；按 LCEDA 符号核对 | 已画；封装脚位待复核 |
 | U5 LSM6DS3TR-C | 1/2/3 GND；4 INT1；5 VDDIO；6/7 GND；8 VDD；9 INT2=NC；10/11 NC；12 CS=+3V3；13 SCL；14 SDA；VDD/VDDIO 100nF | 已画 |
 | U6 SPL07-003 | 1 VDDIO、2 SCL、3 GND、4 SDA、5 SDO=GND、6 CSB=+3V3、7 NC、8/9 GND、10 VDD；VDD 100nF+1µF | 已画；封装必须为 SMD-10P 2.0×2.0mm |
 | U7 W25Q128JVSIQ | 1 /CS、2 DO、3 /WP、4 GND、5 DI、6 CLK、7 /HOLD、8 VCC；WP/HOLD/CS 10k 上拉；VCC 100nF+1µF | 已画 |
@@ -37,16 +38,16 @@
 |---|---|---|
 | I2C 地址 | MAX17048 0x36、LSM6DS3TR-C 0x6A、SPL07-003 0x76，无冲突 | 已核对 |
 | I2C 上拉 | SDA/SCL 各 4.7k 到 +3V3 | 已画 |
-| SWD | J1.1/4 经 100Ω 到 U1.37/39；D3/D4 3.3V ESD 到 GND（6.5V typ @1A / 11.5V max @15A） | 已画；ESD 钳位待实测 |
+| SWD | J1.1/4 经 100Ω 到 U1.37/39；D3/D4 BAT54S 轨钳位：pin1=GND、pin2=+3V3、pin3=SWD，约 -0.3V / VDD+0.3V；非 IEC ESD 管 | 已画；ESD/信号完整性待实测 |
 | Flash SPI | CS/SCK/MOSI/MISO 对应 U1.32/33/34/35；CS/WP/HOLD 10k 上拉 | 已画 |
 | LED | 4 路各 330Ω 限流，绿色 0603 C7470862，Vf 2.3–2.8V，约 1.5–3.0mA/路 | 已定；导光柱亮度首板确认 |
 | 未用引脚 | U1 未用引脚悬空（含 P0.15/pin28、P0.17/pin30）；U5 INT2/10/11 NC；U6.7 NC；U7 无未用 | 已标注 |
-| 网络名一致性 | `VBUS_IN`、`BAT_RAW`、`BAT_PROT`、`+3V3`、`GND` 在原理图/网表/BOM 中一致；`R_VBUS2.2` 已接 GND | 已检查 |
+| 网络名一致性 | `VBUS_5V`、`VBUS_FUSED`、`VBUS_PROT`、`VBUS_IN`、`BAT_RAW`、`BAT_PROT`、`+3V3`、`GND` 在原理图/网表/BOM 中一致；`R_VBUS2.2` 已接 GND | 已检查 |
 
 ## 4. 仍需在 EasyEDA 完成
 
 - 导入/建立工程并运行 ERC，确认无未连接电源脚、无输出冲突、无悬空输入。
-- 核对 Q1/Q2 P-MOS 的 G/S/D 脚位（SOT-23 pin1=G / pin2=S / pin3=D）和体二极管 D→S；核对 D1 阴极（VBUS_FUSED）/阳极（GND）方向。
+- 核对 Q1/Q2 P-MOS 的 G/S/D 脚位（SOT-23 pin1=G / pin2=S / pin3=D）和体二极管 D→S；核对 U8 SOT-89-3（1=GND / 2=VIN / 3=VOUT）和 D3/D4 SOT-23（1=阳极 / 2=阴极 / 3=公共端）方向。
 - 核对 Y1/C_X1/C_X2 的封装和负载电容。
 - 核对 J1 不对称触点、M1/M2 磁极、外壳开孔和公差；核对天线净空、电池/磁铁位置。
-- 生成 PCB 前完成首板专项测试计划：电池反接、低压截止、Q1 后 VBUS_IN、D1 5.25V 漏电、32.768kHz 内置确认、LED 亮度、磁吸反插、无电池仅 USB 供电。
+- 生成 PCB 前完成首板专项测试计划：电池反接、低压截止、Q1 后 VBUS_PROT、U8 后 VBUS_IN、U8 压差/12V 故障温升、D3/D4 BAT54S 钳位、32.768kHz 内置确认、LED 亮度、磁吸反插、无电池仅 USB 供电。

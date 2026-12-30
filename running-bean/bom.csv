@@ -6,10 +6,10 @@ U4,XC6206P332MR-G,SOT-23-3,C5446,1,3.3V 200mA LDO,Basic library
 U5,LSM6DS3TR-C,LGA-14 2.5x3mm,C967633,1,6-axis IMU,Extended library
 U6,SPL07-003,SMD-10P 2.0x2.0mm,C3253727,1,Barometric pressure sensor,Extended library; only waist bean uses it
 U7,W25Q128JVSIQ,SOIC-8 208mil,C97521,1,16MB SPI NOR Flash,Basic library
+U8,HT7550-1,SOT-89-3,C16106,1,5V 150mA LDO 30V input,Extended library; pin1=GND pin2=VIN pin3=VOUT (LCEDA symbol); regulates protected VBUS to 5V for TP4054; replaces D1 zener; SOT-89 thermal verify at 12V fault
 Q1 Q2,AO3401A,SOT-23,C15127,2,P-channel MOSFET reverse protection,Basic library; SOT-23 pin1=G pin2=S pin3=D; body diode D->S (anode D cathode S); verify AOS datasheet/footprint; Q1 VBUS / Q2 battery
-D1,1SMB5919BT3G,SMB (DO-214AA),C70260,1,5.6V 3W zener clamp,Extended library; Vz 5.32-5.88V @66.9mA; IR only specified to 3V; measure leakage at 5.25V; not TVS; OVP recommended next rev
-D2,PESD5V0S1BL,DFN1006-2,C84374,1,5V ESD protection,Extended library; clamp 10V max @1A / 14V max @12A; does not guarantee TP4054 7V abs max; D1 is primary clamp
-D3 D4,PESD3V3S1BLYL,DFN1006-2,C552521,2,3.3V ESD protection,Extended library; SWDIO/SWCLK; clamp 6.5V typ @1A / 11.5V max @15A; 100R series; does not guarantee 3.6V GPIO abs max
+D2,PESD5V0S1BL,DFN1006-2,C84374,1,5V ESD protection,Extended library; clamp 10V max @1A / 14V max @12A; protects Q1/U8 30V input only; TP4054 isolated by U8 5V LDO
+D3 D4,BAT54S,SOT-23,C7420333,2,Dual series Schottky rail clamp,Extended library; pin1=anode(GND) pin2=cathode(+3V3) pin3=common(SWD); Vf 0.4V@10mA; clamps about VDD+0.3V; not IEC ESD diode
 F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,LCSC query 2026-12-30; confirm JLC SMT availability
 Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,Basic library; verify E73 internal crystal before populating
 J1,4-contact magnetic gold pad,Custom PCB pad,STRUCTURAL,1,4-contact asymmetric magnetic charging/SWD interface,Asymmetric layout per docs/j1-contact-layout.svg; 1 SWDIO (0,0) / 2 VBUS (5,0) / 3 GND (5,3.5) / 4 SWCLK (2.5,6) mm; M1 N (-3,0.5) / M2 S (8,3), 2x2mm nominal
@@ -22,6 +22,6 @@ R_I2C1 R_I2C2,4.7k,0603,C23162,2,1% resistor,I2C pullups
 R_LED1 R_LED2 R_LED3 R_LED4,330R,0603,C23138,4,1% resistor,LED current about 1.5-3.0mA at 3.3V with Vf 2.3-2.8V
 R_SWDIO R_SWCLK,100R,0603,C22775,2,1% resistor,SWD series resistors
 C_M1 C_U2_VCC1 C_U2_BAT C_U4_IN C_U4_OUT1,10uF 16V,0805,C1713,5,X5R ceramic capacitor,Module / charger / LDO bulk decoupling
-C_U6_VDD2 C_U7_VCC2,1uF 16V,0603,C1592,2,X5R ceramic capacitor,Pressure sensor / Flash decoupling
+C_U6_VDD2 C_U7_VCC2 C_U8_IN,1uF 16V,0603,C1592,3,X5R ceramic capacitor,Pressure sensor / Flash / U8 input decoupling
 C_M2 C_U2_VCC2 C_U3_VDD C_U4_OUT2 C_U5_VDDIO C_U5_VDD C_U6_VDDIO C_U6_VDD1 C_U7_VCC1 C_VBUS_DET,100nF 50V,0603,C307348,10,X7R ceramic capacitor,Decoupling
 C_X1 C_X2,22pF 50V,0603,C1653,2,C0G ceramic capacitor,32.768kHz load caps; adjust after crystal confirmation
