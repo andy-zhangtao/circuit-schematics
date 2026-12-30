@@ -1,5 +1,5 @@
 Net,Pins,Notes
-VBUS_5V,J1.2 F1.1,4-contact magnetic pad power input; power contact is in the middle
+VBUS_5V,J1.2 F1.1,4-contact asymmetric magnetic pad power input
 VBUS_FUSED,F1.2 D1.1 D2.1 Q1.D,PTC output; D1.1 cathode / D1.2 anode; D1 5.6V/3W clamp + D2 5V ESD; Q1 P-MOS drain
 VBUS_IN,Q1.S U2.4 R_VBUS1.1 C_U2_VCC1.1 C_U2_VCC2.1,Protected charger input; TP4054 VCC; measure here on first board
 BAT_RAW,J2.1 Q2.D,Battery positive raw input; Q2 P-MOS drain

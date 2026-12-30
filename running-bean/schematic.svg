@@ -60,9 +60,9 @@
 <rect x="340" y="142" width="40" height="20" rx="2" class="sym"/>
 <text x="360" y="136" class="ref" text-anchor="middle">Q1</text>
 <text x="360" y="174" class="small" text-anchor="middle">AO3401A</text>
-<text x="334" y="156" class="small" text-anchor="start">D</text>
-<text x="386" y="156" class="small" text-anchor="start">S</text>
-<text x="330" y="190" class="small" text-anchor="start">G-R_G1 100k</text>
+<text x="334" y="156" class="small" text-anchor="start">D3</text>
+<text x="386" y="156" class="small" text-anchor="start">S2</text>
+<text x="330" y="190" class="small" text-anchor="start">G1-R_G1 100k</text>
 <line x1="380" y1="152" x2="390" y2="152" class="wire"/>
 <text x="392" y="146" class="nettext" text-anchor="start">VBUS_IN</text>
 <text x="392" y="164" class="small" text-anchor="start">P-MOS 反接保护</text>
@@ -87,8 +87,8 @@
 <rect x="50" y="385" width="125" height="68" rx="8" class="sym"/>
 <text x="62" y="403" class="ref" text-anchor="start">Q2  AO3401A</text>
 <text x="62" y="420" class="val" text-anchor="start">电池反接保护</text>
-<text x="62" y="436" class="small" text-anchor="start">D=BAT_RAW S=BAT_PROT</text>
-<text x="62" y="450" class="small" text-anchor="start">G→R_G2 100k→GND</text>
+<text x="62" y="436" class="small" text-anchor="start">D3=BAT_RAW S2=BAT_PROT</text>
+<text x="62" y="450" class="small" text-anchor="start">G1→R_G2 100k→GND</text>
 <rect x="390" y="170" width="145" height="215" rx="8" class="sym"/>
 <text x="402" y="190" class="ref" text-anchor="start">U3  MAX17048</text>
 <text x="402" y="207" class="val" text-anchor="start">DFN-8 2×2 · C2682616</text>
@@ -109,9 +109,9 @@
 <text x="402" y="490" class="pin" text-anchor="start">1 VSS → GND</text>
 <text x="402" y="507" class="pin" text-anchor="start">3.3V / 200mA / Iq 1µA</text>
 <text x="50" y="470" class="th" text-anchor="start">充电状态（VBUS_DET 用 ADC 阈值）：</text>
-<text x="50" y="486" class="note" text-anchor="start">VBUS 有电 + CHRG 低 → 充电中</text>
-<text x="50" y="502" class="note" text-anchor="start">VBUS 有电 + CHRG 高 → 满/未充</text>
-<text x="50" y="518" class="note" text-anchor="start">VBUS 无电 → 未充电；TP4054 只有 CHRG</text>
+<text x="50" y="486" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 低 → 充电中</text>
+<text x="50" y="502" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 高 → 满/未充</text>
+<text x="50" y="518" class="note" text-anchor="start">VBUS_DET ADC 无效 → 未充电；TP4054 只有 CHRG</text>
 <text x="50" y="533" class="warn" text-anchor="start">Q1 后实测 VBUS_IN；电池须带保护板</text>
 <rect x="570" y="100" width="560" height="440" rx="10" class="section"/>
 <text x="590" y="126" class="sec-title" text-anchor="start">2. 主控 U1 E73-2G4M08S1C（nRF52840，陶瓷天线）</text>
@@ -316,7 +316,7 @@
 <text x="970" y="728" class="th" text-anchor="start">CHRG / ALRT / IMU_INT1</text>
 <text x="1130" y="728" class="pin" text-anchor="start">U2.1→P1.10；U3.5→P0.07；U5.4→P1.09</text>
 <text x="970" y="746" class="th" text-anchor="start">LED1..LED4</text>
-<text x="1130" y="746" class="pin" text-anchor="start">P0.08/P0.12/P0.03/P1.11 → 1k → LED → GND</text>
+<text x="1130" y="746" class="pin" text-anchor="start">P0.08/P0.12/P0.03/P1.11 → 330Ω → LED → GND</text>
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>

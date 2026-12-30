@@ -58,12 +58,12 @@ J2 1.25mm 2P 电池
 | 4 | `SWCLK_PAD` | D4 PESD3V3S1BLYL 到 GND；R_SWCLK 100Ω → U1.39 SWC |
 
 - 触点不再排成一条直线：1 SWDIO (0,0)、2 VBUS (5,0)、3 GND (5,3.5)、4 SWCLK (2.5,6.0) mm，焊盘 Ø1.5mm 镀金。
-- 180° 旋转后 1′–4′ 均不落在任一实际焊盘上，最近中心距 2.5mm；因此反插时 5V 不会进 SWCLK，也不会把 VBUS/GND 对上。
-- 磁铁 M1 (-2.0,0.5)、M2 (7.0,3.0) 也按非对称位置布置并固定极性；正确方向吸合，180° 反向不吸合/不重合。
+- 以触点包围盒中心 (2.5,3.0) 为 180° 旋转中心：1′–4′ 均不落在任一实际焊盘上，最近中心距 2.5mm；因此反插时 5V 不会进 SWCLK，也不会把 VBUS/GND 对上。
+- 磁铁 M1 N (-3.0,0.5)、M2 S (8.0,3.0) 非对称布置，充电座磁铁用相反极性；按 2×2mm 磁铁估算，距最近焊盘中心 3.04mm、边缘间隙约 0.88mm。磁铁尺寸/高度、外壳避让和实际旋转中心需结构确认。
 - 充电座 pogo pin 必须按 [docs/j1-contact-layout.svg](docs/j1-contact-layout.svg) 的坐标布置，不能改成等距一排；外壳开孔和公差仍需结构确认。
 - 触点镀金、O 型圈密封；触点区不灌胶。
 - 4-pin 磁吸不是跨品牌通用标准；配套专用充电座，充电座输入可用 USB-C/普通 5V。
-- Q1：AO3401A（C15127），D=`VBUS_FUSED`，S=`VBUS_IN`，G 经 R_G1 100kΩ 到 GND；实际方向/封装按首板原理图复核。
+- Q1：AO3401A（C15127，SOT-23 pin1=G / pin2=S / pin3=D），D=`VBUS_FUSED`，S=`VBUS_IN`，G 经 R_G1 100kΩ 到 GND；体二极管 D→S（阳极 D、阴极 S）；EasyEDA 封装脚位需复核。
 - D1：1SMB5919BT3G（C70260），5.6V/3W 稳压钳位（不是 TVS）；D2：PESD5V0S1BL（C84374）5V ESD；D3/D4：PESD3V3S1BLYL（C552521）3.3V ESD。
 - F1：0603L020/12XR（C7472525）PTC 200mA/12V；首板需实测 Q1 后的 `VBUS_IN` 电压。
 
@@ -71,7 +71,7 @@ J2 1.25mm 2P 电池
 
 | 引脚 | 网络 | 连接 |
 |---|---|---|
-| 1 | `BAT_RAW` | Q2 AO3401A（D=`BAT_RAW`，S=`BAT_PROT`，G 经 R_G2 100kΩ 到 GND）→ `BAT_PROT` → U2.3 BAT、U3.2/3、U4.3 |
+| 1 | `BAT_RAW` | Q2 AO3401A（SOT-23 pin1=G / pin2=S / pin3=D；D=`BAT_RAW`，S=`BAT_PROT`，G 经 R_G2 100kΩ 到 GND；体二极管 D→S）→ `BAT_PROT` → U2.3 BAT、U3.2/3、U4.3 |
 | 2 | `GND` | 公共地 |
 
 - 电池必须带保护板；PCB 丝印标清 `+ / -`。
@@ -250,7 +250,7 @@ J2 1.25mm 2P 电池
 | D3/D4 | PESD3V3S1BLYL | C552521 | 3.3V ESD，SWDIO/SWCLK，DFN1006-2 |
 | F1 | 0603L020/12XR | C7472525 | PTC 200mA/12V，0603 |
 | Y1 | Q13FC13500004 | C32346 | 32.768kHz 12.5pF，SMD3215-2P |
-| J1 | 4 触点磁吸 PCB 镀金焊盘 | 结构/外购 | 不对称布局，见 docs/j1-contact-layout.svg；1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK |
+| J1 | 4 触点磁吸 PCB 镀金焊盘 | 结构/外购 | 不对称布局，见 docs/j1-contact-layout.svg；M1 N / M2 S 非对称磁铁；1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK |
 | J2 | MX1.25mm-2P-WT | C53055348 | 1.25mm 2P 卧贴电池座 |
 | LED1–4 | MHT192DUGCT | C7470862 | 绿色 0603 LED，Vf 2.3–2.8V |
 | 导光柱 | 分段导光柱/导光条 | 结构/外购 | 4 格电量指示 |
@@ -261,7 +261,8 @@ J2 1.25mm 2P 电池
 
 - 本图是 Rev B 初稿，**尚未在 EasyEDA 中做 ERC/PCB**；已补静态网表和 [docs/erc-checklist.md](docs/erc-checklist.md)，画 PCB 前必须在 EasyEDA 中跑 ERC 并复核封装。
 - TP4054 手册 VCC 4.0–6.0V；输入路径为 PTC + 5.6V 钳位 + ESD + P-MOS，首板实测 `VBUS_IN`、充电电流和 PTC 压降。
-- D1 5.6V/3W 是稳压钳位，不是浪涌 TVS；需确认 5.25V 下漏电流、钳位电压和功耗；D2 为 5V ESD，不替代 D1；D3/D4 已改为 3.3V ESD 保护 SWD。
+- D1 5.6V/3W 是稳压钳位，不是浪涌 TVS：Vz 5.32–5.88V @66.9mA，IR 只保证到 3V，5.25V 漏电流需首板实测；D2 钳位 10V max @1A / 14V max @12A，不保证 TP4054 7V 绝对最大；D3/D4 钳位 6.5V typ @1A / 11.5V max @15A，不保证 nRF52840 3.6V 绝对最大；100Ω 串阻限流，下一版评估专用 OVP/eFuse。
+- Q1/Q2 为 SOT-23 pin1=G / pin2=S / pin3=D，体二极管 D→S；需按 AOS 手册和实物符号在 EasyEDA 中核对封装脚位。
 - 电池反接保护 Q2 覆盖 TP4054、MAX17048、XC6206；电池本身仍必须带保护板。
 - 低压时 XC6206 压差可能使 W25Q 低于 2.7V；首板实测低压截止点，固件提前截止或更换 LDO。
 - 32.768kHz 晶振资料存在版本矛盾：当前规格书要求外接，首板拆模块确认；若模块内置则 Y1/C1/C2 DNP，不能并接。
