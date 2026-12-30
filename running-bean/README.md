@@ -3,7 +3,7 @@
 - 状态：Rev B 原理图初稿；已补网表和 ERC 静态检查表，尚未在 EasyEDA 中跑 ERC，尚未画 PCB
 - 日期：2026-12-30
 - 依据：[docs/requirements-and-decisions.md](docs/requirements-and-decisions.md)
-- 原理图：[schematic.svg](schematic.svg) · [schematic.pdf](schematic.pdf) · [schematic.png](schematic.png)
+- 原理图：[schematic.svg](schematic.svg) · [schematic.pdf](schematic.pdf) · [schematic.png](schematic.png) · J1 触点布局：[docs/j1-contact-layout.svg](docs/j1-contact-layout.svg)
 - BOM：[bom.csv](bom.csv) · 网表：[netlist.csv](netlist.csv) · ERC 检查：[docs/erc-checklist.md](docs/erc-checklist.md)
 
 ## 1. 方案摘要
@@ -16,7 +16,7 @@
 - 稳压：XC6206P332MR-G，3.3V。
 - 电池：1S 3.7V 250mAh 带保护板，兼容 502030；1.25mm 2P 端子线。
 - 指示：4 颗绿色 0603 LED（C7470862，Vf 2.3–2.8V）+ 330Ω 限流 + 分段导光柱/导光条，显示 4 格电量；精确百分比看 App。
-- 接口：4 触点磁吸 PCB 镀金焊盘，顺序为 **SWDIO / VBUS / GND / SWCLK**（电源在中间）+ 专用充电座。
+- 接口：4 触点磁吸 PCB 镀金焊盘，采用**不对称触点布局**（1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK）+ 非对称磁铁；详见 [docs/j1-contact-layout.svg](docs/j1-contact-layout.svg)。
 - 输入保护：F1 PTC 200mA/12V → D1 5.6V/3W 稳压钳位（非 TVS）+ D2 5V ESD → Q1 P-MOS 反接保护 → `VBUS_IN`。
 - 电池反接保护：Q2 P-MOS，`BAT_RAW` → Q2 → `BAT_PROT` → TP4054 BAT、MAX17048、XC6206。
 - 无马达、无按键、无霍尔；IMU 双击唤醒，连续敲击 5 次复位。
@@ -24,7 +24,7 @@
 ## 2. 总体框图
 
 ```text
-J1 4 触点磁吸焊盘（电源在中间）
+J1 4 触点磁吸焊盘（不对称布局）
   1 SWDIO_PAD ─ D3 ESD ─ R 100Ω ─ SWDIO (U1.37)
   2 VBUS_5V ─ F1 PTC ─ D1 5.6V/3W 钳位 + D2 ESD ─ Q1 P-MOS ─ VBUS_IN ─ U2 TP4054
   3 GND
@@ -48,7 +48,7 @@ J2 1.25mm 2P 电池
 
 ## 3. 引脚与网络
 
-### 3.1 J1：4 触点磁吸 PCB 镀金焊盘
+### 3.1 J1：4 触点磁吸 PCB 镀金焊盘（不对称布局）
 
 | 触点 | 网络 | 连接 |
 |---|---|---|
@@ -57,11 +57,13 @@ J2 1.25mm 2P 电池
 | 3 | `GND` | 公共地 |
 | 4 | `SWCLK_PAD` | D4 PESD3V3S1BLYL 到 GND；R_SWCLK 100Ω → U1.39 SWC |
 
-- 电源触点放在中间（2/3 脚），反插时 5V 不会直接进 SWCLK；但 180° 反插会把 VBUS/GND 对调，整板 GND 被抬到充电座 5V，等于输入反极性。
-- 因此必须做不对称磁极/错位触点机械防呆；4 触点排成一排本身挡不住 180° 反插，机械防呆落地前不能把该接口视为安全。
+- 触点不再排成一条直线：1 SWDIO (0,0)、2 VBUS (5,0)、3 GND (5,3.5)、4 SWCLK (2.5,6.0) mm，焊盘 Ø1.5mm 镀金。
+- 180° 旋转后 1′–4′ 均不落在任一实际焊盘上，最近中心距 2.5mm；因此反插时 5V 不会进 SWCLK，也不会把 VBUS/GND 对上。
+- 磁铁 M1 (-2.0,0.5)、M2 (7.0,3.0) 也按非对称位置布置并固定极性；正确方向吸合，180° 反向不吸合/不重合。
+- 充电座 pogo pin 必须按 [docs/j1-contact-layout.svg](docs/j1-contact-layout.svg) 的坐标布置，不能改成等距一排；外壳开孔和公差仍需结构确认。
 - 触点镀金、O 型圈密封；触点区不灌胶。
 - 4-pin 磁吸不是跨品牌通用标准；配套专用充电座，充电座输入可用 USB-C/普通 5V。
-- Q1：AO3401A（C15127），D=`VBUS_5V` 保护后节点，S=`VBUS_IN`，G 经 R_G1 100kΩ 到 GND；实际方向/封装按首板原理图复核。
+- Q1：AO3401A（C15127），D=`VBUS_FUSED`，S=`VBUS_IN`，G 经 R_G1 100kΩ 到 GND；实际方向/封装按首板原理图复核。
 - D1：1SMB5919BT3G（C70260），5.6V/3W 稳压钳位（不是 TVS）；D2：PESD5V0S1BL（C84374）5V ESD；D3/D4：PESD3V3S1BLYL（C552521）3.3V ESD。
 - F1：0603L020/12XR（C7472525）PTC 200mA/12V；首板需实测 Q1 后的 `VBUS_IN` 电压。
 
@@ -248,7 +250,7 @@ J2 1.25mm 2P 电池
 | D3/D4 | PESD3V3S1BLYL | C552521 | 3.3V ESD，SWDIO/SWCLK，DFN1006-2 |
 | F1 | 0603L020/12XR | C7472525 | PTC 200mA/12V，0603 |
 | Y1 | Q13FC13500004 | C32346 | 32.768kHz 12.5pF，SMD3215-2P |
-| J1 | 4 触点磁吸 PCB 镀金焊盘 | 结构/外购 | SWDIO/VBUS/GND/SWCLK；必须机械防呆 |
+| J1 | 4 触点磁吸 PCB 镀金焊盘 | 结构/外购 | 不对称布局，见 docs/j1-contact-layout.svg；1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK |
 | J2 | MX1.25mm-2P-WT | C53055348 | 1.25mm 2P 卧贴电池座 |
 | LED1–4 | MHT192DUGCT | C7470862 | 绿色 0603 LED，Vf 2.3–2.8V |
 | 导光柱 | 分段导光柱/导光条 | 结构/外购 | 4 格电量指示 |
@@ -263,7 +265,7 @@ J2 1.25mm 2P 电池
 - 电池反接保护 Q2 覆盖 TP4054、MAX17048、XC6206；电池本身仍必须带保护板。
 - 低压时 XC6206 压差可能使 W25Q 低于 2.7V；首板实测低压截止点，固件提前截止或更换 LDO。
 - 32.768kHz 晶振资料存在版本矛盾：当前规格书要求外接，首板拆模块确认；若模块内置则 Y1/C1/C2 DNP，不能并接。
-- 4-pin 磁吸不是通用标准；电源在中间只能防止 5V 直接进 SWCLK，180° 反插仍会把 VBUS/GND 对调、把整板 GND 抬到 5V。必须做不对称磁极/错位触点机械防呆，未落地前不能投板。
+- 4-pin 磁吸不是通用标准；已改为不对称触点 + 非对称磁铁布局，180° 反插无焊盘重合；但外壳开孔、磁铁极性和公差仍需结构确认，确认前不能投板。
 - 气压计只有腰豆通气；其他 4 颗灌胶时必须保护传感器孔。
 - 天线净空、电池/磁铁位置、IMU 刚性固定、灌胶后重新标定等结构事项见决策文档。
 - 系统始终由电池经 XC6206 供电，没有 USB 单独给系统供电的路径；不接电池只插 5V 能否启动需首板实测，必要时下一版加 VBUS→LDO 的 OR-ing/load switch。
@@ -274,4 +276,4 @@ J2 1.25mm 2P 电池
 1. 评审 Rev B 原理图/网表/ERC 检查表。
 2. 在 EasyEDA 中建立工程并跑 ERC，修正后画 PCB。
 3. 首板 5 颗不灌胶，验证天线、气压计、充电、电量计、100Hz 记录、5 分钟同步和 30 小时续航。
-4. 首板专项测试：电池反接保护、低压截止点、Q1 后 `VBUS_IN`、32.768kHz 晶振是否内置、4 触点机械防呆。
+4. 首板专项测试：电池反接保护、低压截止点、Q1 后 `VBUS_IN`、32.768kHz 晶振是否内置、4 触点不对称防反插和磁极方向。

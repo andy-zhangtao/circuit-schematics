@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1295" viewBox="0 0 1900 1295">
 <title>跑豆（Running Bean）原理图初稿 Rev B</title>
-<desc>nRF52840 蓝牙模块 + LSM6DS3TR-C IMU + SPL07-003 气压计 + W25Q128 16MB 存储 + MAX17048 电量计 + TP4054 充电 + XC6206 3.3V LDO + 4 颗 LED 分段导光柱 + 4 触点磁吸焊盘（SWDIO/VBUS/GND/SWCLK，电源在中间）</desc>
+<desc>nRF52840 蓝牙模块 + LSM6DS3TR-C IMU + SPL07-003 气压计 + W25Q128 16MB 存储 + MAX17048 电量计 + TP4054 充电 + XC6206 3.3V LDO + 4 颗 LED 分段导光柱 + 4 触点磁吸焊盘（SWDIO/VBUS/GND/SWCLK，不对称布局）</desc>
 <style>
   text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
   .wire { stroke: #1f2937; stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -26,13 +26,13 @@
 <rect x="30" y="100" width="520" height="440" rx="10" class="section"/>
 <text x="50" y="126" class="sec-title" text-anchor="start">1. 磁吸输入、充电、电池、电量计、3.3V LDO</text>
 <rect x="50" y="135" width="150" height="118" rx="8" class="sym"/>
-<text x="62" y="155" class="ref" text-anchor="start">J1  4 触点磁吸焊盘</text>
-<text x="62" y="172" class="val" text-anchor="start">PCB 镀金焊盘 + 外壳磁铁</text>
+<text x="62" y="155" class="ref" text-anchor="start">J1  4 触点磁吸（不对称）</text>
+<text x="62" y="172" class="val" text-anchor="start">不对称布局 · PCB 镀金焊盘</text>
 <text x="62" y="195" class="pin" text-anchor="start">1  SWDIO_PAD</text>
 <text x="62" y="210" class="pin" text-anchor="start">2  VBUS_5V</text>
 <text x="62" y="225" class="pin" text-anchor="start">3  GND</text>
 <text x="62" y="240" class="pin" text-anchor="start">4  SWCLK_PAD</text>
-<text x="55" y="272" class="small" text-anchor="start">反插交换 VBUS/GND</text>
+<text x="55" y="272" class="small" text-anchor="start">不对称触点：180°不重合</text>
 <line x1="200" y1="210" x2="214" y2="210" class="wire"/>
 <line x1="214" y1="210" x2="214" y2="152" class="wire"/>
 <line x1="214" y1="152" x2="224" y2="152" class="wire"/>
@@ -278,13 +278,13 @@
 <text x="50" y="793" class="note" text-anchor="start">精确电量百分比由 MAX17048 → nRF52840 → BLE → App 显示。</text>
 <text x="50" y="811" class="note" text-anchor="start">充电中：当前格/流水；充满：4 格常亮；低电：1 格闪烁。</text>
 <rect x="360" y="600" width="270" height="185" rx="8" class="sym"/>
-<text x="372" y="620" class="ref" text-anchor="start">SWD / 4 触点磁吸焊盘</text>
+<text x="372" y="620" class="ref" text-anchor="start">SWD / 4 触点磁吸焊盘（不对称）</text>
 <text x="372" y="640" class="pin" text-anchor="start">J1.1 SWDIO_PAD ─ R_SWDIO 100Ω ─ SWDIO (U1.37)</text>
 <text x="372" y="657" class="pin" text-anchor="start">J1.4 SWCLK_PAD ─ R_SWCLK 100Ω ─ SWCLK (U1.39)</text>
 <text x="372" y="674" class="pin" text-anchor="start">J1.2 VBUS_5V / J1.3 GND（见第 1 节）</text>
 <text x="372" y="691" class="pin" text-anchor="start">D3/D4 PESD3V3S1BLYL 对 GND ESD 保护</text>
-<text x="372" y="708" class="warn" text-anchor="start">电源在中间：反插不把 5V 进 SWD</text>
-<text x="372" y="725" class="warn" text-anchor="start">反插交换 VBUS/GND，必须机械防呆</text>
+<text x="372" y="708" class="warn" text-anchor="start">不对称布局：5V 不进 SWD</text>
+<text x="372" y="725" class="warn" text-anchor="start">不对称触点 + 磁极防呆；180°不重合</text>
 <text x="372" y="742" class="note" text-anchor="start">触点镀金 + O 型圈；触点区不灌胶</text>
 <text x="372" y="759" class="note" text-anchor="start">4-pin 磁吸非跨品牌通用，配套专用座</text>
 <text x="372" y="776" class="small" text-anchor="start">RST：10k↑ + TP_RST（不在 4 触点内）</text>
@@ -322,7 +322,7 @@
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
 <text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · D1 C70260 · D2 C84374 · D3/D4 C552521 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C7470862</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
-<text x="970" y="851" class="warn" text-anchor="start">整改：J1 电源居中；Q1/Q2 反接保护；VBUS_DET ADC；D3/D4 3.3V ESD；32.768kHz 首板确认。</text>
+<text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；VBUS_DET ADC；D3/D4 3.3V ESD；32.768kHz 首板确认。</text>
 <text x="970" y="868" class="warn" text-anchor="start">注意：已补 netlist.csv/ERC 静态检查；仍未做 EasyEDA ERC/仿真，PCB 布局前需复核引脚与封装。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
