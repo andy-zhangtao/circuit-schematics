@@ -10,7 +10,7 @@
 |---|---|---|
 | J1 触点顺序 | 1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK；电源在中间 | 已按 Rev B 更新 |
 | 磁吸反插 | 电源/信号只交换，不把 5V 直接送到 SWCLK；仍需不对称磁极/错位触点机械防呆 | 电气已改；结构待做 |
-| VBUS 输入保护 | J1.2 → F1 PTC → D1 5.6V 钳位 + D2 ESD → Q1 P-MOS → VBUS_IN | 已画入原理图/网表 |
+| VBUS 输入保护 | J1.2 → F1 PTC → D1 5.6V/3W 钳位 + D2 ESD → Q1 P-MOS → VBUS_IN | 已画入原理图/网表 |
 | Q1 方向 | P-MOS 反接保护，G 经 R_G1 100k 到 GND；D/S 方向按首板复核 | 待 EasyEDA 封装复核 |
 | TP4054 VCC | 4.0–6.0V；首板实测 Q1 后 VBUS_IN、PTC 压降和充电电流 | 待实测 |
 | 电池反接保护 | J2.1 BAT_RAW → Q2 P-MOS → BAT_PROT → U2.3/U3.2/U3.3/U4.3 | 已画入原理图/网表 |

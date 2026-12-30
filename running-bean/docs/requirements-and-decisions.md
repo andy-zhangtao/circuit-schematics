@@ -65,7 +65,7 @@
 
 Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 
-- 输入保护：F1 `0603L050/6AR`（C7472536，PTC 500mA）、D1 `BZT52C5V6`（C19077402，5.6V 钳位）、D2/D3/D4 `PESD5V0S1BL`（C84374，ESD）、Q1/Q2 `AO3401A`（C15127，P-MOS）。
+- 输入保护：F1 `0603L020/12XR`（C7472525，PTC 200mA/12V）、D1 `1SMB5919BT3G`（C70260，5.6V 3W 钳位）、D2/D3/D4 `PESD5V0S1BL`（C84374，ESD）、Q1/Q2 `AO3401A`（C15127，P-MOS）。
 - 晶振：Y1 `Q13FC13500004`（C32346，32.768kHz 12.5pF），C1/C2 22pF×2；按当前规格书需外接，首板拆模块确认，若模块内置则 DNP。
 - 电池座：J2 `MX1.25mm-2P-WT`（C53055348）。
 - 指示灯：4 颗绿色 0603 LED `GL0603UG01`（C51933293），每路 1kΩ 限流，约 1.2mA。
@@ -81,7 +81,7 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 - 电量检测：使用 **MAX17048G+T10** I2C 电量计【已确认】；按 250mAh 电池配置/校准；nRF52840 通过 I2C 读取 SOC，App 显示精确百分比，机身 4 颗 LED 显示 4 格电量。
 - 充电状态：TP4054 只有 CHRG 引脚（无 STDBY）：VBUS 5V 有电 + CHRG 低 = 充电中；VBUS 有电 + CHRG 高 = 已充满/未充（结合电压判断）；VBUS 无电 = 未充电。充电进度用“电量计 SOC + VBUS/CHRG + 时间”估算，精确百分比看 App。
 - 指示灯：4 颗 LED + 分段导光柱/导光条【已确认】；充电时显示 4 格进度/流水，充满常亮，低电闪烁；导光柱不能显示数字百分比。
-- 输入保护（Rev B）：J1.2 → F1 PTC 500mA → D1 BZT52C5V6 5.6V 钳位 + D2 PESD5V0S1BL ESD → Q1 AO3401A P-MOS 反接保护 → `VBUS_IN` → TP4054 VCC。
+- 输入保护（Rev B）：J1.2 → F1 PTC 200mA/12V → D1 1SMB5919BT3G 5.6V/3W 钳位 + D2 PESD5V0S1BL ESD → Q1 AO3401A P-MOS 反接保护 → `VBUS_IN` → TP4054 VCC。
 - 电池反接保护（Rev B）：J2.1 `BAT_RAW` → Q2 AO3401A P-MOS → `BAT_PROT` → TP4054 BAT、MAX17048、XC6206；电池本身仍必须带保护板负责过充/过放/短路。
 - 充电输入电压：TP4054 手册 VCC 工作范围 4.0–6.0V；首板必须实测 Q1 后 `VBUS_IN`、PTC 压降和充电电流。
 - VBUS 检测（Rev B）：`VBUS_IN` 经 100k/100k 分压 + 100nF 到 U1.7 AI0，使用 ADC 阈值（建议 1.5V），不再按数字 GPIO 高电平判断。
@@ -92,7 +92,7 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 | 触点 | 定义 | 保护 |
 |---|---|---|
 | 1 | SWDIO | 100Ω 串阻 + D3 PESD5V0S1BL ESD |
-| 2 | VBUS_5V | F1 PTC + D1 5.6V 钳位 + D2 ESD + Q1 P-MOS 反接保护 |
+| 2 | VBUS_5V | F1 PTC 200mA/12V + D1 5.6V/3W 钳位 + D2 ESD + Q1 P-MOS 反接保护 |
 | 3 | GND | 共地 |
 | 4 | SWCLK | 100Ω 串阻 + D4 PESD5V0S1BL ESD |
 
@@ -244,7 +244,7 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 3. **充电输入**：用 5V USB 适配器和充电座实测 J1.2、F1 后、Q1 后 `VBUS_IN` 及充电电流，确认 TP4054 VCC 在 4.0–6.0V 内。
 4. **32.768kHz 晶振**：首板拆 E73 模块确认是否内置 32.768kHz；若内置则 Y1/C1/C2 DNP，不能并接。
 5. **磁吸反插**：验证电源居中后反插只交换电源/信号，并检查不对称磁极/错位触点机械防呆。
-6. **ESD/钳位**：检查 D1 5.6V 钳位、D2/D3/D4 ESD 方向和漏电，确认不影响 SWD 与充电。
+6. **ESD/钳位**：检查 D1 5.6V/3W 钳位、D2/D3/D4 ESD 方向和漏电，确认不影响 SWD 与充电。
 
 ## 7. 附录
 

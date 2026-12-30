@@ -7,9 +7,9 @@ U5,LSM6DS3TR-C,LGA-14 2.5x3mm,C967633,1,6-axis IMU,Extended library
 U6,SPL07-003,SMD-10P 2.0x2.0mm,C3253727,1,Barometric pressure sensor,Extended library; only waist bean uses it
 U7,W25Q128JVSIQ,SOIC-8 208mil,C97521,1,16MB SPI NOR Flash,Basic library
 Q1 Q2,AO3401A,SOT-23,C15127,2,P-channel MOSFET reverse protection,Basic library; Q1 VBUS / Q2 battery
-D1,BZT52C5V6,SOD-123,C19077402,1,5.6V zener clamp,Extended library
+D1,1SMB5919BT3G,SMB (DO-214AA),C70260,1,5.6V 3W zener clamp,Extended library; handles PTC fault current better than 500mW SOD-123
 D2 D3 D4,PESD5V0S1BL,DFN1006-2,C84374,3,5V ESD protection,Extended library; D2 VBUS / D3 SWDIO / D4 SWCLK
-F1,0603L050/6AR,0603,C7472536,1,PTC resettable fuse 500mA,LCSC query 2026-12-30; confirm JLC SMT availability
+F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,LCSC query 2026-12-30; confirm JLC SMT availability
 Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,Basic library; verify E73 internal crystal before populating
 J1,4-contact magnetic gold pad,Custom PCB pad,STRUCTURAL,1,4-contact magnetic charging/SWD interface,SWDIO/VBUS/GND/SWCLK; mechanical keying required
 TP1,Test point pad,TP 1.0mm,CUSTOM,1,Reset test point,PCB pad only

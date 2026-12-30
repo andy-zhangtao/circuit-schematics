@@ -39,7 +39,7 @@
 <text x="202" y="204" class="nettext" text-anchor="start">VBUS_5V</text>
 <rect x="224" y="144" width="40" height="16" rx="2" class="sym"/>
 <text x="244.0" y="140" class="ref" text-anchor="middle">F1</text>
-<text x="244.0" y="176" class="val" text-anchor="middle">PTC 500mA</text>
+<text x="244.0" y="176" class="val" text-anchor="middle">PTC 200mA</text>
 <line x1="268" y1="152" x2="282" y2="152" class="wire"/>
 <line x1="282" y1="152" x2="282" y2="168" class="wire"/>
 <rect x="270" y="168" width="24" height="18" rx="2" class="sym"/>
@@ -315,7 +315,7 @@
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
-<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · D1 C19077402 · D2/D3/D4 C84374 · F1 C7472536 · Y1 C32346 · J2 C53055348 · LED C51933293</text>
+<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · D1 C70260 · D2/D3/D4 C84374 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C51933293</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
 <text x="970" y="851" class="warn" text-anchor="start">整改：J1 电源在中间；Q1/Q2 反接保护；VBUS_DET 用 ADC；32.768kHz 按当前规格书外接，首板拆模块确认。</text>
 <text x="970" y="868" class="warn" text-anchor="start">注意：已补 netlist.csv/ERC 静态检查；仍未做 EasyEDA ERC/仿真，PCB 布局前需复核引脚与封装。</text>
