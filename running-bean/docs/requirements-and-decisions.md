@@ -2,7 +2,7 @@
 
 - 日期：2026-12-30
 - 分支：`feature/running-bean-circuit`
-- 状态：需求与架构已确认；Rev B 原理图初稿已完成，已补网表/BOM/ERC 静态检查表；保护子电路已在 EasyEDA 专业版跑通 ERC/网表（0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)），整板尚未在 EasyEDA 跑 ERC，尚未画 PCB
+- 状态：需求与架构已确认；Rev B 原理图初稿已完成，已补网表/BOM/ERC 静态检查表；保护子电路（29 器件）已在 EasyEDA 专业版跑通 ERC/网表（0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)），整板 66 器件尚未在 EasyEDA 跑 ERC，尚未画 PCB
 - 依据：《跑豆-合并需求与元件调研.md》及 2026-12-28 至 2026-12-30 的讨论
 - 原理图：[../schematic.svg](../schematic.svg) · BOM：[../bom.csv](../bom.csv) · 网表：[../netlist.csv](../netlist.csv) · ERC 检查：[erc-checklist.md](erc-checklist.md) · J1 布局：[j1-contact-layout.svg](j1-contact-layout.svg) · EasyEDA 运行结果：[eda-run-result.md](eda-run-result.md)
 - 标记约定：【已确认】用户明确确认；【建议待确认】建议方案但尚未最终确认；【未决】尚未确定
@@ -51,6 +51,7 @@
 | 充电 | TP4054 | C382138 | 5,442 | ¥0.332 | 扩展库 | 【已确认】SOT-23-5，无 NTC；首板默认 Rprog 20kΩ / 约 50mA（原 100mA 方案余量不足，实测后再决定是否改回 10kΩ） |
 | 稳压 | XC6206P332MR-G | C5446 | 946,636 | ¥0.767 | 基础库 | 【已确认】3.3V 200mA，静态约 1µA |
 | 输入保护 LDO | MCP1703T-5002E/DB | C622648 | 173 | 约 ¥7.5 | 扩展库 | 【新增】5V 250mA，输入 16V，Iq 2µA，SOT-223-3，dropout 330mV typ @250mA，θJA 62°C/W；用于 TP4054 前级限压/隔离 |
+| 输入 OVP | NCP361SNT1G | C233714 | 以立创实时为准 | 以立创实时为准 | 扩展库 | 【新增】USB 正向 OVP，内部 PMOS，输入 1.2–20V（绝对最大 21V），OVP 5.43–5.9V（typ 5.675V），600mA max，过流 550–950mA，关断 0.7–1.5µs，TSOP-5-1.5mm；EN# 接 GND，FLAG# 经 R_FLAG 100k 上拉到 VBUS_SAFE |
 | 电量计 | MAX17048G+T10 | C2682616 | 24,218 | ¥11.68 | 扩展库 | 【已确认】I2C，DFN-8 2×2mm，3µA，-40～85°C |
 | 电池 | 1S 3.7V 250mAh 带保护板软包锂电 | 外购 | — | 外购 | — | 【已确认】250mAh；外壳兼容 502030；具体总尺寸待样品确认 |
 | 磁吸触点 | 4 触点 PCB 镀金焊盘 | 外购/结构 | — | — | — | 【已确认】4 触点 + PCB 镀金焊盘；专用充电座 |
@@ -66,7 +67,7 @@
 
 Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 
-- 输入保护：F1 `0603L020/12XR`（C7472525，PTC 200mA/12V）、D2 `PESD5V0S1BL`（C84374，5V ESD）、Q1/Q2 `AO3401A`（C15127，P-MOS）、D5 `BZT52C10`（C707140，10V 稳压管，Q1 G-S 钳位）、U8 `MCP1703T-5002E/DB`（C622648，5V/250mA LDO，输入 16V，SOT-223-3）、D3/D4 `BAT54S`（C7420333，SOT-23 双串联肖特基轨钳位）。
+- 输入保护：F1 `0603L020/12XR`（C7472525，PTC 200mA/12V）、Q1/Q2 `AO3401A`（C15127，P-MOS）、D5 `BZT52C10`（C707140，10V 稳压管，Q1 G-S 钳位）、U9 `NCP361SNT1G`（C233714，OVP，TSOP-5-1.5mm）、R_FLAG 100k（C25803，OVP FLAG# 上拉）、C_OVP_IN/C_OVP_OUT 1µF/50V 0603（C15849）、D2 `PESD5V0S1BL`（C84374，5V ESD，接在 OVP 输出 `VBUS_SAFE`）、U8 `MCP1703T-5002E/DB`（C622648，5V/250mA LDO，输入 16V，SOT-223-3）、D3/D4 `BAT54S`（C7420333，SOT-23 双串联肖特基轨钳位）。
 - 晶振：Y1 `Q13FC13500004`（C32346，32.768kHz 12.5pF），C1/C2 22pF×2；按当前规格书需外接，首板拆模块确认，若模块内置则 DNP。
 - 电池座：J2 `MX1.25mm-2P-WT`（C53055348）。
 - 指示灯：4 颗绿色 0603 LED `MHT192DUGCT`（C7470862，Vf 2.3–2.8V @5mA），每路 330Ω 限流，3.3V 下约 1.5–3.0mA；导光柱亮度首板确认。
@@ -82,11 +83,11 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 - 电量检测：使用 **MAX17048G+T10** I2C 电量计【已确认】；按 250mAh 电池配置/校准；nRF52840 通过 I2C 读取 SOC，App 显示精确百分比，机身 4 颗 LED 显示 4 格电量。
 - 充电状态：TP4054 只有 CHRG 引脚（无 STDBY）：`VBUS_DET` ADC 有效（阈值约 1.5V）+ CHRG 低 = 充电中；`VBUS_DET` ADC 有效 + CHRG 高 = 已充满/未充（结合电压判断）；`VBUS_DET` ADC 无效 = 未充电。充电进度用“电量计 SOC + VBUS/CHRG + 时间”估算，精确百分比看 App。
 - 指示灯：4 颗 LED + 分段导光柱/导光条【已确认】；充电时显示 4 格进度/流水，充满常亮，低电闪烁；导光柱不能显示数字百分比。
-- 输入保护（Rev B）：J1.2 → F1 PTC 200mA/12V → D2 PESD5V0S1BL 5V ESD → Q1 AO3401A P-MOS 反接保护（G-S 并 D5 BZT52C10 10V 稳压管）→ `VBUS_PROT` → U8 MCP1703T-5002E/DB 5V LDO → `VBUS_IN` → TP4054 VCC。
+- 输入保护（Rev B 加 OVP）：J1.2 → F1 PTC 200mA/12V → Q1 AO3401A P-MOS 反接保护（G-S 并 D5 BZT52C10 10V 稳压管）→ `VBUS_PROT` → U9 NCP361SNT1G OVP（IN=`VBUS_PROT`，OUT=`VBUS_SAFE`，EN#=GND，FLAG#=`OVP_FLAG` 经 R_FLAG 100k 上拉到 `VBUS_SAFE`；C_OVP_IN/C_OVP_OUT 1µF/50V）→ `VBUS_SAFE` → D2 PESD5V0S1BL 5V ESD → U8 MCP1703T-5002E/DB 5V LDO → `VBUS_IN` → TP4054 VCC。Q1 放在 U9 前，电池/输入反接时先由 Q1 挡住，保护 U9。
 - 电池反接保护（Rev B）：J2.1 `BAT_RAW` → Q2 AO3401A P-MOS → `BAT_PROT` → TP4054 BAT、MAX17048、XC6206；电池本身仍必须带保护板负责过充/过放/短路。
-- Q1/Q2 封装：AO3401A SOT-23 pin1=G / pin2=S / pin3=D；体二极管 D→S（阳极 D、阴极 S）；Q1 G-S 并 D5 BZT52C10（C707140，SOD-123，10V 稳压管，阴极接 `VBUS_PROT`、阳极接 `Q1_GATE`），把 12–14V 输入时的 Q1 VGS 限制在约 −10V，避免超过 AO3401A 的 ±12V 绝对最大；符号脚位已在 EasyEDA 保护子电路工程中核对，画 PCB 时仍需复核封装焊盘。
-- 保护窗口（Rev B 核对）：删除原 D1 5.6V 稳压管，避免 5.25V 漏电和 D2 钳位直连 TP4054；现 D5 为 Q1 G-S 10V 钳位，位置和用途不同。D2 PESD5V0S1BL 钳位 10V max @1A / 14V max @12A，只作用在 Q1（30V）/U8（16V）输入；U8 MCP1703T-5002E/DB 输出最高 5V，TP4054（4.0–6.0V 工作，7V 绝对最大）不再直接承受 10–14V 钳位。首板默认 50mA，MCP1703 在 250mA 时 dropout 330mV typ / 650mV max，5V 输入经 PTC/Q1 后实测 `VBUS_IN`，要求 ≥4.0V、建议 ≥4.3–4.4V；不足时保持 50mA 或换更低 dropout LDO。12V 持续故障、50mA 时 U8 约 0.35W，SOT-223 θJA 62°C/W，JEDEC 四层板估算温升约 22°C，小板会更高，仍需实测 D2/PTC/Q1/U8 并评估专用 OVP/eFuse。D3/D4 BAT54S 把 SWD 钳在约 -0.3V / VDD+0.4V max，不能保证 nRF52840 VDD+0.3V 绝对最大，100Ω 串阻限流；BAT54S 不是 IEC ESD 二极管，且断电烧录时可能经 BAT54S 向 +3V3 反向供电，需实测。
-- 充电输入电压：TP4054 手册 VCC 工作范围 4.0–6.0V（绝对最大 7V）；首板必须实测 Q1 后 `VBUS_PROT`、U8 后 `VBUS_IN`（50mA 充电时 ≥4.0V，建议 ≥4.3–4.4V）、PTC 压降、U8 压差/温升和充电电流。
+- Q1/Q2 封装：AO3401A SOT-23 pin1=G / pin2=S / pin3=D；体二极管 D→S（阳极 D、阴极 S）；Q1 G-S 并 D5 BZT52C10（C707140，SOD-123，10V 稳压管，阴极接 `VBUS_PROT`（Q1 S / OVP 输入）、阳极接 `Q1_GATE`），把 12V 输入时的 Q1 VGS 限制在约 −10V，避免超过 AO3401A 的 ±12V 绝对最大；符号脚位已在 EasyEDA 保护子电路工程中核对，画 PCB 时仍需复核封装焊盘。
+- 保护窗口（Rev B 加 OVP 核对）：删除原 D1 5.6V 稳压管，避免 5.25V 漏电和 D2 钳位直连 TP4054；D5 为 Q1 G-S 10V 钳位，位置和用途不同。U9 NCP361SNT1G 内部 PMOS 在输入 >5.43–5.9V（typ 5.675V）时约 0.7–1.5µs 断开 OUT，12V 误插时 `VBUS_SAFE` 被切断，D2/U8 不再承受 12V；U9 输入绝对最大 21V，但 F1 PTC 额定 12V，14V 持续误插超出 PTC 额定，若要求 14V+ 需换更高耐压 PTC。D2 PESD5V0S1BL 现在接在 `VBUS_SAFE`，钳位 10V max @1A / 14V max @12A，只保护 U8 输入；U8 MCP1703T-5002E/DB 输出最高 5V，TP4054（4.0–6.0V 工作，7V 绝对最大）不再直接承受 10–14V 钳位。正常 5V 时 U9 压降约 15–20mV@50mA；首板默认 50mA，MCP1703 在 250mA 时 dropout 330mV typ / 650mV max，5V 输入经 PTC/Q1/U9 后实测 `VBUS_IN`，要求 ≥4.0V、建议 ≥4.3–4.4V；不足时保持 50mA 或换更低 dropout LDO。首板仍需实测 12V 误插时 `VBUS_SAFE`≈0V、`OVP_FLAG` 拉低、D2/U8/PTC/U9 温升。D3/D4 BAT54S 把 SWD 钳在约 -0.3V / VDD+0.4V max，不能保证 nRF52840 VDD+0.3V 绝对最大，100Ω 串阻限流；BAT54S 不是 IEC ESD 二极管，且断电烧录时可能经 BAT54S 向 +3V3 反向供电，需实测。
+- 充电输入电压：TP4054 手册 VCC 工作范围 4.0–6.0V（绝对最大 7V）；首板必须实测 Q1 后 `VBUS_PROT`、U9 后 `VBUS_SAFE`、U8 后 `VBUS_IN`（50mA 充电时 ≥4.0V，建议 ≥4.3–4.4V）、PTC 压降、U8 压差/温升和充电电流。
 - VBUS 检测（Rev B）：`VBUS_IN` 经 100k/100k 分压 + 100nF 到 U1.7 AI0，使用 ADC 阈值（建议 1.5V），不再按数字 GPIO 高电平判断。
 - 低压差注意：电池放到低压时 XC6206 输出可能低于 W25Q 的 2.7V 最低工作电压；首板实测低压截止点，必要时固件提前截止或更换低压差 LDO。
 
@@ -95,7 +96,7 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 | 触点 | 定义 | 坐标 (mm) | 保护 |
 |---|---|---|---|
 | 1 | SWDIO | (0, 0) | 100Ω 串阻 + D3 BAT54S 轨钳位（pin1 GND / pin2 +3V3 / pin3 SWD） |
-| 2 | VBUS_5V | (5, 0) | F1 PTC 200mA/12V + D2 5V ESD + Q1 P-MOS 反接保护 + D5 10V G-S 钳位 + U8 MCP1703T-5002E/DB 5V LDO |
+| 2 | VBUS_5V | (5, 0) | F1 PTC 200mA/12V + Q1 P-MOS 反接保护 + D5 10V G-S 钳位 + U9 NCP361 OVP + D2 5V ESD + U8 MCP1703T-5002E/DB 5V LDO |
 | 3 | GND | (5, 3.5) | 共地 |
 | 4 | SWCLK | (2.5, 6.0) | 100Ω 串阻 + D4 BAT54S 轨钳位（pin1 GND / pin2 +3V3 / pin3 SWD） |
 
@@ -208,9 +209,10 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 | 充电 | TP4054 C382138 | ¥0.332 | 5 | 扩展库 |
 | 稳压 | XC6206P332MR-G C5446 | ¥0.767 | 5 | 基础库 |
 | 输入保护 LDO | MCP1703T-5002E/DB C622648 | 约 ¥7.5 | 5 | 扩展库；TP4054 前级限压/隔离；库存仅 173，下单前复核 |
+| 输入 OVP | NCP361SNT1G C233714 | 以立创实时为准 | 5 | 扩展库；OVP 5.675V typ，内部 PMOS；R_FLAG/C_OVP_IN/C_OVP_OUT 见 BOM |
 | 电量计 | MAX17048G+T10 C2682616 | ¥11.68 | 5 | 扩展库 |
 | 指示灯 | 4 颗 LED MHT192DUGCT + 分段导光柱/导光条 | 约 ¥0.1/颗 + 结构 | 5 | LED 扩展库；导光柱结构件 |
-| 阻容/ESD/钳位 | 基础库 0603 + 扩展库 D2/D3/D4/D5/R_PROG | 约 ¥3–5/颗 | 5 | 阻容用基础库；ESD/钳位/20kΩ R_PROG 为扩展库 |
+| 阻容/ESD/钳位 | 基础库 0603 + 扩展库 D2/D3/D4/D5/U9/R_PROG | 约 ¥3–5/颗 | 5 | 阻容用基础库；ESD/钳位/OVP/20kΩ R_PROG 为扩展库 |
 | 电池 | 250mAh 带保护板 | 外购 | 5 | 非 SMT |
 | 磁吸触点/磁铁/密封圈 | 外购/结构 | 外购 | 5 | 非 SMT |
 
@@ -246,13 +248,13 @@ Rev B 新增/明确的料号（详见 [../bom.csv](../bom.csv)）：
 
 1. **电池反接保护**：反接电池时 `BAT_PROT` 不建立，TP4054/MAX17048/XC6206 不发热、不损坏；恢复正接后充电和电量计正常。
 2. **低压截止**：可调电源模拟电池放电，记录 XC6206 输出、W25Q 是否低于 2.7V，确定固件低压截止阈值或更换 LDO。
-3. **充电输入**：用 5V USB 适配器和充电座实测 J1.2、F1 后、Q1 后 `VBUS_PROT`、U8 后 `VBUS_IN` 及 50mA 充电电流，确认 TP4054 VCC 在 4.0–6.0V 内且 `VBUS_IN` ≥4.0V（建议 ≥4.3–4.4V）；记录 U8 压差/温升，并做 12V 故障下 D2/PTC/Q1/U8 温升和 Q1 VGS（D5 钳位约 −10V）测试；确认 C_U8_IN 10µF/25V、C_U8_OUT1 10µF、C_U8_OUT2 100nF 靠近 U8 时稳定。
+3. **充电输入 / OVP**：用 5V USB 适配器和充电座实测 J1.2、F1 后、Q1 后 `VBUS_PROT`、U9 后 `VBUS_SAFE`、U8 后 `VBUS_IN` 及 50mA 充电电流，确认 TP4054 VCC 在 4.0–6.0V 内且 `VBUS_IN` ≥4.0V（建议 ≥4.3–4.4V）；记录 U8 压差/温升；用 12V 误插测试 U9 OVP：`VBUS_SAFE`≈0V、`OVP_FLAG` 低、D2/U8 不发热，记录 PTC/Q1/U9 温升和 Q1 VGS（D5 钳位约 −10V）；确认 C_U8_IN 10µF/25V、C_U8_OUT1 10µF、C_U8_OUT2 100nF 靠近 U8 时稳定。14V 持续误插超出 F1 12V 额定，不纳入本版保证。
 4. **32.768kHz 晶振**：首板拆 E73 模块确认是否内置 32.768kHz；若内置则 Y1/C1/C2 DNP，不能并接。
 5. **LED 亮度**：确认 MHT192DUGCT + 330Ω 在导光柱内的实际亮度；若偏暗再调整限流或换低 Vf 绿灯。
 6. **磁吸反插**：按 [j1-contact-layout.svg](j1-contact-layout.svg) 验证 180° 反插无焊盘重合、M1/M2 磁极正确吸合；检查外壳开孔和公差。
-7. **ESD/钳位**：检查 D2 5V ESD（10V max @1A / 14V max @12A）方向/漏电、U8 输入输出限压，以及 D3/D4 BAT54S 轨钳位（pin1 GND / pin2 +3V3 / pin3 SWD）方向、钳位电压（VDD+0.4V max）和 SWD 信号完整性；确认 BAT54S 不影响烧录，并测设备断电时调试器是否经 BAT54S 向 +3V3 反向供电；必要时下一版改专用 OVP/eFuse 和低容 ESD 阵列。
+7. **ESD/钳位**：检查 D2 5V ESD（10V max @1A / 14V max @12A，接 `VBUS_SAFE`）方向/漏电、U8 输入输出限压，以及 D3/D4 BAT54S 轨钳位（pin1 GND / pin2 +3V3 / pin3 SWD）方向、钳位电压（VDD+0.4V max）和 SWD 信号完整性；确认 BAT54S 不影响烧录，并测设备断电时调试器是否经 BAT54S 向 +3V3 反向供电；必要时下一版改低容 ESD 阵列。
 8. **无电池/USB 供电**：不接电池只插 5V，测 TP4054 BAT 脚和 LDO 输出，确认能否启动；若不能，下一版加 VBUS→LDO 的 OR-ing/load switch。
-9. **Q1/Q2/U8/D3/D4/D5 封装**：按 AOS 手册核对 Q1/Q2 SOT-23 pin1=G / pin2=S / pin3=D 与体二极管 D→S；按 LCEDA 符号核对 U8 SOT-223-3 pin1=VIN / pin2=GND / pin3=VOUT / pin4=GND(tab)、D3/D4 SOT-23 pin1=阳极 / pin2=阴极 / pin3=公共端、D5 SOD-123 pin1=阴极 / pin2=阳极；保护子电路已在 EasyEDA 专业版测试工程中核对符号脚位和网表，画 PCB 时仍需复核封装焊盘。
+9. **Q1/Q2/U8/U9/D3/D4/D5 封装**：按 AOS 手册核对 Q1/Q2 SOT-23 pin1=G / pin2=S / pin3=D 与体二极管 D→S；按 LCEDA 符号核对 U8 SOT-223-3 pin1=VIN / pin2=GND / pin3=VOUT / pin4=GND(tab)、U9 TSOP-5 pin1=IN / pin2=GND / pin3=EN# / pin4=FLAG# / pin5=OUT、D3/D4 SOT-23 pin1=阳极 / pin2=阴极 / pin3=公共端、D5 SOD-123 pin1=阴极 / pin2=阳极；保护子电路已在 EasyEDA 专业版测试工程中核对符号脚位和网表，画 PCB 时仍需复核封装焊盘。
 
 ## 7. 附录
 

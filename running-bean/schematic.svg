@@ -34,41 +34,45 @@
 <text x="62" y="240" class="pin" text-anchor="start">4  SWCLK_PAD</text>
 <text x="55" y="272" class="small" text-anchor="start">不对称触点：180°不重合</text>
 <line x1="200" y1="210" x2="214" y2="210" class="wire"/>
-<line x1="214" y1="210" x2="214" y2="152" class="wire"/>
-<line x1="214" y1="152" x2="224" y2="152" class="wire"/>
+<line x1="214" y1="210" x2="214" y2="150" class="wire"/>
+<line x1="214" y1="150" x2="224" y2="150" class="wire"/>
 <text x="202" y="204" class="nettext" text-anchor="start">VBUS_5V</text>
-<rect x="224" y="144" width="40" height="16" rx="2" class="sym"/>
-<text x="244.0" y="140" class="ref" text-anchor="middle">F1</text>
-<text x="244.0" y="176" class="val" text-anchor="middle">PTC 200mA</text>
-<line x1="268" y1="152" x2="300" y2="152" class="wire"/>
-<line x1="300" y1="152" x2="300" y2="168" class="wire"/>
-<rect x="288" y="168" width="24" height="18" rx="2" class="sym"/>
-<text x="300" y="204" class="ref" text-anchor="middle">D2</text>
-<text x="300" y="218" class="small" text-anchor="middle">ESD</text>
-<line x1="300" y1="186" x2="300" y2="230" class="wire"/>
-<text x="300" y="244" class="nettext" text-anchor="middle">GND</text>
-<line x1="300" y1="152" x2="330" y2="152" class="wire"/>
-<rect x="330" y="142" width="40" height="20" rx="2" class="sym"/>
-<text x="350" y="136" class="ref" text-anchor="middle">Q1</text>
-<text x="350" y="174" class="small" text-anchor="middle">AO3401A</text>
-<text x="324" y="156" class="small" text-anchor="start">D3</text>
-<text x="376" y="156" class="small" text-anchor="start">S2</text>
-<text x="320" y="186" class="small" text-anchor="start">G1-R_G1 100k→GND</text>
-<rect x="330" y="194" width="40" height="16" rx="2" class="sym"/>
-<text x="350" y="206" class="small" text-anchor="middle">D5 10V</text>
-<text x="374" y="206" class="small" text-anchor="start">S-G</text>
-<line x1="370" y1="152" x2="390" y2="152" class="wire"/>
-<rect x="390" y="142" width="30" height="20" rx="2" class="sym"/>
-<text x="405" y="136" class="ref" text-anchor="middle">U8</text>
-<text x="405" y="174" class="small" text-anchor="middle">2/4 GND</text>
-<text x="405" y="188" class="small" text-anchor="middle">5V LDO</text>
-<text x="393" y="156" class="small" text-anchor="start">VIN</text>
-<text x="417" y="156" class="small" text-anchor="end">VOUT</text>
-<line x1="420" y1="152" x2="435" y2="152" class="wire"/>
-<text x="435" y="146" class="nettext" text-anchor="start">VBUS_IN</text>
-<text x="435" y="164" class="small" text-anchor="start">MCP1703</text>
-<text x="435" y="176" class="small" text-anchor="start">SOT-223</text>
-<text x="435" y="188" class="small" text-anchor="start">1 VIN 2/4 GND 3 VOUT</text>
+<rect x="224" y="142" width="40" height="16" rx="2" class="sym"/>
+<text x="244.0" y="138" class="ref" text-anchor="middle">F1</text>
+<text x="244.0" y="174" class="val" text-anchor="middle">PTC 200mA</text>
+<line x1="268" y1="150" x2="295" y2="150" class="wire"/>
+<rect x="295" y="140" width="40" height="20" rx="2" class="sym"/>
+<text x="315" y="134" class="ref" text-anchor="middle">Q1</text>
+<text x="315" y="172" class="small" text-anchor="middle">AO3401A</text>
+<text x="289" y="154" class="small" text-anchor="start">D3</text>
+<text x="341" y="154" class="small" text-anchor="start">S2</text>
+<text x="280" y="184" class="small" text-anchor="start">G1-R_G1 100k→GND</text>
+<rect x="295" y="190" width="40" height="16" rx="2" class="sym"/>
+<text x="315" y="202" class="small" text-anchor="middle">D5 10V</text>
+<text x="339" y="202" class="small" text-anchor="start">S-G</text>
+<line x1="335" y1="150" x2="355" y2="150" class="wire"/>
+<rect x="355" y="140" width="50" height="20" rx="2" class="sym"/>
+<text x="380" y="134" class="ref" text-anchor="middle">U9</text>
+<text x="380" y="172" class="small" text-anchor="middle">NCP361 OVP</text>
+<text x="358" y="154" class="small" text-anchor="start">IN</text>
+<text x="402" y="154" class="small" text-anchor="end">OUT</text>
+<text x="350" y="186" class="small" text-anchor="start">EN#→GND</text>
+<text x="350" y="198" class="small" text-anchor="start">FLAG#→100k↑</text>
+<line x1="405" y1="150" x2="470" y2="150" class="wire"/>
+<line x1="420" y1="150" x2="420" y2="162" class="wire"/>
+<rect x="408" y="162" width="24" height="16" rx="2" class="sym"/>
+<text x="436" y="170" class="ref" text-anchor="start">D2</text>
+<text x="436" y="182" class="small" text-anchor="start">ESD</text>
+<line x1="420" y1="178" x2="420" y2="200" class="wire"/>
+<text x="420" y="212" class="nettext" text-anchor="middle">GND</text>
+<rect x="470" y="140" width="30" height="20" rx="2" class="sym"/>
+<text x="485" y="134" class="ref" text-anchor="middle">U8</text>
+<text x="473" y="154" class="small" text-anchor="start">VIN</text>
+<text x="497" y="154" class="small" text-anchor="end">VOUT</text>
+<line x1="500" y1="150" x2="515" y2="150" class="wire"/>
+<text x="515" y="144" class="nettext" text-anchor="start">VBUS_IN</text>
+<text x="470" y="176" class="small" text-anchor="start">MCP1703</text>
+<text x="470" y="188" class="small" text-anchor="start">SOT-223</text>
 <rect x="190" y="220" width="190" height="150" rx="8" class="sym"/>
 <text x="202" y="240" class="ref" text-anchor="start">U2  TP4054 充电</text>
 <text x="202" y="257" class="val" text-anchor="start">SOT-23-5 · C382138</text>
@@ -92,25 +96,25 @@
 <text x="62" y="420" class="val" text-anchor="start">电池反接保护</text>
 <text x="62" y="436" class="small" text-anchor="start">D3=BAT_RAW S2=BAT_PROT</text>
 <text x="62" y="450" class="small" text-anchor="start">G1→R_G2 100k→GND</text>
-<rect x="390" y="170" width="145" height="215" rx="8" class="sym"/>
-<text x="402" y="190" class="ref" text-anchor="start">U3  MAX17048</text>
-<text x="402" y="207" class="val" text-anchor="start">DFN-8 2×2 · C2682616</text>
-<text x="402" y="226" class="pin" text-anchor="start">3 VDD → BAT_PROT (0.1µF)</text>
-<text x="402" y="243" class="pin" text-anchor="start">2 CELL → BAT_PROT</text>
-<text x="402" y="260" class="pin" text-anchor="start">1 CTG → GND</text>
-<text x="402" y="277" class="pin" text-anchor="start">4 + EP → GND</text>
-<text x="402" y="294" class="pin" text-anchor="start">6 QSTRT → GND</text>
-<text x="402" y="311" class="pin" text-anchor="start">5 ALRT → ALRT (100k↑)</text>
-<text x="402" y="328" class="pin" text-anchor="start">7 SCL → I2C_SCL</text>
-<text x="402" y="345" class="pin" text-anchor="start">8 SDA → I2C_SDA</text>
-<text x="402" y="362" class="pin" text-anchor="start">I2C 0x36 · 3µA</text>
-<rect x="390" y="400" width="145" height="120" rx="8" class="sym"/>
-<text x="402" y="420" class="ref" text-anchor="start">U4  XC6206</text>
-<text x="402" y="437" class="val" text-anchor="start">SOT-23-3 · C5446</text>
-<text x="402" y="456" class="pin" text-anchor="start">3 VIN ← BAT_PROT (10µF)</text>
-<text x="402" y="473" class="pin" text-anchor="start">2 VOUT → +3V3</text>
-<text x="402" y="490" class="pin" text-anchor="start">1 VSS → GND</text>
-<text x="402" y="507" class="pin" text-anchor="start">3.3V / 200mA / Iq 1µA</text>
+<rect x="390" y="215" width="145" height="195" rx="8" class="sym"/>
+<text x="402" y="235" class="ref" text-anchor="start">U3  MAX17048</text>
+<text x="402" y="252" class="val" text-anchor="start">DFN-8 2×2 · C2682616</text>
+<text x="402" y="271" class="pin" text-anchor="start">3 VDD → BAT_PROT (0.1µF)</text>
+<text x="402" y="286" class="pin" text-anchor="start">2 CELL → BAT_PROT</text>
+<text x="402" y="301" class="pin" text-anchor="start">1 CTG → GND</text>
+<text x="402" y="316" class="pin" text-anchor="start">4 + EP → GND</text>
+<text x="402" y="331" class="pin" text-anchor="start">6 QSTRT → GND</text>
+<text x="402" y="346" class="pin" text-anchor="start">5 ALRT → ALRT (100k↑)</text>
+<text x="402" y="361" class="pin" text-anchor="start">7 SCL → I2C_SCL</text>
+<text x="402" y="376" class="pin" text-anchor="start">8 SDA → I2C_SDA</text>
+<text x="402" y="391" class="pin" text-anchor="start">I2C 0x36 · 3µA</text>
+<rect x="390" y="416" width="145" height="116" rx="8" class="sym"/>
+<text x="402" y="436" class="ref" text-anchor="start">U4  XC6206</text>
+<text x="402" y="453" class="val" text-anchor="start">SOT-23-3 · C5446</text>
+<text x="402" y="472" class="pin" text-anchor="start">3 VIN ← BAT_PROT (10µF)</text>
+<text x="402" y="487" class="pin" text-anchor="start">2 VOUT → +3V3</text>
+<text x="402" y="502" class="pin" text-anchor="start">1 VSS → GND</text>
+<text x="402" y="517" class="pin" text-anchor="start">3.3V / 200mA / Iq 1µA</text>
 <text x="50" y="470" class="th" text-anchor="start">充电状态（VBUS_DET 用 ADC 阈值）：</text>
 <text x="50" y="486" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 低 → 充电中</text>
 <text x="50" y="502" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 高 → 满/未充</text>
@@ -308,8 +312,8 @@
 <text x="1130" y="620" class="pin" text-anchor="start">U1.19/23, U4.2, U5.5/8, U6.1/10, U7.8, 去耦/上拉（LED 经电阻到 GND）</text>
 <text x="970" y="638" class="th" text-anchor="start">BAT_RAW / BAT_PROT</text>
 <text x="1130" y="638" class="pin" text-anchor="start">J2.1→Q2→BAT_PROT→U2.3/U3.2/3/U4.3</text>
-<text x="970" y="656" class="th" text-anchor="start">VBUS_PROT / VBUS_IN</text>
-<text x="1130" y="656" class="pin" text-anchor="start">J1.2→F1→D2→Q1→VBUS_PROT→U8→VBUS_IN→U2.4, VBUS_DET 分压；D5 10V G-S 钳位</text>
+<text x="970" y="656" class="th" text-anchor="start">VBUS_PROT / VBUS_SAFE / VBUS_IN</text>
+<text x="1130" y="656" class="pin" text-anchor="start">J1.2→F1→Q1→VBUS_PROT→U9 OVP→VBUS_SAFE→D2→U8→VBUS_IN→U2.4, VBUS_DET 分压；D5 10V G-S 钳位</text>
 <text x="970" y="674" class="th" text-anchor="start">I2C_SDA / I2C_SCL</text>
 <text x="1130" y="674" class="pin" text-anchor="start">U1.12/14, U3.8/7, U5.14/13, U6.4/2 + 4.7k↑</text>
 <text x="970" y="692" class="th" text-anchor="start">SPI</text>
@@ -323,10 +327,10 @@
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
-<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · U8 C622648 · C_U8_IN C15850 · D2 C84374 · D3/D4 C7420333 · D5 C707140 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C7470862</text>
+<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · U8 C622648 · U9 C233714 · R_FLAG C25803 · C_OVP_IN/OUT C15849 · C_U8_IN C15850 · D2 C84374 · D3/D4 C7420333 · D5 C707140 · F1 C7472525</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
-<text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；Q1 G-S D5 10V 钳位；Rprog 20k→50mA；U8 MCP1703 5V LDO；D3/D4 BAT54S 钳位。</text>
-<text x="970" y="868" class="warn" text-anchor="start">注意：保护子电路已跑 EasyEDA ERC（0/0，见 docs/eda-run-result.md）；整板仍待导入；无仿真模型。</text>
+<text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；Q1 G-S D5 10V 钳位；U9 NCP361 5.675V OVP；Rprog 20k→50mA；U8 MCP1703 5V LDO。</text>
+<text x="970" y="868" class="warn" text-anchor="start">注意：保护子电路 29 器件已跑 EasyEDA ERC（0/0，见 docs/eda-run-result.md）；整板 66 器件仍待导入；无仿真模型。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
 <line x1="70" y1="945" x2="70" y2="953" class="wire"/>
@@ -447,43 +451,57 @@
 <line x1="580" y1="1076" x2="580" y2="1085" class="wire"/>
 <text x="595" y="1071" class="ref" text-anchor="start">C_U8_IN</text>
 <text x="595" y="1085" class="val" text-anchor="start">10µF 25V</text>
-<text x="568" y="1103" class="small" text-anchor="start">VBUS_PROT / GND</text>
+<text x="568" y="1103" class="small" text-anchor="start">VBUS_SAFE / GND</text>
 <line x1="835" y1="1061" x2="835" y2="1069" class="wire"/>
 <line x1="824" y1="1069" x2="846" y2="1069" class="symline"/>
 <line x1="824" y1="1076" x2="846" y2="1076" class="symline"/>
 <line x1="835" y1="1076" x2="835" y2="1085" class="wire"/>
-<text x="850" y="1071" class="ref" text-anchor="start">C_U8_OUT1</text>
-<text x="850" y="1085" class="val" text-anchor="start">10µF</text>
-<text x="823" y="1103" class="small" text-anchor="start">VBUS_IN / GND</text>
+<text x="850" y="1071" class="ref" text-anchor="start">C_OVP_IN</text>
+<text x="850" y="1085" class="val" text-anchor="start">1µF 50V</text>
+<text x="823" y="1103" class="small" text-anchor="start">VBUS_PROT / GND</text>
 <line x1="1090" y1="1061" x2="1090" y2="1069" class="wire"/>
 <line x1="1079" y1="1069" x2="1101" y2="1069" class="symline"/>
 <line x1="1079" y1="1076" x2="1101" y2="1076" class="symline"/>
 <line x1="1090" y1="1076" x2="1090" y2="1085" class="wire"/>
-<text x="1105" y="1071" class="ref" text-anchor="start">C_U8_OUT2</text>
-<text x="1105" y="1085" class="val" text-anchor="start">100nF</text>
-<text x="1078" y="1103" class="small" text-anchor="start">VBUS_IN / GND</text>
+<text x="1105" y="1071" class="ref" text-anchor="start">C_OVP_OUT</text>
+<text x="1105" y="1085" class="val" text-anchor="start">1µF 50V</text>
+<text x="1078" y="1103" class="small" text-anchor="start">VBUS_SAFE / GND</text>
 <line x1="1345" y1="1061" x2="1345" y2="1069" class="wire"/>
 <line x1="1334" y1="1069" x2="1356" y2="1069" class="symline"/>
 <line x1="1334" y1="1076" x2="1356" y2="1076" class="symline"/>
 <line x1="1345" y1="1076" x2="1345" y2="1085" class="wire"/>
-<text x="1360" y="1071" class="ref" text-anchor="start">C_VBUS_DET</text>
-<text x="1360" y="1085" class="val" text-anchor="start">100nF</text>
-<text x="1333" y="1103" class="small" text-anchor="start">VBUS_DET / GND</text>
+<text x="1360" y="1071" class="ref" text-anchor="start">C_U8_OUT1</text>
+<text x="1360" y="1085" class="val" text-anchor="start">10µF</text>
+<text x="1333" y="1103" class="small" text-anchor="start">VBUS_IN / GND</text>
 <line x1="1600" y1="1061" x2="1600" y2="1069" class="wire"/>
 <line x1="1589" y1="1069" x2="1611" y2="1069" class="symline"/>
 <line x1="1589" y1="1076" x2="1611" y2="1076" class="symline"/>
 <line x1="1600" y1="1076" x2="1600" y2="1085" class="wire"/>
-<text x="1615" y="1071" class="ref" text-anchor="start">C_X1</text>
-<text x="1615" y="1085" class="val" text-anchor="start">22pF</text>
-<text x="1588" y="1103" class="small" text-anchor="start">XTAL1 / GND</text>
+<text x="1615" y="1071" class="ref" text-anchor="start">C_U8_OUT2</text>
+<text x="1615" y="1085" class="val" text-anchor="start">100nF</text>
+<text x="1588" y="1103" class="small" text-anchor="start">VBUS_IN / GND</text>
 <line x1="70" y1="1119" x2="70" y2="1127" class="wire"/>
 <line x1="59" y1="1127" x2="81" y2="1127" class="symline"/>
 <line x1="59" y1="1134" x2="81" y2="1134" class="symline"/>
 <line x1="70" y1="1134" x2="70" y2="1143" class="wire"/>
-<text x="85" y="1129" class="ref" text-anchor="start">C_X2</text>
-<text x="85" y="1143" class="val" text-anchor="start">22pF</text>
-<text x="58" y="1161" class="small" text-anchor="start">XTAL2 / GND</text>
-<text x="50" y="1185" class="note" text-anchor="start">注：C_U8_IN/C_U8_OUT1/C_U8_OUT2 靠近 U8；C_U2_VCC1/C_U2_VCC2 靠近 U2.4；C_M1/C_M2 靠近 U1 VCC/VDH；C_X1/C_X2 靠近 U1 XL1/XL2。</text>
+<text x="85" y="1129" class="ref" text-anchor="start">C_VBUS_DET</text>
+<text x="85" y="1143" class="val" text-anchor="start">100nF</text>
+<text x="58" y="1161" class="small" text-anchor="start">VBUS_DET / GND</text>
+<line x1="325" y1="1119" x2="325" y2="1127" class="wire"/>
+<line x1="314" y1="1127" x2="336" y2="1127" class="symline"/>
+<line x1="314" y1="1134" x2="336" y2="1134" class="symline"/>
+<line x1="325" y1="1134" x2="325" y2="1143" class="wire"/>
+<text x="340" y="1129" class="ref" text-anchor="start">C_X1</text>
+<text x="340" y="1143" class="val" text-anchor="start">22pF</text>
+<text x="313" y="1161" class="small" text-anchor="start">XTAL1 / GND</text>
+<line x1="580" y1="1119" x2="580" y2="1127" class="wire"/>
+<line x1="569" y1="1127" x2="591" y2="1127" class="symline"/>
+<line x1="569" y1="1134" x2="591" y2="1134" class="symline"/>
+<line x1="580" y1="1134" x2="580" y2="1143" class="wire"/>
+<text x="595" y="1129" class="ref" text-anchor="start">C_X2</text>
+<text x="595" y="1143" class="val" text-anchor="start">22pF</text>
+<text x="568" y="1161" class="small" text-anchor="start">XTAL2 / GND</text>
+<text x="50" y="1185" class="note" text-anchor="start">注：C_OVP_IN/C_OVP_OUT 靠近 U9；C_U8_IN/C_U8_OUT1/C_U8_OUT2 靠近 U8；C_U2_VCC1/C_U2_VCC2 靠近 U2.4；C_M1/C_M2 靠近 U1 VCC/VDH。</text>
 <text x="40" y="1235" class="small" text-anchor="start">跑豆 Running Bean · 原理图初稿 Rev B · 2026-12-30</text>
 <text x="40" y="1253" class="small" text-anchor="start">5 颗同板同 BOM；只有腰豆开气压计透气孔；首板不灌胶；4 颗 LED + 分段导光柱；4 触点磁吸专用充电座。</text>
 <text x="40" y="1271" class="small" text-anchor="start">本图依据 running-bean/docs/requirements-and-decisions.md 绘制；未确认项见文档第 6 节。</text>
