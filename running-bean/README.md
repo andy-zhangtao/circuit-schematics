@@ -1,10 +1,10 @@
 # 跑豆（Running Bean）原理图初稿 Rev B
 
-- 状态：Rev B 原理图初稿；已补网表和 ERC 静态检查表，尚未在 EasyEDA 中跑 ERC，尚未画 PCB
+- 状态：Rev B 原理图初稿；已补网表和 ERC 静态检查表；保护子电路已在 EasyEDA 专业版跑通 ERC/网表（0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)），整板尚未在 EasyEDA 跑 ERC，尚未画 PCB
 - 日期：2026-12-30
 - 依据：[docs/requirements-and-decisions.md](docs/requirements-and-decisions.md)
 - 原理图：[schematic.svg](schematic.svg) · [schematic.pdf](schematic.pdf) · [schematic.png](schematic.png) · J1 触点布局：[docs/j1-contact-layout.svg](docs/j1-contact-layout.svg)
-- BOM：[bom.csv](bom.csv) · 网表：[netlist.csv](netlist.csv) · ERC 检查：[docs/erc-checklist.md](docs/erc-checklist.md)
+- BOM：[bom.csv](bom.csv) · 网表：[netlist.csv](netlist.csv) · ERC 检查：[docs/erc-checklist.md](docs/erc-checklist.md) · EasyEDA 运行结果：[docs/eda-run-result.md](docs/eda-run-result.md)
 
 ## 1. 方案摘要
 
@@ -17,7 +17,7 @@
 - 电池：1S 3.7V 250mAh 带保护板，兼容 502030；1.25mm 2P 端子线。
 - 指示：4 颗绿色 0603 LED（C7470862，Vf 2.3–2.8V）+ 330Ω 限流 + 分段导光柱/导光条，显示 4 格电量；精确百分比看 App。
 - 接口：4 触点磁吸 PCB 镀金焊盘，采用**不对称触点布局**（1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK）+ 非对称磁铁；详见 [docs/j1-contact-layout.svg](docs/j1-contact-layout.svg)。
-- 输入保护：F1 PTC 200mA/12V → D2 5V ESD → Q1 P-MOS 反接保护 → U8 HT7550-1 5V LDO → `VBUS_IN` → TP4054。
+- 输入保护：F1 PTC 200mA/12V → D2 5V ESD → Q1 P-MOS 反接保护 → U8 MCP1703T-5002E/DB 5V LDO → `VBUS_IN` → TP4054。
 - 电池反接保护：Q2 P-MOS，`BAT_RAW` → Q2 → `BAT_PROT` → TP4054 BAT、MAX17048、XC6206。
 - 无马达、无按键、无霍尔；IMU 双击唤醒，连续敲击 5 次复位。
 
@@ -53,21 +53,21 @@ J2 1.25mm 2P 电池
 | 触点 | 网络 | 连接 |
 |---|---|---|
 | 1 | `SWDIO_PAD` | D3 BAT54S（pin1 GND / pin2 +3V3 / pin3 SWDIO）轨钳位；R_SWDIO 100Ω → U1.37 SWD |
-| 2 | `VBUS_5V` | F1 PTC → D2 PESD5V0S1BL ESD → Q1 AO3401A P-MOS → `VBUS_PROT` → U8 HT7550-1 5V LDO → `VBUS_IN` → U2.4 |
+| 2 | `VBUS_5V` | F1 PTC → D2 PESD5V0S1BL ESD → Q1 AO3401A P-MOS → `VBUS_PROT` → U8 MCP1703T-5002E/DB 5V LDO → `VBUS_IN` → U2.4 |
 | 3 | `GND` | 公共地 |
 | 4 | `SWCLK_PAD` | D4 BAT54S（pin1 GND / pin2 +3V3 / pin3 SWCLK）轨钳位；R_SWCLK 100Ω → U1.39 SWC |
 
 - 触点不再排成一条直线：1 SWDIO (0,0)、2 VBUS (5,0)、3 GND (5,3.5)、4 SWCLK (2.5,6.0) mm，焊盘 Ø1.5mm 镀金。
 - 以触点包围盒中心 (2.5,3.0) 为 180° 旋转中心：1′–4′ 均不落在任一实际焊盘上，最近中心距 2.5mm；因此反插时 5V 不会进 SWCLK，也不会把 VBUS/GND 对上。
-- 磁铁 M1 N (-3.0,0.5)、M2 S (8.0,3.0) 非对称布置，充电座磁铁用相反极性；按 2×2mm 磁铁估算，距最近焊盘中心 3.04mm、边缘间隙约 0.88mm。磁铁尺寸/高度、外壳避让和实际旋转中心需结构确认。
+- 磁铁 M1 N (-3.0,0.5)、M2 S (8.0,3.0) 非对称布置，充电座磁铁用相反极性；按 2×2mm 磁铁、边与坐标轴平行计算：距最近焊盘中心 3.04mm，最近边到焊盘边缘约 1.25mm，最近角点到焊盘边缘约 1.31mm；按对角线保守估算约 0.88mm。磁铁尺寸/高度、外壳避让和实际旋转中心需结构确认。
 - 充电座 pogo pin 必须按 [docs/j1-contact-layout.svg](docs/j1-contact-layout.svg) 的坐标布置，不能改成等距一排；外壳开孔和公差仍需结构确认。
 - 触点镀金、O 型圈密封；触点区不灌胶。
 - 4-pin 磁吸不是跨品牌通用标准；配套专用充电座，充电座输入可用 USB-C/普通 5V。
-- Q1：AO3401A（C15127，SOT-23 pin1=G / pin2=S / pin3=D），D=`VBUS_FUSED`，S=`VBUS_PROT`，G 经 R_G1 100kΩ 到 GND；体二极管 D→S（阳极 D、阴极 S）；EasyEDA 封装脚位需复核。
-- D2：PESD5V0S1BL（C84374）5V ESD；钳位 10V max @1A / 14V max @12A，只保护 Q1/U8 的 30V 输入，不再直接面对 TP4054。
-- U8：HT7550-1（C16106，SOT-89-3，pin1=GND / pin2=VIN / pin3=VOUT，按 LCEDA 符号核对），5V/150mA、输入 30V、Iq 2.5µA；输入 1µF，输出复用 TP4054 VCC 的 10µF+100nF。
-- D3/D4：BAT54S（C7420333，SOT-23，pin1=阳极接 GND / pin2=阴极接 +3V3 / pin3=公共端接 SWD），Vf 0.4V@10mA，把 SWD 钳在约 -0.3V / VDD+0.3V；不是 IEC ESD 二极管。
-- F1：0603L020/12XR（C7472525）PTC 200mA/12V；首板需实测 Q1 后 `VBUS_PROT`、U8 后 `VBUS_IN` 电压和 U8 温升。
+- Q1：AO3401A（C15127，SOT-23 pin1=G / pin2=S / pin3=D），D=`VBUS_FUSED`，S=`VBUS_PROT`，G 经 R_G1 100kΩ 到 GND；体二极管 D→S（阳极 D、阴极 S）；符号脚位已在 EasyEDA 保护子电路工程中核对，PCB 封装焊盘仍需复核。
+- D2：PESD5V0S1BL（C84374）5V ESD；钳位 10V max @1A / 14V max @12A，只保护 Q1（30V）/U8（16V）输入，不再直接面对 TP4054。
+- U8：MCP1703T-5002E/DB（C622648，SOT-223-3，pin1=VIN / pin2=GND / pin3=VOUT / pin4=GND(tab)，按 LCEDA 符号核对），5V/250mA、输入 16V、Iq 2µA、陶瓷 1–22µF 稳定、dropout 330mV typ / 650mV max @250mA、θJA 62°C/W；输入 C_U8_IN 10µF/25V，输出 C_U8_OUT1 10µF + C_U8_OUT2 100nF，均靠近 U8。
+- D3/D4：BAT54S（C7420333，SOT-23，pin1=阳极接 GND / pin2=阴极接 +3V3 / pin3=公共端接 SWD），Vf max 0.4V@10mA，把 SWD 钳在约 -0.3V / VDD+0.4V max；不能保证 nRF52840 VDD+0.3V 绝对最大，也不是 IEC ESD 二极管；设备断电时调试器可能经 BAT54S 向 +3V3 反向供电，烧录需确认。
+- F1：0603L020/12XR（C7472525）PTC 200mA/12V；首板需实测 Q1 后 `VBUS_PROT`、U8 后 `VBUS_IN` 电压、100mA 下 U8 压差和 U8 温升。
 
 ### 3.2 J2：1.25mm 2P 电池端子座
 
@@ -130,7 +130,7 @@ J2 1.25mm 2P 电池
 | 4 | VCC | `VBUS_IN`，10µF + 100nF 到 GND |
 | 5 | PROG | Rprog 10kΩ 到 GND（约 100mA） |
 
-- TP4054 手册 VCC 工作范围 **4.0–6.0V**（绝对最大 7V）；前级 U8 HT7550-1 5V LDO 把 `VBUS_IN` 限制在 5V 以内（5V 输入时因压差实际约 4.5–4.9V），首板必须实测 `VBUS_PROT`/`VBUS_IN`、充电电流和 U8 温升。
+- TP4054 手册 VCC 工作范围 **4.0–6.0V**（绝对最大 7V）；前级 U8 MCP1703T-5002E/DB 5V LDO 在 250mA 时 dropout 330mV typ / 650mV max，5V 输入经 PTC/Q1 后预计 `VBUS_IN` 约 4.5–4.7V，但必须首板 100mA 实测并确认 ≥4.0V；若不足，将 Rprog 改 20kΩ（50mA）或换更低 dropout LDO。
 - TP4054 **只有 CHRG，没有 STDBY**；充电中 CHRG 拉低，充满/无输入为高阻（靠 100kΩ 上拉为高）。
 - 充电状态判断：`VBUS_DET` 用 ADC 阈值（建议 1.5V），不要用数字 GPIO 高电平；`VBUS_DET` 有效 + `CHRG` 低 = 充电中；`VBUS_DET` 有效 + `CHRG` 高 = 已充满/未充；`VBUS_DET` 无效 = 无输入。
 - 第一版不做低温充电保护；使用说明/App 提示 0°C 以下不要充电。
@@ -247,9 +247,9 @@ J2 1.25mm 2P 电池
 | U6 | SPL07-003 | C3253727 | 气压计，SMD-10P |
 | U7 | W25Q128JVSIQ | C97521 | 16MB Flash，SOIC-8 208mil |
 | Q1/Q2 | AO3401A | C15127 | P-MOS，SOT-23，反接保护 |
-| U8 | HT7550-1 | C16106 | 5V/150mA LDO，输入 30V，SOT-89-3；TP4054 前级限压/隔离 |
-| D2 | PESD5V0S1BL | C84374 | 5V ESD，VBUS_FUSED，DFN1006-2；只保护 Q1/U8 输入 |
-| D3/D4 | BAT54S | C7420333 | 双串联肖特基轨钳位，SWDIO/SWCLK，SOT-23；pin1 GND / pin2 +3V3 / pin3 SWD |
+| U8 | MCP1703T-5002E/DB | C622648 | 5V/250mA LDO，输入 16V，SOT-223-3；TP4054 前级限压/隔离；输入 10µF/25V，输出 10µF+100nF 靠近 U8 |
+| D2 | PESD5V0S1BL | C84374 | 5V ESD，VBUS_FUSED，DFN1006-2；只保护 Q1 30V / U8 16V 输入 |
+| D3/D4 | BAT54S | C7420333 | 双串联肖特基轨钳位，SWDIO/SWCLK，SOT-23；pin1 GND / pin2 +3V3 / pin3 SWD；VDD+0.4V max，非 IEC ESD |
 | F1 | 0603L020/12XR | C7472525 | PTC 200mA/12V，0603 |
 | Y1 | Q13FC13500004 | C32346 | 32.768kHz 12.5pF，SMD3215-2P |
 | J1 | 4 触点磁吸 PCB 镀金焊盘 | 结构/外购 | 不对称布局，见 docs/j1-contact-layout.svg；M1 N / M2 S 非对称磁铁；1 SWDIO / 2 VBUS / 3 GND / 4 SWCLK |
@@ -261,11 +261,11 @@ J2 1.25mm 2P 电池
 
 ## 5. 设计注意与风险
 
-- 本图是 Rev B 初稿，**尚未在 EasyEDA 中做 ERC/PCB**；已补静态网表和 [docs/erc-checklist.md](docs/erc-checklist.md)，画 PCB 前必须在 EasyEDA 中跑 ERC 并复核封装。
-- TP4054 手册 VCC 4.0–6.0V；输入路径为 PTC + ESD + P-MOS + U8 5V LDO，首板实测 `VBUS_PROT`、`VBUS_IN`、充电电流、PTC 压降和 U8 压差。
-- 保护窗口：D2 钳位 10V max @1A / 14V max @12A，只作用在 Q1/U8 的 30V 输入；U8 输出最高 5V，TP4054 不再直接承受 D2 的 10–14V 钳位。12V 持续故障时 U8 功耗约 (12−5)×0.1=0.7W，SOT-89 温升需首板验证，下一版评估专用 OVP/eFuse。
-- D3/D4 BAT54S 把 SWD 钳在约 -0.3V / VDD+0.3V，100Ω 串阻限流；BAT54S 不是 IEC ESD 二极管，ESD 能量主要靠 +3V3 去耦和串阻吸收，需做 ESD/信号完整性验证。
-- Q1/Q2 为 SOT-23 pin1=G / pin2=S / pin3=D，体二极管 D→S；需按 AOS 手册和实物符号在 EasyEDA 中核对封装脚位。
+- 本图是 Rev B 初稿，**整板尚未在 EasyEDA 中做 ERC/PCB**；保护子电路已在 EasyEDA 专业版建立 24 器件测试工程并跑通 ERC/网表（0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)）。已补静态网表和 [docs/erc-checklist.md](docs/erc-checklist.md)，画 PCB 前必须把整板导入 EasyEDA 跑 ERC 并复核封装。
+- TP4054 手册 VCC 4.0–6.0V；输入路径为 PTC + ESD + P-MOS + U8 5V LDO，首板实测 `VBUS_PROT`、`VBUS_IN`、100mA 充电电流、PTC 压降和 U8 压差；确认 `VBUS_IN` ≥4.0V。
+- 保护窗口：D2 钳位 10V max @1A / 14V max @12A，只作用在 Q1（30V）/U8（16V）输入；U8 输出最高 5V，TP4054 不再直接承受 D2 的 10–14V 钳位。12V 持续故障时 U8 功耗约 (12−5)×0.1=0.7W；MCP1703 SOT-223 θJA 62°C/W，温升约 43°C，仍需首板实测 D2/PTC/U8 温度并评估专用 OVP/eFuse。
+- D3/D4 BAT54S 把 SWD 钳在约 -0.3V / VDD+0.4V max，100Ω 串阻限流；BAT54S 不是 IEC ESD 二极管，也不能保证 nRF52840 VDD+0.3V 绝对最大；ESD 能量主要靠 +3V3 去耦和串阻吸收，需做 ESD/信号完整性验证，并确认断电烧录时不会经 BAT54S 给 +3V3 反向供电。
+- Q1/Q2 为 SOT-23 pin1=G / pin2=S / pin3=D，体二极管 D→S；符号脚位已在 EasyEDA 保护子电路工程中核对，画 PCB 时仍需按 AOS 手册和实物封装复核焊盘脚位。
 - 电池反接保护 Q2 覆盖 TP4054、MAX17048、XC6206；电池本身仍必须带保护板。
 - 低压时 XC6206 压差可能使 W25Q 低于 2.7V；首板实测低压截止点，固件提前截止或更换 LDO。
 - 32.768kHz 晶振资料存在版本矛盾：当前规格书要求外接，首板拆模块确认；若模块内置则 Y1/C1/C2 DNP，不能并接。
@@ -277,7 +277,7 @@ J2 1.25mm 2P 电池
 
 ## 6. 下一步
 
-1. 评审 Rev B 原理图/网表/ERC 检查表。
-2. 在 EasyEDA 中建立工程并跑 ERC，修正后画 PCB。
+1. 评审 Rev B 原理图/网表/ERC 检查表和 [docs/eda-run-result.md](docs/eda-run-result.md)。
+2. 在 EasyEDA 中建立整板工程并跑 ERC，修正后画 PCB。
 3. 首板 5 颗不灌胶，验证天线、气压计、充电、电量计、100Hz 记录、5 分钟同步和 30 小时续航。
-4. 首板专项测试：电池反接保护、低压截止点、Q1 后 `VBUS_PROT`/U8 后 `VBUS_IN`、U8 压差与 12V 故障温升、BAT54S SWD 钳位、32.768kHz 晶振是否内置、4 触点不对称防反插和磁极方向。
+4. 首板专项测试：电池反接保护、低压截止点、Q1 后 `VBUS_PROT`/U8 后 `VBUS_IN`（100mA 时 ≥4.0V）、U8 压差与 12V 故障温升、BAT54S SWD 钳位与断电反向供电、32.768kHz 晶振是否内置、4 触点不对称防反插和磁极方向。

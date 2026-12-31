@@ -1,0 +1,109 @@
+# 跑豆保护子电路 EasyEDA 专业版运行结果
+
+- 日期：2026-12-31
+- 工具：嘉立创 EDA 专业版 V4.1.128（半离线模式 `HALF_OFFLINE`）
+- 工程：本地工程 `running-bean-protection`，原理图页 `P1`（A4）
+- 运行内容：保护子电路原理图 ERC、Protel2 网表导出、仿真网表/模型可用性检查
+
+## 1. 覆盖范围与测试夹具
+
+本工程只覆盖输入保护、电池反接保护、充电和 SWD 钳位子电路，共 **24 个器件**，不是整板 61 器件全量原理图。
+
+为了跑 ERC，测试工程中使用以下夹具替代品，**不在跑豆 BOM 中**：
+
+| 位号 | 测试工程器件 | 用途 |
+|---|---|---|
+| J1_TEST | XH2.54-4（C9900012082） | 代替 4 触点磁吸焊盘 J1：1 SWDIO_PAD、2 VBUS_5V、3 GND、4 SWCLK_PAD |
+| J2_TEST | A2502-WV02（C9900002556） | 代替电池连接器 J2：1 BAT_RAW、2 GND |
+| J3_TEST | A2502-WV02（C9900002556） | 代替 nRF52840 侧 SWD 端点：1 SWDIO_MCU、2 SWCLK_MCU |
+| R_LOAD | 10k（C25804） | TP4054 输出/负载占位，不在 BOM |
+
+除上述夹具外，其余器件的 LCSC 编号、型号和封装与 `bom.csv` 一致。
+
+## 2. 器件与脚位核对
+
+| 位号 | 型号 | LCSC | 封装 | 符号脚位 / 网表连接 |
+|---|---|---|---|---|
+| U8 | MCP1703T-5002E/DB | C622648 | SOT-223-3 | 1 VIN=VBUS_PROT，2 GND，3 VOUT=VBUS_IN，4 GND(tab) |
+| Q1 | AO3401A | C15127 | SOT-23 | 1 G=Q1_GATE，2 S=VBUS_PROT，3 D=VBUS_FUSED |
+| Q2 | AO3401A | C15127 | SOT-23 | 1 G=Q2_GATE，2 S=BAT_PROT，3 D=BAT_RAW |
+| D3 | BAT54S | C7420333 | SOT-23 | 1 阳极=GND，2 阴极=+3V3，3 公共端=SWDIO_PAD |
+| D4 | BAT54S | C7420333 | SOT-23 | 1 阳极=GND，2 阴极=+3V3，3 公共端=SWCLK_PAD |
+| F1 | 0603L020/12XR | C7472525 | F0603 | 1 VBUS_5V，2 VBUS_FUSED |
+| D2 | PESD5V0S1BL,315 | C84374 | SOD-882 | 1 VBUS_FUSED，2 GND |
+| U2 | TP4054 | C382138 | SOT-23-5 | 1 CHRG，2 GND，3 BAT_PROT，4 VBUS_IN，5 PROG |
+| C_U8_IN | 10µF 25V | C15850 | C0805 | 1 VBUS_PROT，2 GND |
+| C_U8_OUT1 | 10µF 16V | C1713 | C0805 | 1 VBUS_IN，2 GND |
+| C_U8_OUT2 | 100nF 50V | C307348 | C0603 | 1 VBUS_IN，2 GND |
+| C_U2_BAT | 10µF 16V | C1713 | C0805 | 1 BAT_PROT，2 GND |
+| C_U2_VCC1 | 10µF 16V | C1713 | C0805 | 1 VBUS_IN，2 GND |
+| C_U2_VCC2 | 100nF 50V | C307348 | C0603 | 1 VBUS_IN，2 GND |
+| R_PROG | 10k | C25804 | R0603 | 1 PROG，2 GND |
+| R_G1 / R_G2 / R_CHRG | 100k | C25803 | R0603 | R_G1：1 Q1_GATE、2 GND；R_G2：1 Q2_GATE、2 GND；R_CHRG：1 +3V3、2 CHRG |
+| R_SWDIO / R_SWCLK | 100Ω | C22775 | R0603 | R_SWDIO：1 SWDIO_PAD、2 SWDIO_MCU；R_SWCLK：1 SWCLK_PAD、2 SWCLK_MCU |
+
+说明：LCEDA 的 BAT54S 符号把 pin1/pin2 显示为 K1/K2、pin3 显示为 A，但网表按 pin number 连接；实际连接 1=GND、2=+3V3、3=SWD，与 BAT54S 手册的“pin1 阳极、pin2 阴极、pin3 公共端”一致。
+
+## 3. ERC 结果
+
+调用：`sch_Drc.check(true, false, true)`
+
+结果：
+
+```json
+[]
+```
+
+- **0 error**
+- **0 warning**
+
+最终已消除单引脚网络、`+3V3` 网络标签离网格、Q1 属性匹配等警告。
+
+## 4. 网表结果（Protel2）
+
+调用：`sch_Netlist.getNetlist('Protel2')`，共 16 个网络、59 个引脚，连接与 `netlist.csv` 保护子电路一致：
+
+| 网络 | 引脚 |
+|---|---|
+| VBUS_5V | F1-1 J1_TEST-2 |
+| VBUS_FUSED | F1-2 D2-1 Q1-3 |
+| VBUS_PROT | Q1-2 U8-1 C_U8_IN-1 |
+| VBUS_IN | U8-3 C_U8_OUT1-1 C_U8_OUT2-1 U2-4 R_LOAD-1 C_U2_VCC1-1 C_U2_VCC2-1 |
+| GND | D2-2 U8-2 U8-4 C_U8_IN-2 C_U8_OUT1-2 C_U8_OUT2-2 U2-2 R_PROG-2 R_G1-2 D3-1 D4-1 R_LOAD-2 R_G2-2 C_U2_BAT-2 C_U2_VCC1-2 C_U2_VCC2-2 J1_TEST-3 J2_TEST-2 |
+| BAT_RAW | Q2-3 J2_TEST-1 |
+| BAT_PROT | U2-3 Q2-2 C_U2_BAT-1 |
+| CHRG | U2-1 R_CHRG-2 |
+| PROG | U2-5 R_PROG-1 |
+| Q1_GATE | Q1-1 R_G1-1 |
+| Q2_GATE | Q2-1 R_G2-1 |
+| +3V3 | D3-2 D4-2 R_CHRG-1 |
+| SWDIO_PAD | D3-3 R_SWDIO-1 J1_TEST-1 |
+| SWDIO_MCU | R_SWDIO-2 J3_TEST-1 |
+| SWCLK_PAD | D4-3 R_SWCLK-1 J1_TEST-4 |
+| SWCLK_MCU | R_SWCLK-2 J3_TEST-2 |
+
+关键确认：
+
+- `VBUS_PROT` 只连接 `Q1-2`、`U8-1`、`C_U8_IN-1`。
+- `U8-3` 输出 `VBUS_IN`，接 `U2-4`、`C_U8_OUT1-1`、`C_U8_OUT2-1`、`R_LOAD-1`、`C_U2_VCC1-1`、`C_U2_VCC2-1`。
+- `U8-2` 与 `U8-4` 都接 `GND`。
+- `D3/D4` 的 pin2 接 `+3V3`，pin1 接 `GND`，pin3 分别接 `SWDIO_PAD` / `SWCLK_PAD`。
+- `BAT_PROT` 与 `GND` 未短接，`Q2-2` 接 `BAT_PROT`，`Q2-3` 接 `BAT_RAW`。
+
+## 5. 仿真检查结果
+
+- 当前 EasyEDA 专业版 MCP 的 `eda.sch_Netlist` 只暴露 `getNetlist` / `setNetlist`，没有可用的仿真网表接口；在测试工程 `running-bean-sim` 中也未能取得可运行的仿真网表（返回 null）。
+- EasyEDA 本地仿真模型库只有通用模型（`MOS P E`、`Diode`、`Zener`、`Battery`、`Resistor` 等），缺少本设计关键器件的厂商 SPICE 模型：MCP1703、AO3401A、PESD5V0S1BL、BAT54S、TP4054、XC6206 等。
+- 因此本次 **没有得到 EasyEDA 的 DC/瞬态仿真结果**，不能据此宣称压差、钳位或温升已通过仿真验证。
+
+建议验证方式：
+
+1. 首板按 `README.md` 第 6 节测试项实测：100mA 时 `VBUS_IN ≥ 4.0V`、U8 压差、12V 故障时 D2/PTC/U8 温升、C_U8_IN/C_U8_OUT 稳定性。
+2. 需要仿真时，用厂商 SPICE 模型在 ngspice 等等效工具中单独搭建保护子电路（至少包含 Q1 体二极管/导通、MCP1703 压差、BAT54S 反向钳位、TP4054 输入电流负载）。
+3. D3/D4 的 BAT54S 钳位、断电反向供电和 ESD 能力仍需实测确认。
+
+## 6. 结论
+
+- 保护子电路在 EasyEDA 专业版中 **ERC 0 error / 0 warning**，Protel2 网表与设计网表一致。
+- 未覆盖：整板 61 器件原理图 ERC、PCB 布局/DRC、封装 3D/装配、热和瞬态仿真。
+- 画 PCB 前仍需把整板原理图导入 EasyEDA 跑一次 ERC，并复核 PCB 封装焊盘脚位；测试夹具 J1_TEST/J2_TEST/J3_TEST/R_LOAD 不应进入 BOM。
