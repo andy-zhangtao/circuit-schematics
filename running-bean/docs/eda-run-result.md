@@ -7,7 +7,7 @@
 
 ## 1. 覆盖范围与测试夹具
 
-本工程只覆盖输入保护、电池反接保护、充电和 SWD 钳位子电路，共 **24 个器件**，不是整板 61 器件全量原理图。
+本工程只覆盖输入保护、电池反接保护、充电和 SWD 钳位子电路，共 **25 个器件**，不是整板 62 器件（不含 J1 结构焊盘和 TP1 测试点）全量原理图。
 
 为了跑 ERC，测试工程中使用以下夹具替代品，**不在跑豆 BOM 中**：
 
@@ -26,6 +26,7 @@
 |---|---|---|---|---|
 | U8 | MCP1703T-5002E/DB | C622648 | SOT-223-3 | 1 VIN=VBUS_PROT，2 GND，3 VOUT=VBUS_IN，4 GND(tab) |
 | Q1 | AO3401A | C15127 | SOT-23 | 1 G=Q1_GATE，2 S=VBUS_PROT，3 D=VBUS_FUSED |
+| D5 | BZT52C10 | C707140 | SOD-123 | 1 阴极=VBUS_PROT（Q1 S），2 阳极=Q1_GATE（Q1 G）；Q1 G-S 10V 钳位 |
 | Q2 | AO3401A | C15127 | SOT-23 | 1 G=Q2_GATE，2 S=BAT_PROT，3 D=BAT_RAW |
 | D3 | BAT54S | C7420333 | SOT-23 | 1 阳极=GND，2 阴极=+3V3，3 公共端=SWDIO_PAD |
 | D4 | BAT54S | C7420333 | SOT-23 | 1 阳极=GND，2 阴极=+3V3，3 公共端=SWCLK_PAD |
@@ -38,7 +39,7 @@
 | C_U2_BAT | 10µF 16V | C1713 | C0805 | 1 BAT_PROT，2 GND |
 | C_U2_VCC1 | 10µF 16V | C1713 | C0805 | 1 VBUS_IN，2 GND |
 | C_U2_VCC2 | 100nF 50V | C307348 | C0603 | 1 VBUS_IN，2 GND |
-| R_PROG | 10k | C25804 | R0603 | 1 PROG，2 GND |
+| R_PROG | 20k | C4184 | R0603 | 1 PROG，2 GND；设置约 50mA 充电电流 |
 | R_G1 / R_G2 / R_CHRG | 100k | C25803 | R0603 | R_G1：1 Q1_GATE、2 GND；R_G2：1 Q2_GATE、2 GND；R_CHRG：1 +3V3、2 CHRG |
 | R_SWDIO / R_SWCLK | 100Ω | C22775 | R0603 | R_SWDIO：1 SWDIO_PAD、2 SWDIO_MCU；R_SWCLK：1 SWCLK_PAD、2 SWCLK_MCU |
 
@@ -61,20 +62,20 @@
 
 ## 4. 网表结果（Protel2）
 
-调用：`sch_Netlist.getNetlist('Protel2')`，共 16 个网络、59 个引脚，连接与 `netlist.csv` 保护子电路一致：
+调用：`sch_Netlist.getNetlist('Protel2')`，共 16 个网络、61 个引脚，连接与 `netlist.csv` 保护子电路一致：
 
 | 网络 | 引脚 |
 |---|---|
 | VBUS_5V | F1-1 J1_TEST-2 |
 | VBUS_FUSED | F1-2 D2-1 Q1-3 |
-| VBUS_PROT | Q1-2 U8-1 C_U8_IN-1 |
+| VBUS_PROT | Q1-2 U8-1 C_U8_IN-1 D5-1 |
 | VBUS_IN | U8-3 C_U8_OUT1-1 C_U8_OUT2-1 U2-4 R_LOAD-1 C_U2_VCC1-1 C_U2_VCC2-1 |
 | GND | D2-2 U8-2 U8-4 C_U8_IN-2 C_U8_OUT1-2 C_U8_OUT2-2 U2-2 R_PROG-2 R_G1-2 D3-1 D4-1 R_LOAD-2 R_G2-2 C_U2_BAT-2 C_U2_VCC1-2 C_U2_VCC2-2 J1_TEST-3 J2_TEST-2 |
 | BAT_RAW | Q2-3 J2_TEST-1 |
 | BAT_PROT | U2-3 Q2-2 C_U2_BAT-1 |
 | CHRG | U2-1 R_CHRG-2 |
 | PROG | U2-5 R_PROG-1 |
-| Q1_GATE | Q1-1 R_G1-1 |
+| Q1_GATE | Q1-1 R_G1-1 D5-2 |
 | Q2_GATE | Q2-1 R_G2-1 |
 | +3V3 | D3-2 D4-2 R_CHRG-1 |
 | SWDIO_PAD | D3-3 R_SWDIO-1 J1_TEST-1 |
@@ -84,7 +85,8 @@
 
 关键确认：
 
-- `VBUS_PROT` 只连接 `Q1-2`、`U8-1`、`C_U8_IN-1`。
+- `VBUS_PROT` 只连接 `Q1-2`、`U8-1`、`C_U8_IN-1`、`D5-1`。
+- `Q1_GATE` 连接 `Q1-1`、`R_G1-1`、`D5-2`；D5 阴极接 Q1 源极、阳极接栅极，12–14V 输入时把 Q1 VGS 限制在约 −10V。
 - `U8-3` 输出 `VBUS_IN`，接 `U2-4`、`C_U8_OUT1-1`、`C_U8_OUT2-1`、`R_LOAD-1`、`C_U2_VCC1-1`、`C_U2_VCC2-1`。
 - `U8-2` 与 `U8-4` 都接 `GND`。
 - `D3/D4` 的 pin2 接 `+3V3`，pin1 接 `GND`，pin3 分别接 `SWDIO_PAD` / `SWCLK_PAD`。
@@ -98,12 +100,12 @@
 
 建议验证方式：
 
-1. 首板按 `README.md` 第 6 节测试项实测：100mA 时 `VBUS_IN ≥ 4.0V`、U8 压差、12V 故障时 D2/PTC/U8 温升、C_U8_IN/C_U8_OUT 稳定性。
+1. 首板按 `README.md` 第 6 节测试项实测：50mA 时 `VBUS_IN ≥ 4.0V`（建议 ≥4.3–4.4V）、U8 压差、12V 故障时 D2/PTC/Q1/U8 温升、D5 对 Q1 VGS 的钳位（约 −10V）、C_U8_IN/C_U8_OUT 稳定性。
 2. 需要仿真时，用厂商 SPICE 模型在 ngspice 等等效工具中单独搭建保护子电路（至少包含 Q1 体二极管/导通、MCP1703 压差、BAT54S 反向钳位、TP4054 输入电流负载）。
 3. D3/D4 的 BAT54S 钳位、断电反向供电和 ESD 能力仍需实测确认。
 
 ## 6. 结论
 
-- 保护子电路在 EasyEDA 专业版中 **ERC 0 error / 0 warning**，Protel2 网表与设计网表一致。
-- 未覆盖：整板 61 器件原理图 ERC、PCB 布局/DRC、封装 3D/装配、热和瞬态仿真。
+- 保护子电路在 EasyEDA 专业版中 **ERC 0 error / 0 warning**，Protel2 网表与设计网表一致（25 个器件、16 个网络、61 个引脚）。
+- 未覆盖：整板 62 器件原理图 ERC、PCB 布局/DRC、封装 3D/装配、热和瞬态仿真。
 - 画 PCB 前仍需把整板原理图导入 EasyEDA 跑一次 ERC，并复核 PCB 封装焊盘脚位；测试夹具 J1_TEST/J2_TEST/J3_TEST/R_LOAD 不应进入 BOM。

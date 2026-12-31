@@ -9,10 +9,10 @@
 | 检查项 | 期望 | 状态 |
 |---|---|---|
 | J1 触点布局 | 1 SWDIO (0,0) / 2 VBUS (5,0) / 3 GND (5,3.5) / 4 SWCLK (2.5,6) mm；不对称布局，见 docs/j1-contact-layout.svg | 已定义；结构待确认 |
-| 磁吸反插 | 绕包围盒中心 (2.5,3.0) 180° 旋转后无焊盘重合（最近中心距 2.5mm）；M1 N (-3,0.5) / M2 S (8,3) 非对称磁铁，色块按 2×2mm 比例绘制；pogo pin 按布局图布置 | 已定义；外壳/公差待结构确认 |
-| VBUS 输入保护 | J1.2 → F1 PTC 200mA/12V → D2 5V ESD（10V max @1A / 14V max @12A，只保护 Q1 30V/U8 16V 输入）→ Q1 P-MOS → VBUS_PROT → U8 MCP1703T-5002E/DB 5V LDO → VBUS_IN → TP4054 | 已画入；100mA 压差/12V 故障温升、D2 钳位待实测 |
-| Q1/Q2 方向 | AO3401A SOT-23 pin1=G / pin2=S / pin3=D；体二极管 D→S；Q1 G 经 R_G1 100k、Q2 G 经 R_G2 100k 到 GND | 符号脚位已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
-| TP4054 VCC | 4.0–6.0V（绝对最大 7V）；U8 输出最高 5V；首板实测 VBUS_PROT、VBUS_IN（100mA 时 ≥4.0V）、PTC 压降、U8 压差/温升和充电电流 | 待实测 |
+| 磁吸反插 | 绕包围盒中心 (2.5,3.0) 180° 旋转后无焊盘重合（最近中心距 2.5mm）；M1 N (-3,0.5) / M2 S (8,3) 非对称磁铁，色块按 2×2mm 比例绘制；外壳在 (2.5,3.0) 做 Ø2mm 定位柱/孔强制旋转中心；pogo pin 按布局图布置 | 已定义；定位柱/外壳/公差待结构确认 |
+| VBUS 输入保护 | J1.2 → F1 PTC 200mA/12V → D2 5V ESD（10V max @1A / 14V max @12A，只保护 Q1 30V/U8 16V 输入）→ Q1 P-MOS（D5 10V G-S 钳位）→ VBUS_PROT → U8 MCP1703T-5002E/DB 5V LDO → VBUS_IN → TP4054 | 已画入；50mA 压差/12V 故障温升、D2 钳位、D5 钳位待实测 |
+| Q1/Q2 方向 | AO3401A SOT-23 pin1=G / pin2=S / pin3=D；体二极管 D→S；Q1 G 经 R_G1 100k、Q2 G 经 R_G2 100k 到 GND；Q1 G-S 并 D5 BZT52C10（pin1 阴极=VBUS_PROT，pin2 阳极=Q1_GATE） | 符号脚位已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
+| TP4054 VCC | 4.0–6.0V（绝对最大 7V）；U8 输出最高 5V；首板实测 VBUS_PROT、VBUS_IN（50mA 时 ≥4.0V，建议 ≥4.3–4.4V）、PTC 压降、U8 压差/温升和充电电流 | 待实测 |
 | 电池反接保护 | J2.1 BAT_RAW → Q2 P-MOS → BAT_PROT → U2.3/U3.2/U3.3/U4.3 | 已画入原理图/网表 |
 | 电池保护板 | 外购电池必须带保护板；PCB 丝印标 + / - | 待电池样品确认 |
 | VBUS_DET | VBUS_IN 100k/100k 分压 + 100nF → U1.7 AI0；ADC 阈值建议 1.5V | 已改，不用数字 GPIO |
@@ -23,7 +23,8 @@
 | 器件 | 检查项 | 状态 |
 |---|---|---|
 | U1 E73-2G4M08S1C | 19/23 接 +3V3；5/21/24/27 接 GND；VBS=GND、DCH=NC；去耦 C_M1 10µF + C_M2 100nF | 已按模块资料画；待 EasyEDA ERC |
-| U2 TP4054 | 1 CHRG、2 GND、3 BAT、4 VCC=VBUS_IN、5 PROG；VCC 10µF+100nF，BAT 10µF；Rprog 10k | 已画 |
+| U2 TP4054 | 1 CHRG、2 GND、3 BAT、4 VCC=VBUS_IN、5 PROG；VCC 10µF+100nF，BAT 10µF；Rprog 20kΩ（约 50mA） | 已画 |
+| D5 BZT52C10 | Q1 G-S 10V 稳压管，SOD-123；pin1 阴极=VBUS_PROT（Q1 S），pin2 阳极=Q1_GATE（Q1 G）；12–14V 输入时把 Q1 VGS 限制在约 −10V | 符号/网表已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
 | U3 MAX17048 | 1 CTG=GND、2 CELL=BAT_PROT、3 VDD=BAT_PROT、4 GND、5 ALRT、6 QSTRT=GND、7 SCL、8 SDA、EP=GND；VDD 100nF | 已画 |
 | U4 XC6206 | 1 VSS=GND、2 VOUT=+3V3、3 VIN=BAT_PROT；输入 10µF，输出 10µF + 100nF | 已画 |
 | U8 MCP1703T-5002E/DB | SOT-223-3：1 VIN=VBUS_PROT、2 GND、3 VOUT=VBUS_IN、4 GND(tab)；输入 C_U8_IN 10µF/25V，输出 C_U8_OUT1 10µF + C_U8_OUT2 100nF，均靠近 U8；按 LCEDA 符号核对 | 符号/网表已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
@@ -47,8 +48,8 @@
 ## 4. 仍需在 EasyEDA 完成
 
 - 保护子电路已在 `running-bean-protection` 测试工程跑通 ERC/网表（0 error / 0 warning），结果见 [eda-run-result.md](eda-run-result.md)。
-- 把整板 61 器件原理图导入/建立工程并运行 ERC，确认无未连接电源脚、无输出冲突、无悬空输入。
-- 在整板工程中复核 Q1/Q2 P-MOS 的 G/S/D 脚位（SOT-23 pin1=G / pin2=S / pin3=D）和体二极管 D→S；复核 U8 SOT-223-3（1=VIN / 2=GND / 3=VOUT / 4=GND tab）和 D3/D4 SOT-23（1=阳极 / 2=阴极 / 3=公共端）方向；画 PCB 时再核对封装焊盘。
+- 把整板 62 器件原理图（不含 J1 结构焊盘和 TP1 测试点）导入/建立工程并运行 ERC，确认无未连接电源脚、无输出冲突、无悬空输入。
+- 在整板工程中复核 Q1/Q2 P-MOS 的 G/S/D 脚位（SOT-23 pin1=G / pin2=S / pin3=D）和体二极管 D→S；复核 U8 SOT-223-3（1=VIN / 2=GND / 3=VOUT / 4=GND tab）、D3/D4 SOT-23（1=阳极 / 2=阴极 / 3=公共端）和 D5 SOD-123（1=阴极 / 2=阳极）方向；画 PCB 时再核对封装焊盘。
 - 核对 Y1/C_X1/C_X2 的封装和负载电容。
-- 核对 J1 不对称触点、M1/M2 磁极、外壳开孔和公差；核对天线净空、电池/磁铁位置。
-- 生成 PCB 前完成首板专项测试计划：电池反接、低压截止、Q1 后 VBUS_PROT、U8 后 VBUS_IN（100mA ≥4.0V）、U8 压差/12V 故障温升、C_U8_IN/OUT 稳定性、D3/D4 BAT54S 钳位与断电反向供电、32.768kHz 内置确认、LED 亮度、磁吸反插、无电池仅 USB 供电。
+- 核对 J1 不对称触点、M1/M2 磁极、外壳 Ø2mm 定位柱/孔、开孔和公差；核对天线净空、电池/磁铁位置。
+- 生成 PCB 前完成首板专项测试计划：电池反接、低压截止、Q1 后 VBUS_PROT、U8 后 VBUS_IN（50mA ≥4.0V，建议 ≥4.3–4.4V）、U8 压差/12V 故障温升、D5 对 Q1 VGS 的钳位（12V 时约 −10V）、C_U8_IN/OUT 稳定性、D3/D4 BAT54S 钳位与断电反向供电、32.768kHz 内置确认、LED 亮度、磁吸反插、无电池仅 USB 供电。

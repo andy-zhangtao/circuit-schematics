@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
   <title>跑豆 J1 4 触点磁吸焊盘不对称布局</title>
-  <desc>J1 4-contact asymmetric magnetic pad layout: 1 SWDIO (0,0), 2 VBUS (5,0), 3 GND (5,3.5), 4 SWCLK (2.5,6) mm; 180-degree rotation has no coincident pads. Magnets M1 N (-3,0.5), M2 S (8,3) mm drawn to scale at 2x2 mm.</desc>
+  <desc>J1 4-contact asymmetric magnetic pad layout: 1 SWDIO (0,0), 2 VBUS (5,0), 3 GND (5,3.5), 4 SWCLK (2.5,6) mm; 180-degree rotation has no coincident pads. Magnets M1 N (-3,0.5), M2 S (8,3) mm drawn to scale at 2x2 mm. A housing locating boss/hole at (2.5,3.0) mm is required to fix the rotation center.</desc>
   <style>
     text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
     .title { font-size: 22px; font-weight: 700; fill: #111827; }
@@ -68,6 +68,8 @@
   <text x="400" y="220" class="label" text-anchor="middle">4 SWCLK (2.5, 6.0)</text>
 
   <!-- rotation center (2.5, 3.0) = (400, 380) -->
+  <circle cx="400" cy="380" r="40" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="400" y="330" class="small" text-anchor="middle" fill="#166534">外壳定位柱/孔 Ø2mm（强制旋转中心）</text>
   <line x1="385" y1="380" x2="415" y2="380" stroke="#dc2626" stroke-width="1.5"/>
   <line x1="400" y1="365" x2="400" y2="395" stroke="#dc2626" stroke-width="1.5"/>
   <circle cx="400" cy="380" r="4" fill="#dc2626"/>
@@ -87,6 +89,7 @@
   <text x="30" y="600" class="note">• 触点不共线：1/2 在下、3 在右上、4 在上方偏左；180° 旋转后 1′–4′ 均不落在任一实际焊盘上（最近中心距 2.5mm）。</text>
   <text x="30" y="618" class="note">• 磁铁 M1 N (-3.0, 0.5)、M2 S (8.0, 3.0) 非对称布置；充电座磁铁用相反极性；色块按 2×2mm 比例绘制（40px/mm）。</text>
   <text x="30" y="636" class="note">• M1/M2 距最近焊盘中心 3.04mm；最近边到焊盘边缘约 1.25mm，最近角点约 1.31mm，按对角线保守估算约 0.88mm。</text>
-  <text x="30" y="654" class="note">• 焊盘镀金、O 型圈密封；触点区不灌胶；充电座 pogo pin 按此坐标布置，不能改成等距一排。</text>
-  <text x="30" y="678" class="warn">注意：本图只定义触点/磁铁相对坐标；PCB 封装、外壳开孔和公差需结构确认后再投板。</text>
+  <text x="30" y="654" class="note">• 外壳在旋转中心 (2.5, 3.0) 做 Ø2mm 定位柱/孔，强制充电座与豆子的旋转中心；不做定位则 2.5mm 间隙不成立。</text>
+  <text x="30" y="672" class="note">• 焊盘镀金、O 型圈密封；触点区不灌胶；充电座 pogo pin 按此坐标布置，不能改成等距一排。</text>
+  <text x="30" y="696" class="warn">注意：本图只定义触点/磁铁相对坐标；外壳定位柱、开孔和公差需结构确认后再投板。</text>
 </svg>

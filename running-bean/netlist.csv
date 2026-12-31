@@ -1,7 +1,7 @@
 Net,Pins,Notes
 VBUS_5V,J1.2 F1.1,4-contact asymmetric magnetic pad power input
 VBUS_FUSED,F1.2 D2.1 Q1.D,PTC output; D2 5V ESD; Q1 P-MOS drain
-VBUS_PROT,Q1.S U8.1 C_U8_IN.1,Reverse-protected input to U8 MCP1703 VIN
+VBUS_PROT,Q1.S U8.1 C_U8_IN.1 D5.K,Reverse-protected input to U8 MCP1703 VIN; D5 10V Zener cathode to Q1 source
 VBUS_IN,U8.3 U2.4 R_VBUS1.1 C_U2_VCC1.1 C_U2_VCC2.1 C_U8_OUT1.1 C_U8_OUT2.1,5V LDO output; TP4054 VCC; measure here on first board
 BAT_RAW,J2.1 Q2.D,Battery positive raw input; Q2 P-MOS drain
 BAT_PROT,Q2.S U2.3 C_U2_BAT.1 U3.2 U3.3 C_U3_VDD.1 U4.3 C_U4_IN.1,Battery reverse-protected rail feeding charger/fuel gauge/LDO
@@ -34,6 +34,6 @@ LED3_A,R_LED3.2 LED3.A,LED3 anode
 LED4_A,R_LED4.2 LED4.A,LED4 anode
 XTAL1,U1.11 Y1.1 C_X1.1,32.768kHz crystal; verify module internal crystal
 XTAL2,U1.13 Y1.2 C_X2.1,32.768kHz crystal; verify module internal crystal
-Q1_GATE,Q1.G R_G1.1,Q1 gate; R_G1 100k to GND
+Q1_GATE,Q1.G R_G1.1 D5.A,Q1 gate; R_G1 100k to GND; D5 10V Zener anode to gate (S-G clamp)
 Q2_GATE,Q2.G R_G2.1,Q2 gate; R_G2 100k to GND
-PROG,U2.5 R_PROG.1,TP4054 PROG; 10k to GND sets about 100mA
+PROG,U2.5 R_PROG.1,TP4054 PROG; R_PROG 20k to GND sets about 50mA

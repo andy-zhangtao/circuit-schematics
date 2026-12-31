@@ -1,6 +1,6 @@
 Designator,Value,Footprint,LCSC,Qty,Description,Notes
 U1,E73-2G4M08S1C,SMD 18x13mm,C356849,1,nRF52840 BLE module with ceramic antenna,Extended library
-U2,TP4054,SOT-23-5,C382138,1,1S linear Li-ion charger 100mA,Extended library; only CHRG
+U2,TP4054,SOT-23-5,C382138,1,1S linear Li-ion charger 50mA default,Extended library; only CHRG; R_PROG 20k sets about 50mA
 U3,MAX17048G+T10,DFN-8 2x2mm,C2682616,1,I2C fuel gauge 0x36,Extended library
 U4,XC6206P332MR-G,SOT-23-3,C5446,1,3.3V 200mA LDO,Basic library
 U5,LSM6DS3TR-C,LGA-14 2.5x3mm,C967633,1,6-axis IMU,Extended library
@@ -10,6 +10,7 @@ U8,MCP1703T-5002E/DB,SOT-223-3,C622648,1,5V 250mA LDO 16V input,Extended library
 Q1 Q2,AO3401A,SOT-23,C15127,2,P-channel MOSFET reverse protection,Basic library; SOT-23 pin1=G pin2=S pin3=D; body diode D->S (anode D cathode S); verify AOS datasheet/footprint; Q1 VBUS / Q2 battery
 D2,PESD5V0S1BL,DFN1006-2,C84374,1,5V ESD protection,Extended library; clamp 10V max @1A / 14V max @12A; protects Q1 (30V) / U8 (16V) input only; TP4054 isolated by U8 5V LDO
 D3 D4,BAT54S,SOT-23,C7420333,2,Dual series Schottky rail clamp,Extended library; pin1=anode(GND) pin2=cathode(+3V3) pin3=common(SWD); Vf max 0.4V@10mA; clamps about VDD+0.4V max; not IEC ESD diode; debugger may back-power +3V3 when unpowered
+D5,BZT52C10,SOD-123,C707140,1,10V Zener diode,Q1 gate-source clamp; cathode to VBUS_PROT (Q1 source) / anode to Q1_GATE; Vz 9.4-10.6V; 500mW; limits Q1 VGS to about -10V at 12-14V input
 F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,LCSC query 2026-12-30; confirm JLC SMT availability
 Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,Basic library; verify E73 internal crystal before populating
 J1,4-contact magnetic gold pad,Custom PCB pad,STRUCTURAL,1,4-contact asymmetric magnetic charging/SWD interface,"Asymmetric layout per docs/j1-contact-layout.svg; 1 SWDIO (0,0) / 2 VBUS (5,0) / 3 GND (5,3.5) / 4 SWCLK (2.5,6) mm; M1 N (-3,0.5) / M2 S (8,3), 2x2mm nominal"
@@ -17,7 +18,8 @@ TP1,Test point pad,TP 1.0mm,CUSTOM,1,Reset test point,PCB pad only
 J2,MX1.25mm-2P-WT,SMD P=1.25mm horizontal,C53055348,1,1.25mm 2P battery connector,Extended library
 LED1 LED2 LED3 LED4,MHT192DUGCT,0603,C7470862,4,Green LED 0603 Vf 2.3-2.8V 565mcd @5mA,Extended library; 4-level battery indicator; verify brightness in light pipe
 R_G1 R_G2 R_CHRG R_ALRT R_VBUS1 R_VBUS2,100k,0603,C25803,6,1% resistor,Gate pulldowns / pullups / VBUS divider
-R_PROG R_RST R_CS R_WP R_HOLD,10k,0603,C25804,5,1% resistor,PROG / reset / Flash pullups
+R_RST R_CS R_WP R_HOLD,10k,0603,C25804,4,1% resistor,Reset / Flash pullups
+R_PROG,20k,0603,C4184,1,1% resistor,TP4054 PROG; 20k sets about 50mA default; change to 10k (100mA) only after first-board VBUS_IN margin is verified
 R_I2C1 R_I2C2,4.7k,0603,C23162,2,1% resistor,I2C pullups
 R_LED1 R_LED2 R_LED3 R_LED4,330R,0603,C23138,4,1% resistor,LED current about 1.5-3.0mA at 3.3V with Vf 2.3-2.8V
 R_SWDIO R_SWCLK,100R,0603,C22775,2,1% resistor,SWD series resistors

@@ -21,7 +21,7 @@
 </style>
 <rect x="0" y="0" width="1900" height="1295" fill="#ffffff"/>
 <text x="40" y="44" class="h1" text-anchor="start">跑豆（Running Bean）原理图初稿 Rev B</text>
-<text x="40" y="66" class="sub" text-anchor="start">nRF52840 BLE · LSM6DS3TR-C 6 轴 IMU · SPL07-003 气压计（仅腰豆使用）· W25Q128 16MB · MAX17048 电量计 · TP4054 100mA 充电 · XC6206 3.3V · 4 颗 LED + 分段导光柱</text>
+<text x="40" y="66" class="sub" text-anchor="start">nRF52840 BLE · LSM6DS3TR-C 6 轴 IMU · SPL07-003 气压计（仅腰豆使用）· W25Q128 16MB · MAX17048 电量计 · TP4054 50mA 充电 · XC6206 3.3V · 4 颗 LED + 分段导光柱</text>
 <text x="40" y="84" class="small" text-anchor="start">Rev B / 评审整改 · 2026-12-30 · 5 颗同板同 BOM · 4 触点磁吸（SWDIO / VBUS / GND / SWCLK）· 首板不灌胶</text>
 <rect x="30" y="100" width="520" height="440" rx="10" class="section"/>
 <text x="50" y="126" class="sec-title" text-anchor="start">1. 磁吸输入、充电、电池、电量计、3.3V LDO</text>
@@ -53,11 +53,14 @@
 <text x="350" y="174" class="small" text-anchor="middle">AO3401A</text>
 <text x="324" y="156" class="small" text-anchor="start">D3</text>
 <text x="376" y="156" class="small" text-anchor="start">S2</text>
-<text x="320" y="190" class="small" text-anchor="start">G1-R_G1 100k</text>
+<text x="320" y="186" class="small" text-anchor="start">G1-R_G1 100k→GND</text>
+<rect x="330" y="194" width="40" height="16" rx="2" class="sym"/>
+<text x="350" y="206" class="small" text-anchor="middle">D5 10V</text>
+<text x="374" y="206" class="small" text-anchor="start">S-G</text>
 <line x1="370" y1="152" x2="390" y2="152" class="wire"/>
 <rect x="390" y="142" width="30" height="20" rx="2" class="sym"/>
 <text x="405" y="136" class="ref" text-anchor="middle">U8</text>
-<text x="405" y="174" class="small" text-anchor="middle">GND</text>
+<text x="405" y="174" class="small" text-anchor="middle">2/4 GND</text>
 <text x="405" y="188" class="small" text-anchor="middle">5V LDO</text>
 <text x="393" y="156" class="small" text-anchor="start">VIN</text>
 <text x="417" y="156" class="small" text-anchor="end">VOUT</text>
@@ -65,15 +68,16 @@
 <text x="435" y="146" class="nettext" text-anchor="start">VBUS_IN</text>
 <text x="435" y="164" class="small" text-anchor="start">MCP1703</text>
 <text x="435" y="176" class="small" text-anchor="start">SOT-223</text>
+<text x="435" y="188" class="small" text-anchor="start">1 VIN 2/4 GND 3 VOUT</text>
 <rect x="190" y="220" width="190" height="150" rx="8" class="sym"/>
 <text x="202" y="240" class="ref" text-anchor="start">U2  TP4054 充电</text>
 <text x="202" y="257" class="val" text-anchor="start">SOT-23-5 · C382138</text>
 <text x="202" y="276" class="pin" text-anchor="start">4 VCC ← VBUS_IN  (10µF+100nF)</text>
 <text x="202" y="293" class="pin" text-anchor="start">3 BAT → BAT_PROT  (10µF)</text>
 <text x="202" y="310" class="pin" text-anchor="start">1 CHRG → CHRG   (100k↑ 3V3)</text>
-<text x="202" y="327" class="pin" text-anchor="start">5 PROG → Rprog 10k → GND</text>
+<text x="202" y="327" class="pin" text-anchor="start">5 PROG → Rprog 20k → GND</text>
 <text x="202" y="344" class="pin" text-anchor="start">2 GND → GND</text>
-<text x="202" y="361" class="pin" text-anchor="start">Rprog=1000V/IBAT → 100mA</text>
+<text x="202" y="361" class="pin" text-anchor="start">Rprog=1000V/IBAT → 50mA</text>
 <rect x="50" y="295" width="125" height="80" rx="8" class="sym"/>
 <text x="62" y="315" class="ref" text-anchor="start">J2  1.25mm 2P</text>
 <text x="62" y="331" class="small" text-anchor="start">电池座 · C53055348</text>
@@ -111,7 +115,7 @@
 <text x="50" y="486" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 低 → 充电中</text>
 <text x="50" y="502" class="note" text-anchor="start">VBUS_DET ADC 有效 + CHRG 高 → 满/未充</text>
 <text x="50" y="518" class="note" text-anchor="start">VBUS_DET ADC 无效 → 未充电；TP4054 只有 CHRG</text>
-<text x="50" y="533" class="warn" text-anchor="start">100mA 实测 VBUS_IN；电池须带保护板</text>
+<text x="50" y="533" class="warn" text-anchor="start">50mA 实测 VBUS_IN；电池须带保护板</text>
 <rect x="570" y="100" width="560" height="440" rx="10" class="section"/>
 <text x="590" y="126" class="sec-title" text-anchor="start">2. 主控 U1 E73-2G4M08S1C（nRF52840，陶瓷天线）</text>
 <rect x="595" y="125" width="335" height="360" rx="8" class="sym"/>
@@ -305,7 +309,7 @@
 <text x="970" y="638" class="th" text-anchor="start">BAT_RAW / BAT_PROT</text>
 <text x="1130" y="638" class="pin" text-anchor="start">J2.1→Q2→BAT_PROT→U2.3/U3.2/3/U4.3</text>
 <text x="970" y="656" class="th" text-anchor="start">VBUS_PROT / VBUS_IN</text>
-<text x="1130" y="656" class="pin" text-anchor="start">J1.2→F1→D2→Q1→VBUS_PROT→U8→VBUS_IN→U2.4, VBUS_DET 分压</text>
+<text x="1130" y="656" class="pin" text-anchor="start">J1.2→F1→D2→Q1→VBUS_PROT→U8→VBUS_IN→U2.4, VBUS_DET 分压；D5 10V G-S 钳位</text>
 <text x="970" y="674" class="th" text-anchor="start">I2C_SDA / I2C_SCL</text>
 <text x="1130" y="674" class="pin" text-anchor="start">U1.12/14, U3.8/7, U5.14/13, U6.4/2 + 4.7k↑</text>
 <text x="970" y="692" class="th" text-anchor="start">SPI</text>
@@ -319,10 +323,10 @@
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C382138 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
-<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · U8 C622648 · C_U8_IN C15850 · D2 C84374 · D3/D4 C7420333 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C7470862</text>
+<text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · U8 C622648 · C_U8_IN C15850 · D2 C84374 · D3/D4 C7420333 · D5 C707140 · F1 C7472525 · Y1 C32346 · J2 C53055348 · LED C7470862</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
-<text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；U8 MCP1703 5V LDO；D3/D4 BAT54S 钳位；32.768kHz 首板确认。</text>
-<text x="970" y="868" class="warn" text-anchor="start">注意：已补 netlist.csv/ERC 静态检查；仍未做 EasyEDA ERC/仿真，PCB 布局前需复核引脚与封装。</text>
+<text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；Q1 G-S D5 10V 钳位；Rprog 20k→50mA；U8 MCP1703 5V LDO；D3/D4 BAT54S 钳位。</text>
+<text x="970" y="868" class="warn" text-anchor="start">注意：保护子电路已跑 EasyEDA ERC（0/0，见 docs/eda-run-result.md）；整板仍待导入；无仿真模型。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
 <line x1="70" y1="945" x2="70" y2="953" class="wire"/>
