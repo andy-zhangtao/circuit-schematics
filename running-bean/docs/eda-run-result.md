@@ -1,9 +1,9 @@
-# 跑豆保护子电路 EasyEDA 专业版运行结果
+# 跑豆 EasyEDA 专业版运行结果（保护子电路 + 整板 ERC）
 
 - 日期：2026-12-31
 - 工具：嘉立创 EDA 专业版 V4.1.128（半离线模式 `HALF_OFFLINE`）
-- 工程：本地工程 `running-bean-protection`，原理图页 `P1`（A4）
-- 运行内容：保护子电路原理图 ERC、Protel2 网表导出、仿真网表/模型可用性检查
+- 工程：本地工程 `running-bean-protection`（保护子电路，P1）和 `running-bean-board-erc2`（整板，P1/P3/P4/P5）
+- 运行内容：保护子电路与整板原理图 ERC、Protel2 网表导出、仿真网表/模型可用性检查
 
 ## 1. 覆盖范围与测试夹具
 
@@ -112,8 +112,108 @@
 2. 需要仿真时，用厂商 SPICE 模型在 ngspice 等等效工具中单独搭建保护子电路（至少包含 Q1 体二极管/导通、NCP361 OVP 开关、MCP1703 压差、BAT54S 反向钳位、TP4054 输入电流负载）。
 3. D3/D4 的 BAT54S 钳位、断电反向供电和 ESD 能力仍需实测确认；14V 持续误插超出 F1 12V 额定，不纳入本版保证。
 
-## 6. 结论
+## 6. 保护子电路结论
 
 - 保护子电路在 EasyEDA 专业版中 **ERC 0 error / 0 warning**，Protel2 网表与设计网表一致（29 个器件、18 个网络、72 个引脚）。
-- 未覆盖：整板 66 器件原理图 ERC、PCB 布局/DRC、封装 3D/装配、热和瞬态仿真。
-- 画 PCB 前仍需把整板原理图导入 EasyEDA 跑一次 ERC，并复核 PCB 封装焊盘脚位；测试夹具 J1_TEST/J2_TEST/J3_TEST/R_LOAD 不应进入 BOM。
+- 未覆盖：PCB 布局/DRC、封装 3D/装配、热和瞬态仿真。
+- 画 PCB 前仍需复核 PCB 封装焊盘脚位；测试夹具 J1_TEST/J2_TEST/J3_TEST/R_LOAD 不应进入 BOM。
+
+## 7. 整板 66 器件 ERC（running-bean-board-erc2）
+
+### 7.1 工程与夹具
+
+- 工程：本地工程 `running-bean-board-erc2`，原理图 `Schematic1`，共 4 页：`P1`（U1 + J1_TEST）、`P3`（22 个器件）、`P4`（21 个电容）、`P5`（22 个器件）；`P2` 为早期单页密集布局失败页，重建时已删除。
+- 板载器件：**66 个**（`bom.csv` 68 个位号去掉 J1 结构焊盘和 TP1 测试点）；不含 J1、TP1。
+- 测试夹具：`P1` 上放置 `J1_TEST`（XH2.54-4，C9900012082），1=SWDIO_PAD、2=VBUS_5V、3=GND、4=SWCLK_PAD；`Add into BOM=no`、`Convert to PCB=no`，只用于 ERC 闭合 J1 触点网络，不进入 BOM/PCB。
+- 整板工程用到的器件库：Q1/Q2 使用 `AO3401A_C15127`（C15127，AOS，SOT-23），U9 使用 `NCP361SNT1G`（C233714），U8 使用 `MCP1703T-5002E/DB`（C622648），其余与 `bom.csv` 一致。
+
+### 7.2 ERC 结果
+
+调用：`sch_Drc.check(true, false, true)`（检查全部页）
+
+结果：
+
+```json
+[]
+```
+
+- **0 error**
+- **0 warning**
+
+已消除的警告及处理方式：
+
+| 原警告 | 原因 | 处理 |
+|---|---|---|
+| `warn/SHOWDANDLING` | 整板工程不含 J1，`VBUS_5V` 只剩 F1.1 单引脚 | 加 `J1_TEST` 夹具（pin2 接 `VBUS_5V`） |
+| `warn/NETOBJECTONGRID` ×2 | D3/D4 的 BAT54S pin2（`+3V3`）符号脚位 x=336/556，网络标签落在 306/526 非 5 网格 | 删除旧标签，在 x=340/560 重新放置 `+3V3` 标签并用短线接回 pin2 |
+| `warn/ATTRMATCHCODE` | Q1/Q2 原用 `AO3401A_P` 器件，缺少与 C15127 匹配的厂商/型号属性 | 替换为 `AO3401A_C15127` 器件并恢复 G/S/D 标签 |
+| `warn/CHECKFLOATPIN`（24 引脚） | 未用引脚/机械脚未加无连接标记 | 给下列 24 个有意悬空引脚加 EasyEDA no-connect 标记 |
+
+24 个有意 no-connect 引脚：
+
+- U1：4、6、8、9、10、15、18、25、28、29、30、31、36、38、40、41、42、43（其中 29/31 为 D-/D+，25 为 DCH，41/43 为 NF1/NF2；整板不使用 USB/NFC，DCH 按模块侧不接）
+- U5：9（INT2）、10、11（NC）
+- U6：7（NC）
+- J2：3、4（连接器机械固定脚）
+
+说明：U5.9 INT2 当前不用，若后续需要第二路中断/唤醒，应在改板时取消 no-connect 并接入 MCU；J2.3/4 若结构要求固定脚接 GND，应在画 PCB 前改接 GND。
+
+### 7.3 网表结果（Protel2）
+
+调用：`sch_Netlist.getNetlist('Protel2')`，共 **40 个网络、197 个引脚**（J1_TEST 因 `Convert to PCB=no` 不出现在 PCB 网表）。与 `netlist.csv` 对比：`netlist.csv` 含 J1（4 引脚）和 TP1（1 引脚），排除 J1、TP1 后 40 个网络、197 个引脚逐脚一致。
+
+| 网络 | 引脚数 | 引脚 |
+|---|---|---|
+| VBUS_5V | 1 | F1.1（J1.2 由 J1_TEST.2 闭合） |
+| VBUS_FUSED | 2 | F1.2 Q1.3 |
+| VBUS_PROT | 4 | Q1.2 D5.1 U9.1 C_OVP_IN.1 |
+| VBUS_SAFE | 6 | U9.5 C_OVP_OUT.1 D2.1 U8.1 C_U8_IN.1 R_FLAG.2 |
+| VBUS_IN | 7 | U8.3 U2.4 R_VBUS1.1 C_U2_VCC1.1 C_U2_VCC2.1 C_U8_OUT1.1 C_U8_OUT2.1 |
+| BAT_RAW | 2 | J2.1 Q2.3 |
+| BAT_PROT | 8 | Q2.2 U2.3 C_U2_BAT.1 U3.2 U3.3 C_U3_VDD.1 U4.3 C_U4_IN.1 |
+| +3V3 | 31 | D3.2 D4.2 U1.19 U1.23 C_M1.1 C_M2.1 U4.2 C_U4_OUT1.1 C_U4_OUT2.1 U5.5 C_U5_VDDIO.1 U5.8 C_U5_VDD.1 U5.12 U6.1 C_U6_VDDIO.1 U6.6 U6.10 C_U6_VDD2.1 C_U6_VDD1.1 U7.8 C_U7_VCC1.1 C_U7_VCC2.1 R_CHRG.1 R_ALRT.1 R_RST.1 R_I2C1.1 R_I2C2.1 R_CS.1 R_WP.1 R_HOLD.1 |
+| GND | 60 | D2.2 D3.1 D4.1 U1.5 U1.21 U1.24 U1.27 U2.2 C_U2_VCC1.2 C_U2_VCC2.2 C_U2_BAT.2 U3.1 U3.4 U3.6 U3.9(EP) C_U3_VDD.2 U4.1 C_U4_IN.2 U8.2 U8.4 C_U4_OUT1.2 C_U4_OUT2.2 C_M1.2 C_M2.2 C_U8_IN.2 C_U8_OUT1.2 C_U8_OUT2.2 U5.1 U5.2 U5.3 U5.6 U5.7 C_U5_VDDIO.2 C_U5_VDD.2 U6.3 U6.5 U6.8 U6.9 C_U6_VDDIO.2 C_U6_VDD2.2 C_U6_VDD1.2 U7.4 C_U7_VCC1.2 C_U7_VCC2.2 R_G1.2 R_G2.2 R_PROG.2 R_VBUS2.2 C_VBUS_DET.2 C_X1.2 C_X2.2 LED1.1(K) LED2.1(K) LED3.1(K) LED4.1(K) U9.2 U9.3 C_OVP_IN.2 C_OVP_OUT.2 J2.2 |
+| VBUS_DET | 4 | U1.7 R_VBUS1.2 R_VBUS2.1 C_VBUS_DET.1 |
+| I2C_SDA | 5 | U1.12 U3.8 U5.14 U6.4 R_I2C1.2 |
+| I2C_SCL | 5 | U1.14 U3.7 U5.13 U6.2 R_I2C2.2 |
+| XTAL1 | 3 | U1.11 Y1.1 C_X1.1 |
+| XTAL2 | 3 | U1.13 Y1.2 C_X2.1 |
+| CHRG | 3 | U2.1 U1.2 R_CHRG.2 |
+| ALRT | 3 | U3.5 U1.22 R_ALRT.2 |
+| RST | 2 | U1.26 R_RST.2（TP1.1 不在整板工程） |
+| IMU_INT1 | 2 | U5.4 U1.17 |
+| FLASH_CS | 3 | U1.32 U7.1 R_CS.2 |
+| FLASH_WP | 2 | U7.3 R_WP.2 |
+| FLASH_HOLD | 2 | U7.7 R_HOLD.2 |
+| FLASH_SCK | 2 | U1.33 U7.6 |
+| FLASH_MOSI | 2 | U1.34 U7.5 |
+| FLASH_MISO | 2 | U1.35 U7.2 |
+| SWDIO_PAD | 2 | D3.3 R_SWDIO.1（J1.1 由 J1_TEST.1 闭合） |
+| SWDIO | 2 | R_SWDIO.2 U1.37 |
+| SWCLK_PAD | 2 | D4.3 R_SWCLK.1（J1.4 由 J1_TEST.4 闭合） |
+| SWCLK | 2 | R_SWCLK.2 U1.39 |
+| LED1 | 2 | U1.16 R_LED1.1 |
+| LED2 | 2 | U1.20 R_LED2.1 |
+| LED3 | 2 | U1.3 R_LED3.1 |
+| LED4 | 2 | U1.1 R_LED4.1 |
+| LED1_A | 2 | R_LED1.2 LED1.2 |
+| LED2_A | 2 | R_LED2.2 LED2.2 |
+| LED3_A | 2 | R_LED3.2 LED3.2 |
+| LED4_A | 2 | R_LED4.2 LED4.2 |
+| Q1_GATE | 3 | Q1.1 D5.2 R_G1.1 |
+| Q2_GATE | 2 | Q2.1 R_G2.1 |
+| OVP_FLAG | 2 | U9.4 R_FLAG.1 |
+| PROG | 2 | U2.5 R_PROG.1 |
+
+关键确认：
+
+- 整板 66 器件网络与 `netlist.csv` 一致；`VBUS_SAFE` 仍只连接 U9.5、C_OVP_OUT.1、D2.1、U8.1、C_U8_IN.1、R_FLAG.2，OVP 在 D2/U8 之前。
+- `GND` 共 60 引脚，U9.2/U9.3 都在 GND，C_OVP_IN/C_OVP_OUT 地回流已接；没有把 `+3V3`、`BAT_PROT`、`VBUS_IN` 等网络误合并。
+- `BAT_PROT` 与 `GND` 未短接，Q2.2 接 `BAT_PROT`、Q2.3 接 `BAT_RAW`。
+- 整板工程中 Q1/Q2 脚位按 SOT-23 pin1=G、pin2=S、pin3=D 核对；U8 pin4（tab）接 GND，U9 pin3（EN#）接 GND，D3/D4 pin2 接 `+3V3`。
+
+### 7.4 整板结论与未覆盖项
+
+- 整板 66 器件原理图在 EasyEDA 专业版中 **ERC 0 error / 0 warning**，Protel2 网表 40 网络 / 197 引脚，与 `netlist.csv`（排除 J1、TP1）一致。
+- 仍未覆盖：PCB 布局/DRC、封装焊盘与 3D/装配核对、热和瞬态仿真、首板实测。
+- 本工程只验证原理图连通性；J1_TEST 是 ERC 夹具，不在 BOM/PCB。画 PCB 前仍需在 PCB 工程中复核封装脚位，并保留 U1 未用脚、U5 INT2/NC、U6 NC、J2 机械脚的 no-connect/接法决定。

@@ -1,7 +1,7 @@
 # 跑豆 Rev B ERC / 静态检查表
 
 - 日期：2026-12-30
-- 状态：保护子电路（29 器件）已在 EasyEDA 专业版测试工程跑通 ERC/网表（0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)）；**整板 66 器件尚未在 EasyEDA 中运行 ERC**，画 PCB 前必须导入整板并跑 ERC。
+- 状态：保护子电路（29 器件）和整板 66 器件均已在 EasyEDA 专业版测试工程跑通 ERC/网表（均 0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)）；尚未画 PCB。
 - 关联：[schematic.svg](../schematic.svg)、[netlist.csv](../netlist.csv)、[bom.csv](../bom.csv)、[eda-run-result.md](eda-run-result.md)
 
 ## 1. 电源与保护
@@ -22,7 +22,7 @@
 
 | 器件 | 检查项 | 状态 |
 |---|---|---|
-| U1 E73-2G4M08S1C | 19/23 接 +3V3；5/21/24/27 接 GND；VBS=GND、DCH=NC；去耦 C_M1 10µF + C_M2 100nF | 已按模块资料画；待 EasyEDA ERC |
+| U1 E73-2G4M08S1C | 19/23 接 +3V3；5/21/24/27 接 GND；VBS=GND、DCH=NC；去耦 C_M1 10µF + C_M2 100nF | 已在整板工程 ERC 核对；未用脚已加 no-connect |
 | U2 TP4054 | 1 CHRG、2 GND、3 BAT、4 VCC=VBUS_IN、5 PROG；VCC 10µF+100nF，BAT 10µF；Rprog 20kΩ（约 50mA） | 已画 |
 | D5 BZT52C10 | Q1 G-S 10V 稳压管，SOD-123；pin1 阴极=VBUS_PROT（Q1 S / OVP 输入），pin2 阳极=Q1_GATE（Q1 G）；12V 输入时把 Q1 VGS 限制在约 −10V | 符号/网表已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
 | U9 NCP361SNT1G | TSOP-5-1.5mm：1 IN=VBUS_PROT、2 GND、3 EN#=GND、4 FLAG#=OVP_FLAG（R_FLAG 100k 上拉到 VBUS_SAFE）、5 OUT=VBUS_SAFE；C_OVP_IN/C_OVP_OUT 1µF/50V 靠近 U9 | 符号/网表已在 EasyEDA 保护子电路工程核对；PCB 封装待复核 |
@@ -46,10 +46,11 @@
 | 未用引脚 | U1 未用引脚悬空（含 P0.15/pin28、P0.17/pin30）；U5 INT2/10/11 NC；U6.7 NC；U7 无未用 | 已标注 |
 | 网络名一致性 | `VBUS_5V`、`VBUS_FUSED`、`VBUS_PROT`、`VBUS_SAFE`、`VBUS_IN`、`OVP_FLAG`、`BAT_RAW`、`BAT_PROT`、`+3V3`、`GND` 在原理图/网表/BOM 中一致；`R_VBUS2.2` 已接 GND | 已检查 |
 
-## 4. 仍需在 EasyEDA 完成
+## 4. EasyEDA 工程运行情况与仍需完成项
 
 - 保护子电路（29 器件）已在 `running-bean-protection` 测试工程跑通 ERC/网表（0 error / 0 warning，18 网络 / 72 引脚），结果见 [eda-run-result.md](eda-run-result.md)。
-- 把整板 66 器件原理图（不含 J1 结构焊盘和 TP1 测试点）导入/建立工程并运行 ERC，确认无未连接电源脚、无输出冲突、无悬空输入。
+- 整板 66 器件已在 `running-bean-board-erc2` 测试工程（4 页：P1/P3/P4/P5）跑通 ERC/网表（0 error / 0 warning，40 网络 / 197 引脚），与 `netlist.csv` 排除 J1、TP1 后逐脚一致；J1_TEST 为 ERC 夹具，不在 BOM/PCB。
+- 整板工程已给 24 个有意悬空引脚加 no-connect 标记：U1 4/6/8/9/10/15/18/25/28/29/30/31/36/38/40/41/42/43，U5 9/10/11，U6 7，J2 3/4。U5.9 INT2 当前不用，后续如需第二路中断要改接；J2.3/4 若结构要求固定脚接地应在画 PCB 前改接 GND。
 - 在整板工程中复核 Q1/Q2 P-MOS 的 G/S/D 脚位（SOT-23 pin1=G / pin2=S / pin3=D）和体二极管 D→S；复核 U8 SOT-223-3（1=VIN / 2=GND / 3=VOUT / 4=GND tab）、U9 TSOP-5（1=IN / 2=GND / 3=EN# / 4=FLAG# / 5=OUT）、D3/D4 SOT-23（1=阳极 / 2=阴极 / 3=公共端）和 D5 SOD-123（1=阴极 / 2=阳极）方向；画 PCB 时再核对封装焊盘。
 - 核对 Y1/C_X1/C_X2 的封装和负载电容。
 - 核对 J1 不对称触点、M1/M2 磁极、外壳 Ø2mm 定位柱/孔、开孔和公差；核对天线净空、电池/磁铁位置。

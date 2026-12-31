@@ -1,6 +1,6 @@
 # 跑豆（Running Bean）原理图初稿 Rev B
 
-- 状态：Rev B 原理图初稿；已补网表和 ERC 静态检查表；保护子电路（29 器件）已在 EasyEDA 专业版跑通 ERC/网表（0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)），整板 66 器件尚未在 EasyEDA 跑 ERC，尚未画 PCB
+- 状态：Rev B 原理图初稿；已补网表和 ERC 静态检查表；保护子电路（29 器件）和整板 66 器件均已在 EasyEDA 专业版跑通 ERC/网表（均 0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)），尚未画 PCB
 - 日期：2026-12-30
 - 依据：[docs/requirements-and-decisions.md](docs/requirements-and-decisions.md)
 - 原理图：[schematic.svg](schematic.svg) · [schematic.pdf](schematic.pdf) · [schematic.png](schematic.png) · J1 触点布局：[docs/j1-contact-layout.svg](docs/j1-contact-layout.svg)
@@ -265,7 +265,7 @@ J2 1.25mm 2P 电池
 
 ## 5. 设计注意与风险
 
-- 本图是 Rev B 初稿，**整板尚未在 EasyEDA 中做 ERC/PCB**；保护子电路已在 EasyEDA 专业版建立 29 器件测试工程并跑通 ERC/网表（0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)）。已补静态网表和 [docs/erc-checklist.md](docs/erc-checklist.md)，画 PCB 前必须把整板 66 器件导入 EasyEDA 跑 ERC 并复核封装。
+- 本图是 Rev B 初稿，**尚未画 PCB**；保护子电路（29 器件）和整板 66 器件均已在 EasyEDA 专业版建立测试工程并跑通 ERC/网表（均 0 error / 0 warning，见 [docs/eda-run-result.md](docs/eda-run-result.md)）。已补静态网表和 [docs/erc-checklist.md](docs/erc-checklist.md)，画 PCB 前仍需复核封装焊盘脚位和 no-connect/机械脚接法。
 - TP4054 手册 VCC 4.0–6.0V；输入路径为 PTC + P-MOS + OVP + ESD + U8 5V LDO，首板实测 `VBUS_PROT`、`VBUS_SAFE`、`VBUS_IN`、50mA 充电电流、PTC 压降和 U8 压差；确认 `VBUS_IN` ≥4.0V，建议 ≥4.3–4.4V。
 - 保护窗口（Rev B 加 OVP）：U9 NCP361 在输入 >5.43–5.9V（typ 5.675V）时于约 0.7–1.5µs 断开输出，12V 误插时 `VBUS_SAFE` 被切断，D2/U8 不再承受 12V；D2 PESD5V0S1BL 现在只接在 `VBUS_SAFE`，不再直接面对 12V。Q1 在 U9 前，反接时保护 U9；Q1 G-S 加 D5 10V 稳压管后，12V 故障时 Q1 VGS 约 −10V，不超过 AO3401A 的 ±12V 绝对最大。U9 输入绝对最大 21V，但 F1 PTC 额定 12V，14V 持续误插超出 PTC 额定，若要求 14V+ 需换更高耐压 PTC。正常 5V 时 U9 压降约 15–20mV@50mA；首板仍需实测 5V 压降、12V 误插时 `VBUS_SAFE`≈0V、`OVP_FLAG` 拉低、D2/U8/PTC/U9 温升和 U9 自身温升。
 - D3/D4 BAT54S 把 SWD 钳在约 -0.3V / VDD+0.4V max，100Ω 串阻限流；BAT54S 不是 IEC ESD 二极管，也不能保证 nRF52840 VDD+0.3V 绝对最大；ESD 能量主要靠 +3V3 去耦和串阻吸收，需做 ESD/信号完整性验证，并确认断电烧录时不会经 BAT54S 给 +3V3 反向供电。
@@ -282,6 +282,6 @@ J2 1.25mm 2P 电池
 ## 6. 下一步
 
 1. 评审 Rev B 原理图/网表/ERC 检查表和 [docs/eda-run-result.md](docs/eda-run-result.md)。
-2. 在 EasyEDA 中建立整板工程并跑 ERC，修正后画 PCB。
+2. 在 EasyEDA 中复核 PCB 封装焊盘脚位并画 PCB；整板原理图 ERC 已跑通（0/0，见 [docs/eda-run-result.md](docs/eda-run-result.md)）。
 3. 首板 5 颗不灌胶，验证天线、气压计、充电、电量计、100Hz 记录、5 分钟同步和 30 小时续航。
 4. 首板专项测试：电池反接保护、低压截止点、`VBUS_PROT`/`VBUS_SAFE`/`VBUS_IN`（50mA 时 ≥4.0V，建议 ≥4.3–4.4V）、U9 OVP 5V 压降与 12V 误插（`VBUS_SAFE`≈0V、`OVP_FLAG` 低、U8/D2/PTC/U9 温升）、D5 对 Q1 VGS 的钳位（12V 时约 −10V）、BAT54S SWD 钳位与断电反向供电、32.768kHz 晶振是否内置、4 触点不对称防反插和磁极方向。

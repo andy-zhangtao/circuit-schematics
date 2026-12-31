@@ -2,7 +2,7 @@
 
 - 日期：2026-12-30
 - 分支：`feature/running-bean-circuit`
-- 状态：需求与架构已确认；Rev B 原理图初稿已完成，已补网表/BOM/ERC 静态检查表；保护子电路（29 器件）已在 EasyEDA 专业版跑通 ERC/网表（0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)），整板 66 器件尚未在 EasyEDA 跑 ERC，尚未画 PCB
+- 状态：需求与架构已确认；Rev B 原理图初稿已完成，已补网表/BOM/ERC 静态检查表；保护子电路（29 器件）和整板 66 器件均已在 EasyEDA 专业版跑通 ERC/网表（均 0 error / 0 warning，见 [eda-run-result.md](eda-run-result.md)），尚未画 PCB
 - 依据：《跑豆-合并需求与元件调研.md》及 2026-12-28 至 2026-12-30 的讨论
 - 原理图：[../schematic.svg](../schematic.svg) · BOM：[../bom.csv](../bom.csv) · 网表：[../netlist.csv](../netlist.csv) · ERC 检查：[erc-checklist.md](erc-checklist.md) · J1 布局：[j1-contact-layout.svg](j1-contact-layout.svg) · EasyEDA 运行结果：[eda-run-result.md](eda-run-result.md)
 - 标记约定：【已确认】用户明确确认；【建议待确认】建议方案但尚未最终确认；【未决】尚未确定

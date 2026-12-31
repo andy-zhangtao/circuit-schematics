@@ -330,7 +330,7 @@
 <text x="970" y="817" class="small" text-anchor="start">新增：Q1/Q2 C15127 · U8 C622648 · U9 C233714 · R_FLAG C25803 · C_OVP_IN/OUT C15849 · C_U8_IN C15850 · D2 C84374 · D3/D4 C7420333 · D5 C707140 · F1 C7472525</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
 <text x="970" y="851" class="warn" text-anchor="start">整改：J1 不对称防反插；Q1/Q2 反接保护；Q1 G-S D5 10V 钳位；U9 NCP361 5.675V OVP；Rprog 20k→50mA；U8 MCP1703 5V LDO。</text>
-<text x="970" y="868" class="warn" text-anchor="start">注意：保护子电路 29 器件已跑 EasyEDA ERC（0/0，见 docs/eda-run-result.md）；整板 66 器件仍待导入；无仿真模型。</text>
+<text x="970" y="868" class="warn" text-anchor="start">注意：保护子电路 29 器件与整板 66 器件均已跑 EasyEDA ERC（0/0，见 docs/eda-run-result.md）；无仿真模型。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
 <line x1="70" y1="945" x2="70" y2="953" class="wire"/>
