@@ -10,6 +10,7 @@ import struct
 import subprocess
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 
 
 HERE = Path(__file__).resolve().parent
@@ -300,6 +301,60 @@ class Evt1(unittest.TestCase):
             self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
             self.assertGreater(int.from_bytes(png[16:20], "big"), 1000)
             self.assertGreater(int.from_bytes(png[20:24], "big"), 1000)
+
+    def test_manufacturing_exports(self):
+        mfg = ROOT / "evt1/manufacturing"
+        smt = set()
+        for row in rows("evt1/bom.csv"):
+            if row["Assembly"].strip() == "SMT":
+                smt.update(row["Designator"].split())
+        self.assertEqual(len(smt), 103)
+
+        def read_native(name):
+            text = (mfg / name).read_bytes().decode("utf-16")
+            return list(csv.DictReader(text.splitlines(), delimiter="\t"))
+
+        bom = read_native("RunningBean_EVT1_BOM.csv")
+        self.assertEqual(len(bom), 47)
+        bom_des = set()
+        for row in bom:
+            bom_des.update(d.strip() for d in row["Designator"].split(",") if d.strip())
+        self.assertEqual(bom_des, smt)
+
+        cpl = read_native("RunningBean_EVT1_CPL.csv")
+        self.assertEqual(len(cpl), 103)
+        self.assertEqual({row["Designator"].strip('"') for row in cpl}, smt)
+        self.assertEqual({row["Layer"].strip('"') for row in cpl}, {"T"})
+
+        with (mfg / "RunningBean_EVT1_JLC_BOM.csv").open(encoding="utf-8", newline="") as src:
+            jlc_bom = list(csv.DictReader(src))
+        self.assertEqual(len(jlc_bom), 47)
+        jlc_bom_des = set()
+        for row in jlc_bom:
+            jlc_bom_des.update(row["Designator"].split())
+        self.assertEqual(jlc_bom_des, smt)
+
+        with (mfg / "RunningBean_EVT1_JLC_CPL.csv").open(encoding="utf-8", newline="") as src:
+            jlc_cpl = list(csv.DictReader(src))
+        self.assertEqual(len(jlc_cpl), 103)
+        self.assertEqual({row["Designator"] for row in jlc_cpl}, smt)
+        self.assertTrue(all(re.fullmatch(r"\d+(?:\.\d+)?", row["Mid X"]) for row in jlc_cpl))
+        self.assertTrue(all(re.fullmatch(r"\d+(?:\.\d+)?", row["Mid Y"]) for row in jlc_cpl))
+
+        with zipfile.ZipFile(mfg / "RunningBean_EVT1_Gerber.zip") as archive:
+            names = set(archive.namelist())
+            for required in (
+                    "Gerber_TopLayer.GTL", "Gerber_BottomLayer.GBL",
+                    "Gerber_InnerLayer1.G1", "Gerber_InnerLayer2.G2",
+                    "Gerber_TopSilkscreenLayer.GTO", "Gerber_TopPasteMaskLayer.GTP",
+                    "Gerber_BoardOutlineLayer.GKO", "Drill_PTH_Through.DRL",
+                    "Drill_NPTH_Through.DRL", "Drill_PTH_Through_Via.DRL"):
+                self.assertIn(required, names)
+            outline = archive.read("Gerber_BoardOutlineLayer.GKO").decode()
+            self.assertIn("X9600000Y7600000", outline)
+            npth = archive.read("Drill_NPTH_Through.DRL").decode()
+            self.assertIn("T01C3.20000", npth)
+            self.assertEqual(len(re.findall(r"(?m)^X[0-9.]+Y[0-9.]+$", npth)), 4)
 
     def test_factory_hex(self):
         data = {}

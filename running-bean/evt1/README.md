@@ -2,7 +2,7 @@
 
 2027-01-01 · 基于 [Rev D](../README.md) 的派生工程验证/工厂测试板。**不是最终 5 颗跑豆的量产版本**，不改产品需求；用于验证测试接口、供电选择、NTC 线束和工厂自检流程。
 
-[原理图 PDF（6 页）](schematic.pdf) · [装配 BOM](bom.csv) · [逻辑器件表](parts.csv) · [逐脚网表](nets.csv) · [EasyEDA 网表快照](erc-protel2.txt) · [生成脚本](design.py) · [工厂自检固件](factory-test/README.md) · [Rev D 设计](../README.md) · [Rev D 验证检查表](../docs/erc-checklist.md)
+[原理图 PDF（6 页）](schematic.pdf) · [PCB 预览 PDF](pcb-preview.pdf) · [PCB 制造导出](manufacturing/README.md) · [装配 BOM](bom.csv) · [逻辑器件表](parts.csv) · [逐脚网表](nets.csv) · [EasyEDA 网表快照](erc-protel2.txt) · [生成脚本](design.py) · [工厂自检固件](factory-test/README.md) · [Rev D 设计](../README.md) · [Rev D 验证检查表](../docs/erc-checklist.md)
 
 ## 原理图
 
@@ -82,4 +82,5 @@ python3 running-bean/evt1/design.py
 
 - EasyEDA 专业版本地工程 `running-bean-revd-evt1`，6 页原理图；`sch_Drc.check(true, false, true)` 结果为 **0 错误 / 0 警告**，70 网 / 321 脚。
 - [erc-protel2.txt](erc-protel2.txt) 是从该工程导出的 Protel2 独立网络段；`python3 running-bean/tests/check.py` 会逐脚比对 [nets.csv](nets.csv)、[parts.csv](parts.csv)、[bom.csv](bom.csv) 和该快照，并校验 EVT1 新增接口与导出文件。
-- 本板尚未做 PCB 布局/DRC、结构装配、保护板/电芯实测和温控动态测试；不能因 ERC 0/0 就放行量产或 IP67 验证。
+- EasyEDA PCB 工程 `PCB1`：96×76mm 4 层台式验证板，4 个 Ø3.2mm 安装孔；113 个逻辑位号（J1 在 PCB 中拆为 J1A–J1D，共 116 个器件图形）、70 网，已与 `nets.csv` 逐脚比对 0 缺失 / 0 不一致；`eda.pcb_Drc.check(true, false, true)` 为 0 违规、飞线 0。`J1` 四个铜焊盘已改为 Ø1.5mm，`TP1`–`TP9` 改为 Ø1.0mm，均不开钢网；U1 天线端顶部禁布区已下延到 y=74.65mm 并重新铺铜。
+- PCB 仍是 **EVT1 工厂测试板**，不是 38–39×29×12mm 产品外壳内的最终板；Gerber、BOM、CPL 已导出到 [manufacturing/](manufacturing/README.md)，但下单前仍需确认 4 层叠层/设计规则（当前规则名仍为 Two Layers Board 模板）、U1 下方走线与天线射频净空、连接器/测试点机械位置。结构装配、保护板/电芯实测和温控动态测试仍未完成；不能因 ERC 0/0 或 PCB DRC 0 就放行量产或 IP67 验证。
