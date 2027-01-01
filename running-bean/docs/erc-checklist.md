@@ -10,7 +10,7 @@
 - [x] `sch_Netlist.getNetlist('Protel2')` 导出 95 个位号、51 网、256 个连接引脚，与设计逐脚比对差异为零。[独立网络段](../tests/erc-protel2.txt)不含器件属性。BOM 展开 92 个位号，J1 在校验工程拆为 J1A/B/C/D，U10 两单元共用封装。U2 EP=11，U3 EP=9；Q1–5 G/S/D=1/2/3，D5 和 LED K/A=1/2。
 - [x] 24 个 NC：U1 的 4、8、9、10、15、18、25、28、29、30、31、36、38、40、41、42、43；U5 的 9、10、11；U6 的 7；J2 的 3、4；U9 的 1（FB 默认门限）。
 - [x] 从仓库根执行 `python3 running-bean/tests/check.py`（Python 3、ngspice）：BOM/网络段、J1 几何、输入余量、温控角点和充放电模型五项通过。脚本不启动 EDA；改线后须重新导出，不得从 CSV 反向生成基准。
-- [x] 工厂派生版 `running-bean-revd-evt1`（6 页）`sch_Drc.check(true, false, true)` 返回 `[]`，**0 错误 / 0 警告**，70 网 / 321 脚。`python3 running-bean/tests/check.py` 追加 4 项 EVT1 检查：113 位号 / 装配 BOM / 网表快照逐脚一致、`design.py` 再生一致、J3/J4/J5/J6/SW1 与监测网络、原理图导出及自检 HEX。详见 [EVT1 工厂测试板](../evt1/README.md)。
+- [x] 工厂派生版 `running-bean-revd-evt1`（6 页）`sch_Drc.check(true, false, true)` 返回 `[]`，**0 错误 / 0 警告**，70 网 / 321 脚。`python3 running-bean/tests/check.py` 追加 4 项 EVT1 检查：113 位号 / 装配 BOM（含 RT1 线束装配项）/ 网表快照逐脚一致、`design.py` 再生一致、J3/J4/J5/J6/SW1 与监测网络、原理图导出及自检 HEX。详见 [EVT1 工厂测试板](../evt1/README.md)。
 
 ## 简化模型结果与限制
 

@@ -48,3 +48,4 @@ SW1,SK12D07VG4-QCHT,SPDT SMD,C49451753,1,"SPDT slide switch, 5V source select",S
 R_CC1 R_CC2,5.1k,0603,C23186,2,"USB-C CC pull-down resistor, 1%",SMT,J3 CC1/CC2 to GND; 5V sink only
 R_BAT R_SYS R_3V3,100mR,0805,C127687,3,"0.1 ohm current-sense shunt resistor, 1%",SMT,"EVT1 series shunt: R_BAT PACK_P->BAT_RAW, R_SYS SYS_OUT->SYS, R_3V3 LDO_OUT->+3V3; high-Z measurement"
 R_T1 R_T2 R_T3 R_T4 R_T5 R_T6 R_T7 R_T8 R_T9 R_T10 R_T11 R_T12,1k,0603,C21190,12,1k 1% monitor series resistor,SMT,"EVT1 J6 monitor series resistor; high-Z sense only, never drive"
+RT1,103AT-2 harness,TH-2 insulated flying leads + JST PH 2.0 2P plug,C5346323,1,Semitec NTC 10k 1% B25/85 3435K with PH2.0 2P plug,Harness / off-board (mates J4),"J4.1 NTC_SENSE, J4.2 GND; 103AT-2 plus PHR-2 housing and 2x SPH-002T-P0.5S contacts (or pre-terminated PH2.0 2P harness); crimp/assembly required; not JLC standard SMT"

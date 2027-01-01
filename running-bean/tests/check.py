@@ -188,13 +188,24 @@ class Evt1(unittest.TestCase):
             for ref in refs:
                 self.assertNotIn(ref, bom_refs)
                 bom_refs[ref] = row
-        self.assertEqual(set(bom_refs), set(parts))
+        self.assertEqual(set(bom_refs), set(parts) | {"RT1"})
+        self.assertEqual(len(bom_refs), 114)
+        self.assertEqual(len(rows("evt1/bom.csv")), 50)
         for ref, part in parts.items():
             row = bom_refs[ref]
             for col in ("Value", "Footprint", "LCSC"):
                 self.assertEqual(part[col], row[col], ref)
             expected = "PCB only (no part)" if ref == "J1" or ref.startswith("TP") else "SMT"
             self.assertEqual(row["Assembly"], expected, ref)
+        harness = bom_refs["RT1"]
+        self.assertEqual(harness["Value"], "103AT-2 harness")
+        self.assertEqual(harness["Footprint"], "TH-2 insulated flying leads + JST PH 2.0 2P plug")
+        self.assertEqual(harness["LCSC"], "C5346323")
+        self.assertEqual(harness["Qty"], "1")
+        self.assertEqual(harness["Assembly"], "Harness / off-board (mates J4)")
+        for token in ("J4.1", "NTC_SENSE", "J4.2", "GND", "103AT-2", "PHR-2",
+                      "SPH-002T-P0.5S", "PH2.0"):
+            self.assertIn(token, harness["Notes"])
 
         self.assertEqual((len(parts), len(nets), len(pins)), (113, 70, 321))
         self.assertEqual(set(parts), {p.split(".")[0] for p in pins})
