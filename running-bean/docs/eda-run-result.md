@@ -1,4 +1,6 @@
-# 跑豆 EasyEDA 专业版运行结果（保护子电路 + 整板 ERC）
+# 跑豆 Rev B 历史记录 · EasyEDA 专业版运行结果
+
+> 本文及其中的 BOM、网表对照只针对 `34bf164`。当前 Rev C 已改用 BQ25185，见[本轮 ERC 与电气验证记录](erc-checklist.md)。不要用下列测试夹具或接线生成 Rev C PCB。
 
 - 日期：2026-12-31
 - 工具：嘉立创 EDA 专业版 V4.1.128（半离线模式 `HALF_OFFLINE`）
@@ -12,7 +14,7 @@
 为了跑 ERC，测试工程中使用以下夹具替代品，**不在跑豆 BOM 中**：
 
 | 位号 | 测试工程器件 | 用途 |
-|---|---|---|
+| --- | --- | --- |
 | J1_TEST | XH2.54-4（C9900012082） | 代替 4 触点磁吸焊盘 J1：1 SWDIO_PAD、2 VBUS_5V、3 GND、4 SWCLK_PAD |
 | J2_TEST | A2502-WV02（C9900002556） | 代替电池连接器 J2：1 BAT_RAW、2 GND |
 | J3_TEST | A2502-WV02（C9900002556） | 代替 nRF52840 侧 SWD 端点：1 SWDIO_MCU、2 SWCLK_MCU |
@@ -23,7 +25,7 @@
 ## 2. 器件与脚位核对
 
 | 位号 | 型号 | LCSC | 封装 | 符号脚位 / 网表连接 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | U8 | MCP1703T-5002E/DB | C622648 | SOT-223-3 | 1 VIN=VBUS_SAFE，2 GND，3 VOUT=VBUS_IN，4 GND(tab) |
 | U9 | NCP361SNT1G | C233714 | TSOP-5-1.5mm | 1 IN=VBUS_PROT，2 GND，3 EN#=GND，4 FLAG#=OVP_FLAG，5 OUT=VBUS_SAFE；内部 PMOS OVP，5.675V typ 阈值，600mA max |
 | R_FLAG | 100k | C25803 | R0603 | 1 OVP_FLAG，2 VBUS_SAFE；NCP361 FLAG# 开漏上拉 |
@@ -69,7 +71,7 @@
 调用：`sch_Netlist.getNetlist('Protel2')`，共 18 个网络、72 个引脚，连接与 `netlist.csv` 保护子电路一致：
 
 | 网络 | 引脚 |
-|---|---|
+| --- | --- |
 | VBUS_5V | F1-1 J1_TEST-2 |
 | VBUS_FUSED | F1-2 Q1-3 |
 | VBUS_PROT | Q1-2 D5-1 U9-1 C_OVP_IN-1 |
@@ -143,7 +145,7 @@
 已消除的警告及处理方式：
 
 | 原警告 | 原因 | 处理 |
-|---|---|---|
+| --- | --- | --- |
 | `warn/SHOWDANDLING` | 整板工程不含 J1，`VBUS_5V` 只剩 F1.1 单引脚 | 加 `J1_TEST` 夹具（pin2 接 `VBUS_5V`） |
 | `warn/NETOBJECTONGRID` ×2 | D3/D4 的 BAT54S pin2（`+3V3`）符号脚位 x=336/556，网络标签落在 306/526 非 5 网格 | 删除旧标签，在 x=340/560 重新放置 `+3V3` 标签并用短线接回 pin2 |
 | `warn/ATTRMATCHCODE` | Q1/Q2 原用 `AO3401A_P` 器件，缺少与 C15127 匹配的厂商/型号属性 | 替换为 `AO3401A_C15127` 器件并恢复 G/S/D 标签 |
@@ -163,7 +165,7 @@
 调用：`sch_Netlist.getNetlist('Protel2')`，共 **40 个网络、197 个引脚**（J1_TEST 因 `Convert to PCB=no` 不出现在 PCB 网表）。与 `netlist.csv` 对比：`netlist.csv` 含 J1（4 引脚）和 TP1（1 引脚），排除 J1、TP1 后 40 个网络、197 个引脚逐脚一致。
 
 | 网络 | 引脚数 | 引脚 |
-|---|---|---|
+| --- | --- | --- |
 | VBUS_5V | 1 | F1.1（J1.2 由 J1_TEST.2 闭合） |
 | VBUS_FUSED | 2 | F1.2 Q1.3 |
 | VBUS_PROT | 4 | Q1.2 D5.1 U9.1 C_OVP_IN.1 |

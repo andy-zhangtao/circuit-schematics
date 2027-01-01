@@ -1,0 +1,56 @@
+Running Bean Rev C - AN-171 topology regression, NOT an AO3401A device model
+* ngspice -b tests/reverse.cir
+* Generic PMOS including body diode; charger emulator: 4.2V / 50mA limited.
+* Artificial 10 ohm fixture, idealized gate capacitances. No SOA predictions.
+.model PM PMOS (level=1 vto=-1 kp=10 rd=.03 rs=.03 is=1p)
+.subckt pass raw bat gate
+M2 raw gate bat bat PM W=1u L=1u
+Rgate gate 0 100k
+Cgs gate bat 900p
+Cgd gate raw 100p
+Cbat bat 0 10u
+Rload bat 0 1Meg
+Bcharger 0 bat I={v(enable)*max(0,min(0.05,(4.2-v(bat)) * 0.5))}
+.ends
+.global enable
+.subckt fixed raw bat gate
+Xpass raw bat gate pass
+M3 gate raw bat bat PM W=1u L=1u
+Rraw raw 0 470k
+Cdet raw bat 1n
+.ends
+Ven enable 0 PWL(0 0 1m 0 1.01m 1 12m 1 12.01m 0)
+* Reverse cell first: compare Rev B with Rev C.
+Vold old 0 -4.2
+Rold old original 10
+Xb original oldbat oldgate pass
+Vrev rev 0 -4.2
+Rrev rev reverse 10
+Xc reverse newbat newgate fixed
+* Charger first: begin with J2 open, then insert reversed cell.
+Vhot hot 0 -4.2
+Rhot hot contact 10
+Vplug plug 0 PWL(0 0 6m 0 6.001m 1)
+Splug contact inserted plug 0 SW
+.model SW SW(Ron=.01 Roff=1e12 Vt=.5 Vh=.01)
+Xhot inserted hotbat hotgate fixed
+* Normal cold attachment, forward charging followed by discharge.
+Vok normal 0 3.7
+Rok normal correct 0.5
+Xok correct okbat okgate fixed
+Iload okbat 0 5m
+* Positive but depleted pack inserted after charger: test for latch-off.
+Vlow low 0 2.7
+Rlow low lcontact .5
+Slow lcontact depleted plug 0 SW
+Xlow depleted lowbat lowgate fixed
+.nodeset v(oldbat)=0 v(newbat)=0 v(okbat)=3.7 v(hotbat)=0 v(lowbat)=0
+.tran 1u 16m
+.meas tran old_reverse_avg AVG i(Vold) from=4m to=5m
+.meas tran new_reverse_avg AVG i(Vrev) from=4m to=5m
+.meas tran hot_reverse_peak MAX i(Vhot) from=5.99m to=6.1m
+.meas tran hot_reverse_avg AVG i(Vhot) from=9m to=10m
+.meas tran normal_charge_avg AVG i(Vok) from=4m to=5m
+.meas tran normal_discharge_avg AVG i(Vok) from=14m to=15m
+.meas tran depleted_hot_avg AVG i(Vlow) from=9m to=10m
+.end

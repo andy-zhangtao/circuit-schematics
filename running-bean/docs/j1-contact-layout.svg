@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
-  <title>跑豆 J1 4 触点磁吸焊盘不对称布局</title>
-  <desc>J1 4-contact asymmetric magnetic pad layout: 1 SWDIO (0,0), 2 VBUS (5,0), 3 GND (5,3.5), 4 SWCLK (2.5,6) mm; 180-degree rotation has no coincident pads. Magnets M1 N (-3,0.5), M2 S (8,3) mm drawn to scale at 2x2 mm. A housing locating boss/hole at (2.5,3.0) mm is required to fix the rotation center.</desc>
+  <title>跑豆 Rev C · J1 触点与双定位键</title>
+  <desc>Contact face. Primary locator (0,3); anti-rotation key (5,6). Dock power off until seated. Not compatible with Rev B.</desc>
   <style>
-    text { font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+    text { font-family: "Hiragino Sans GB", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
     .title { font-size: 22px; font-weight: 700; fill: #111827; }
     .sub { font-size: 12px; fill: #475569; }
     .label { font-size: 12px; font-weight: 700; fill: #111827; }
@@ -22,8 +22,10 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="900" height="720" fill="#ffffff"/>
-  <text x="30" y="36" class="title">J1 4 触点磁吸焊盘 · 不对称防反插布局</text>
-  <text x="30" y="56" class="sub">单位 mm · 焊盘 Ø1.5mm 镀金 · 坐标原点为 1 号触点 · 180° 反插无焊盘重合</text>
+<text x="30" y="36" class="title" text-anchor="start">J1 触点面正视图 · Rev C 双定位键</text>
+<text x="30" y="60" class="sub" text-anchor="start">单位 mm · Ø1.50 镀金无锡膏 · 原点为 1 号触点，向右 +X，向上 +Y · 对接面须镜像</text>
+<text x="30" y="86" class="warn" text-anchor="start">充电座默认断电：A 导入 → B 防转 → GND 先接 → 落座开关闭合才送电；拔出时先断电。</text>
+<text x="30" y="106" class="sub" text-anchor="start">红色虚线为绕 A 旋转 180° 的针位投影；不表示允许带电旋转。绿色为外壳结构，非 PCB 钻孔。</text>
 
   <!-- board/contact area -->
   <rect x="130" y="170" width="630" height="380" rx="18" class="board"/>
@@ -40,15 +42,14 @@
   <text x="580" y="332" class="small">M2 (8.0, 3.0)</text>
 
   <!-- 180deg rotated ghost pads -->
-  <circle cx="500" cy="260" r="30" class="padrot"/>
-  <circle cx="300" cy="260" r="30" class="padrot"/>
-  <circle cx="300" cy="400" r="30" class="padrot"/>
-  <circle cx="400" cy="500" r="30" class="padrot"/>
-  <text x="525" y="250" class="small">1′</text>
-  <text x="275" y="250" class="small">2′</text>
-  <text x="275" y="392" class="small">3′</text>
-  <text x="425" y="510" class="small">4′</text>
-
+<circle cx="300" cy="260" r="30" class="padrot"/>
+<text x="300" y="264" class="small" text-anchor="middle">1′</text>
+<circle cx="100" cy="260" r="30" class="padrot"/>
+<text x="100" y="264" class="small" text-anchor="middle">2′</text>
+<circle cx="100" cy="400" r="30" class="padrot"/>
+<text x="100" y="404" class="small" text-anchor="middle">3′</text>
+<circle cx="200" cy="500" r="30" class="padrot"/>
+<text x="238" y="504" class="small" text-anchor="middle">4′</text>
   <!-- actual pads: scale 40 px/mm, origin (300,500) -->
   <!-- 1 SWDIO (0,0) -->
   <circle cx="300" cy="500" r="30" class="pad"/>
@@ -67,14 +68,12 @@
   <text x="400" y="266" class="label" text-anchor="middle">4</text>
   <text x="400" y="220" class="label" text-anchor="middle">4 SWCLK (2.5, 6.0)</text>
 
-  <!-- rotation center (2.5, 3.0) = (400, 380) -->
-  <circle cx="400" cy="380" r="40" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="400" y="330" class="small" text-anchor="middle" fill="#166534">外壳定位柱/孔 Ø2mm（强制旋转中心）</text>
-  <line x1="385" y1="380" x2="415" y2="380" stroke="#dc2626" stroke-width="1.5"/>
-  <line x1="400" y1="365" x2="400" y2="395" stroke="#dc2626" stroke-width="1.5"/>
-  <circle cx="400" cy="380" r="4" fill="#dc2626"/>
-  <text x="410" y="405" class="small">旋转中心 (2.5, 3.0)</text>
-
+<circle id="locator-A" cx="300" cy="380" r="40" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="300" y="384" class="label" text-anchor="middle">A</text>
+<circle id="locator-B" cx="500" cy="260" r="30" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="500" y="264" class="label" text-anchor="middle">B</text>
+<text x="300" y="333" class="small" text-anchor="middle">主定位 Ø2 (0,3)</text>
+<text x="545" y="264" class="label" text-anchor="start">防转 Ø1.5 (5,6)</text>
   <!-- dimensions -->
   <line x1="300" y1="565" x2="500" y2="565" class="dim"/>
   <text x="400" y="585" class="dimtext" text-anchor="middle">5.0</text>
@@ -89,7 +88,7 @@
   <text x="30" y="600" class="note">• 触点不共线：1/2 在下、3 在右上、4 在上方偏左；180° 旋转后 1′–4′ 均不落在任一实际焊盘上（最近中心距 2.5mm）。</text>
   <text x="30" y="618" class="note">• 磁铁 M1 N (-3.0, 0.5)、M2 S (8.0, 3.0) 非对称布置；充电座磁铁用相反极性；色块按 2×2mm 比例绘制（40px/mm）。</text>
   <text x="30" y="636" class="note">• M1/M2 距最近焊盘中心 3.04mm；最近边到焊盘边缘约 1.25mm，最近角点约 1.31mm，按对角线保守估算约 0.88mm。</text>
-  <text x="30" y="654" class="note">• 外壳在旋转中心 (2.5, 3.0) 做 Ø2mm 定位柱/孔，强制充电座与豆子的旋转中心；不做定位则 2.5mm 间隙不成立。</text>
+<text x="30" y="654" class="note" text-anchor="start">• VBUS 与两路 SWD 绕 A 轨迹最小径向差 1.926mm；针头 Ø≤1.0mm、综合偏移 ≤0.25mm 时，最小净距约 0.426mm。</text>
   <text x="30" y="672" class="note">• 焊盘镀金、O 型圈密封；触点区不灌胶；充电座 pogo pin 按此坐标布置，不能改成等距一排。</text>
-  <text x="30" y="696" class="warn">注意：本图只定义触点/磁铁相对坐标；外壳定位柱、开孔和公差需结构确认后再投板。</text>
+<text x="30" y="696" class="warn" text-anchor="start">定位键须先于探针接触；磁铁必须绝缘。不得使用 Rev B 充电座。落座开关行程、平移误差和斜插试验通过前不放行。</text>
 </svg>
