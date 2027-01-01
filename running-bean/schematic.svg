@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1295" viewBox="0 0 1900 1295">
-<title>跑豆（Running Bean）原理图初稿 Rev C</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1475" viewBox="0 0 1900 1475">
+<title>跑豆（Running Bean）原理图 Rev D</title>
 <desc>nRF52840 蓝牙模块 + LSM6DS3TR-C IMU + SPL07-003 气压计 + W25Q128 16MB 存储 + MAX17048 电量计 + BQ25185 充电 + XC6206 3.3V LDO + 4 颗 LED 分段导光柱 + 4 触点磁吸焊盘（SWDIO/VBUS/GND/SWCLK，不对称布局）</desc>
 <style>
   text { font-family: "Hiragino Sans GB", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
@@ -19,10 +19,10 @@
   .th { font-size: 11px; font-weight: 700; fill: #1e293b; }
   .small { font-size: 10px; fill: #64748b; }
 </style>
-<rect x="0" y="0" width="1900" height="1295" fill="#ffffff"/>
-<text x="40" y="44" class="h1" text-anchor="start">跑豆（Running Bean）原理图初稿 Rev C</text>
+<rect x="0" y="0" width="1900" height="1475" fill="#ffffff"/>
+<text x="40" y="44" class="h1" text-anchor="start">跑豆（Running Bean）原理图 Rev D</text>
 <text x="40" y="66" class="sub" text-anchor="start">nRF52840 BLE · LSM6DS3TR-C 6 轴 IMU · SPL07-003 气压计（仅腰豆使用）· W25Q128 16MB · MAX17048 电量计 · BQ25185 50.85mA 充电 · XC6206 3.3V · 4 颗 LED + 分段导光柱</text>
-<text x="40" y="84" class="small" text-anchor="start">Rev C / 评审整改 · 2027-01-01 · 5 颗同板同 BOM · 4 触点磁吸（SWDIO / VBUS / GND / SWCLK）· 首板不灌胶</text>
+<text x="40" y="84" class="small" text-anchor="start">Rev D / 充电恢复、输入保护、贴芯温控 · 2027-01-01 · 5 颗同板同 BOM · 4 触点磁吸（SWDIO / VBUS / GND / SWCLK）· 首板不灌胶</text>
 <rect x="30" y="100" width="520" height="440" rx="10" class="section"/>
 <text x="46" y="125" class="sec-title" text-anchor="start">1. 充电、系统供电与电池极性检测</text>
 <rect x="45" y="141" width="62" height="25" rx="5" class="sym"/>
@@ -32,7 +32,7 @@
 <rect x="221" y="141" width="65" height="25" rx="5" class="sym"/>
 <text x="253.5" y="158" class="ref" text-anchor="middle">Q1 D→S</text>
 <rect x="327" y="141" width="65" height="25" rx="5" class="sym"/>
-<text x="359.5" y="158" class="ref" text-anchor="middle">U9 1→5</text>
+<text x="359.5" y="158" class="ref" text-anchor="middle">U9 4→3</text>
 <rect x="440" y="141" width="90" height="25" rx="5" class="sym"/>
 <text x="485.0" y="158" class="ref" text-anchor="middle">U2.10 IN</text>
 <path d="M107 154 H126 M176 154 H221 M286 154 H327 M392 154 H440 M198 154 V173" class="wire"/>
@@ -42,14 +42,14 @@
 <text x="300" y="185" class="val" text-anchor="middle">VBUS_PROT</text>
 <text x="415" y="185" class="val" text-anchor="middle">VBUS_SAFE</text>
 <text x="45" y="202" class="note" text-anchor="start">Q1/2/3 AO3401A：1 G / 2 S / 3 D      D5 8.2V：K 接 Q1.S，A 接 Q1.G；R_G1 620Ω 下拉</text>
-<text x="45" y="218" class="note" text-anchor="start">U9 NCP361：2/3 接地；4 FLAG# → TP4，100k 上拉 +3V3；5 直供 U2，取消 U8</text>
+<text x="45" y="218" class="note" text-anchor="start">U9 ETA7014S2G：4 IN、2 EN、5 VCC 同接 VBUS_PROT；6 GND；1 FB 悬空；3 OUT</text>
 <rect x="45" y="230" width="228" height="144" rx="5" class="sym"/>
 <text x="55" y="247" class="ref" text-anchor="start">U2  BQ25185DLHR · WSON-10</text>
 <text x="55" y="264" class="pin" text-anchor="start">10 IN = VBUS_SAFE   /   1 SYS → U4.3</text>
 <text x="55" y="279" class="pin" text-anchor="start">2 BAT = BAT_PROT   /   4, 5, EP11 = GND</text>
 <text x="55" y="294" class="pin" text-anchor="start">7 ILIM/VSET → 24k → GND  (4.2V / ILIM100)</text>
 <text x="55" y="309" class="pin" text-anchor="start">8 ISET → 5.90k → GND  (约 50.85mA)</text>
-<text x="55" y="324" class="pin" text-anchor="start">6 TS/MR → 10k → GND  (固定偏置)</text>
+<text x="55" y="324" class="pin" text-anchor="start">6 TS/MR → R_TS 10k → Q5.D（见 7）</text>
 <text x="55" y="339" class="pin" text-anchor="start">9 STAT1 / 3 STAT2 各 10k 上拉 +3V3</text>
 <text x="55" y="354" class="pin" text-anchor="start">SYS 供系统；BAT 只接电池支路和 U3</text>
 <rect x="285" y="230" width="250" height="80" rx="5" class="sym"/>
@@ -61,10 +61,10 @@
 <text x="295" y="333" class="ref" text-anchor="start">U4  XC6206P332MR-G</text>
 <text x="295" y="350" class="pin" text-anchor="start">3 VIN = SYS    /    2 VOUT = +3V3    /    1 GND</text>
 <text x="295" y="365" class="pin" text-anchor="start">低压时监测 Flash 端供电，提前停止擦写</text>
-<text x="45" y="396" class="ref" text-anchor="start">J2 · 1 BAT_RAW / 2 GND      反接时 Q3 将 Q2 栅极拉回源极</text>
+<text x="45" y="396" class="ref" text-anchor="start">J2 · 1 BAT_RAW / 2 GND      反接时 Q4 开启 Q3，关断 Q2</text>
 <text x="45" y="426" class="nettext" text-anchor="start">BAT_RAW</text>
-<path d="M108 422 H242 M333 422 H441 M153 422 V471 H242 M333 471 H385 V422" class="wire"/>
-<circle cx="153" cy="422" r="3" fill="#111827"/>
+<path d="M108 422 H242 M333 422 H441 M115 422 V471 H130 M200 471 H242 M333 471 H385 V422" class="wire"/>
+<circle cx="115" cy="422" r="3" fill="#111827"/>
 <circle cx="385" cy="422" r="3" fill="#111827"/>
 <text x="445" y="426" class="nettext" text-anchor="start">BAT_PROT</text>
 <rect x="242" y="408" width="91" height="28" rx="5" class="sym"/>
@@ -79,12 +79,14 @@
 <circle cx="345" cy="446" r="3" fill="#111827"/>
 <text x="277" y="446" class="pin" text-anchor="start">G</text>
 <text x="277" y="496" class="pin" text-anchor="start">D</text>
-<text x="390" y="450" class="pin" text-anchor="start">R_G2 100k → GND</text>
-<path d="M115 422 V447 H102" class="wire"/>
-<circle cx="115" cy="422" r="3" fill="#111827"/>
-<text x="49" y="451" class="val" text-anchor="start">R_RAW 470k</text>
-<text x="49" y="466" class="val" text-anchor="start">↓ GND</text>
-<text x="45" y="517" class="warn" text-anchor="start">仅冷装带保护板 1S 电池；反接试验只用限流模拟器。Q2_GATE = TP8，BAT_PROT = TP5。</text>
+<text x="390" y="450" class="pin">R_G2 4.7k → GND</text>
+<rect x="130" y="457" width="70" height="28" rx="5" class="sym"/>
+<text x="136" y="475" class="pin">S</text><text x="155" y="475" class="ref">Q4</text><text x="186" y="475" class="pin">D</text>
+<text x="130" y="498" class="pin">G → GND</text>
+<path d="M225 471 V445 H218" class="wire"/>
+<circle cx="225" cy="471" r="3" fill="#111827"/>
+<text x="213" y="448" class="small" text-anchor="end">R_G3 1M → TP5</text>
+<text x="45" y="517" class="warn">Q4 BSS138P；仅冷装，保护板需支持同口充电唤醒。Q2_GATE = TP8，BAT_PROT = TP5。</text>
 <rect x="570" y="100" width="560" height="440" rx="10" class="section"/>
 <text x="590" y="118" class="sec-title" text-anchor="start">2. 主控 U1 E73-2G4M08S1C（nRF52840，陶瓷天线）</text>
 <rect x="595" y="125" width="335" height="372" rx="8" class="sym"/>
@@ -268,7 +270,7 @@
 <text x="662" y="691" class="pin" text-anchor="start">ALRT 100k↑ → P0.07；RST 10k↑ → TP1</text>
 <text x="662" y="708" class="pin" text-anchor="start">STAT1/2：10 充电；01 可恢复故障</text>
 <text x="662" y="725" class="pin" text-anchor="start">00 锁定故障；11 不等同于已满</text>
-<text x="662" y="742" class="pin" text-anchor="start">TP4 FLAG# / TP5 BAT_PROT / TP6 SYS</text>
+<text x="662" y="742" class="pin" text-anchor="start">TP4 NTC_SENSE / TP5 BAT_PROT / TP6 SYS</text>
 <text x="662" y="759" class="pin" text-anchor="start">TP7 VBUS_SAFE / TP8 Q2_GATE</text>
 <text x="662" y="776" class="pin" text-anchor="start">TP9 VBUS_PROT；首板不灌胶</text>
 <rect x="950" y="560" width="920" height="330" rx="10" class="section"/>
@@ -277,7 +279,7 @@
 <text x="970" y="620" class="th" text-anchor="start">+3V3</text>
 <text x="1130" y="620" class="pin" text-anchor="start">U1.19/23, U4.2, U5.5/8, U6.1/10, U7.8, 去耦/上拉（LED 经电阻到 GND）</text>
 <text x="970" y="638" class="th" text-anchor="start">BAT_RAW / BAT_PROT</text>
-<text x="1130" y="638" class="pin" text-anchor="start">J2.1 → Q2.D / Q3.G；Q2.S、Q3.S、U2.2 和 U3.2/3 共用 BAT_PROT；Q3.D → Q2.G</text>
+<text x="1130" y="638" class="pin" text-anchor="start">J2.1 → Q2.D / Q4.S；Q4.D → Q3.G，R_G3 回 Q3.S；Q2.S、Q3.S、U2.2 和 U3.2/3 共用 BAT_PROT；Q3.D → Q2.G</text>
 <text x="970" y="656" class="th" text-anchor="start">VBUS / SYS</text>
 <text x="1130" y="656" class="pin" text-anchor="start">J1.2 → F1 → Q1 → U9 → U2.10；D2 在 F1 后并到地；U2.1 SYS → U4.3 → +3V3</text>
 <text x="970" y="674" class="th" text-anchor="start">I2C_SDA / I2C_SCL</text>
@@ -293,10 +295,10 @@
 <text x="970" y="764" class="th" text-anchor="start">XTAL1 / XTAL2</text>
 <text x="1130" y="764" class="pin" text-anchor="start">U1.11/13 ↔ Y1 C32346 + 22pF×2</text>
 <text x="970" y="800" class="small" text-anchor="start">关键料：U1 C356849 · U2 C19725033 · U3 C2682616 · U4 C5446 · U5 C967633 · U6 C3253727 · U7 C97521</text>
-<text x="970" y="817" class="small" text-anchor="start">输入：D2 C83267 / Q1–Q3 C15127 / D5 C707138 / U9 C233714 / F1 C7472525；电流与电压设定：R_ISET C23071 / R_VSET C23352</text>
+<text x="970" y="817" class="small" text-anchor="start">输入：D2 C83267 / Q1–Q3 C15127 / D5 C707138 / U9 C7465500 / F1 C7472525；Q4–Q5 C75547；R_ISET C23071 / R_VSET C23352</text>
 <text x="970" y="834" class="small" text-anchor="start">结构：502030 兼容，外廓暂按 38–39×29×12mm；首板 PETG 3D 打印，不灌胶。</text>
-<text x="970" y="851" class="warn" text-anchor="start">限制：TS 固定偏置，无电芯温控；6h 快充计时不可绕过；限流夹具验证反接、空载、热插拔和终止。</text>
-<text x="970" y="868" class="warn" text-anchor="start">原理图校验：45 网 / 224 脚；ERC 不覆盖实物封装、PCB、温升及瞬态。未放行投板。</text>
+<text x="970" y="851" class="warn" text-anchor="start">限制：6h 快充计时不可绕过；限流夹具验证反接、恢复、温控和终止。禁止带电换电池。</text>
+<text x="970" y="868" class="warn" text-anchor="start">原理图校验：51 网 / 256 脚；ERC 不覆盖实物封装、PCB、温升及瞬态。未放行投板。</text>
 <rect x="30" y="905" width="1840" height="300" rx="10" class="section"/>
 <text x="50" y="931" class="sec-title" text-anchor="start">6. 去耦电容、晶振负载电容（全部显式画入；阻容值见 bom.csv）</text>
 <path d="M65 951 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9" class="wire"/>
@@ -319,7 +321,7 @@
 <text x="1587" y="977" class="note" text-anchor="start">10uF 25V   ·   SYS / GND</text>
 <path d="M65 1008 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9" class="wire"/>
 <text x="87" y="1017" class="ref" text-anchor="start">C_OVP_IN</text>
-<text x="87" y="1034" class="note" text-anchor="start">1uF 50V   ·   VBUS_PROT / GND</text>
+<text x="87" y="1034" class="note" text-anchor="start">10uF 50V   ·   VBUS_PROT / GND</text>
 <path d="M365 1008 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9" class="wire"/>
 <text x="387" y="1017" class="ref" text-anchor="start">C_OVP_OUT</text>
 <text x="387" y="1034" class="note" text-anchor="start">1uF 50V   ·   VBUS_SAFE / GND</text>
@@ -365,7 +367,42 @@
 <path d="M965 1122 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9" class="wire"/>
 <text x="987" y="1131" class="ref" text-anchor="start">C_X2</text>
 <text x="987" y="1148" class="note" text-anchor="start">22pF 50V   ·   XTAL2 / GND</text>
+<path d="M1265 1122 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9 M1565 1122 v9 m-10 0 h20 m-20 6 h20 m-10 0 v9" class="wire"/>
+<text x="1287" y="1131" class="ref">C_U10</text>
+<text x="1287" y="1148" class="note">100nF 50V   ·   +3V3 / GND</text>
+<text x="1587" y="1131" class="ref">C_OK</text>
+<text x="1587" y="1148" class="note">100nF 50V   ·   Q5_GATE / GND</text>
 <text x="50" y="1190" class="note" text-anchor="start">U2 IN、SYS、BAT 电容紧贴对应引脚，直流偏压及容差后各 &gt;1µF；U9 两侧电容就近回地。C_X1/C_X2 随 Y1 成套选贴。</text>
-<text x="40" y="1240" class="sub" text-anchor="start">Running Bean   /   Rev C     ·     2027-01-01     ·     5 颗同板，只有腰豆开透气孔；J1 电气面视图与装配约束见 docs/j1-contact-layout.svg。</text>
-<text x="40" y="1264" class="note" text-anchor="start">网络以 netlist.csv 为准；校验基准与放行条件见 docs/erc-checklist.md。</text>
+<rect x="30" y="1220" width="1840" height="165" rx="10" class="section"/>
+<text x="50" y="1246" class="sec-title">7. 电芯温度窗口与充电许可</text>
+<text x="50" y="1276" class="ref">RT1 · 103AT-2　10k @ 25°C</text>
+<text x="50" y="1299" class="pin">+3V3 → R_BIAS 47k → NTC_SENSE → RT1 → GND</text>
+<text x="50" y="1322" class="pin">+3V3 → R_TOP 100k → NTC_COLD → R_MID 27k → NTC_HOT → R_LOW 18k → GND</text>
+<text x="50" y="1356" class="warn">感温头绝缘贴电芯大面；TP4 = NTC_SENSE，仅高阻探测。</text>
+<rect x="505" y="1262" width="340" height="88" rx="5" class="sym"/>
+<text x="518" y="1281" class="ref">U10 · TLV7042DDFR　8 +3V3 / 4 GND</text>
+<text x="518" y="1306" class="pin">A　3+ NTC_SENSE　2− NTC_HOT</text>
+<text x="518" y="1331" class="pin">B　5+ NTC_COLD　6− NTC_SENSE</text>
+<text x="797" y="1306" class="pin">1 OUT</text><text x="797" y="1331" class="pin">7 OUT</text>
+<path d="M845 1302 H875 V1327 H845 M875 1302 H1000 M947 1302 V1278" class="wire"/>
+<circle cx="875" cy="1302" r="3" fill="#111827"/><circle cx="947" cy="1302" r="3" fill="#111827"/>
+<text x="947" y="1272" class="pin" text-anchor="middle">R_OK 100k → +3V3</text>
+<text x="890" y="1322" class="nettext">TEMP_OK</text>
+<rect x="1000" y="1288" width="112" height="28" rx="4" class="sym"/>
+<text x="1056" y="1306" class="pin" text-anchor="middle">R_DELAY 4.7k</text>
+<path d="M1112 1302 H1250 M1170 1302 V1324" class="wire"/>
+<circle cx="1170" cy="1302" r="3" fill="#111827"/>
+<text x="1170" y="1294" class="nettext" text-anchor="middle">Q5_GATE</text>
+<text x="1170" y="1340" class="pin" text-anchor="middle">R_OFF 1M ∥ C_OK 100nF → GND</text>
+<rect x="1250" y="1283" width="150" height="38" rx="5" class="sym"/>
+<text x="1260" y="1306" class="pin">G</text><text x="1325" y="1306" class="ref" text-anchor="middle">Q5 BSS138P</text><text x="1381" y="1306" class="pin">D</text>
+<text x="1325" y="1340" class="pin" text-anchor="middle">S → GND</text>
+<path d="M1400 1302 H1535 M1655 1302 H1710" class="wire"/>
+<text x="1467" y="1294" class="nettext" text-anchor="middle">TS_RETURN</text>
+<rect x="1535" y="1288" width="120" height="28" rx="4" class="sym"/>
+<text x="1595" y="1306" class="pin" text-anchor="middle">R_TS 10k</text>
+<text x="1718" y="1306" class="ref">U2.6 TS/MR</text>
+<text x="505" y="1370" class="warn">仅窗口内两路均释放，Q5 导通；过冷、过热或 RT1 开短路时 Q5 截止，TS 开路停充。阈值、时序和热滞后须上板验证。</text>
+<text x="40" y="1420" class="sub">Running Bean   /   Rev D     ·     2027-01-01     ·     5 颗同板，只有腰豆开透气孔；J1 电气面视图与装配约束见 docs/j1-contact-layout.svg。</text>
+<text x="40" y="1444" class="note">网络以 netlist.csv 为准；校验基准与放行条件见 docs/erc-checklist.md。</text>
 </svg>

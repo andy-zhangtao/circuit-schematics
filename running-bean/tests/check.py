@@ -1,5 +1,6 @@
-"""Compare the Rev C design with a *separate* EasyEDA export and run ngspice."""
+"""Compare Rev D with a separate EasyEDA export; screen circuit behavior."""
 import csv
+from itertools import product
 import math
 from pathlib import Path
 import re
@@ -27,7 +28,7 @@ def physical(pin):
     return f"{ref}-{number}"
 
 
-class RevC(unittest.TestCase):
+class RevD(unittest.TestCase):
     def test_connectivity(self):
         parts = {}
         for row in rows("bom.csv"):
@@ -49,7 +50,7 @@ class RevC(unittest.TestCase):
                 pins[node] = name
             nets[name] = sorted(map(physical, nodes))
         self.assertEqual(set(parts), {p.split(".")[0] for p in pins})
-        self.assertEqual((len(parts), len(nets), len(pins)), (80, 45, 224))
+        self.assertEqual((len(parts), len(nets), len(pins)), (92, 51, 256))
         export = {}
         for line in (HERE / "erc-protel2.txt").read_text().splitlines():
             name, *nodes = line.split()
@@ -61,20 +62,61 @@ class RevC(unittest.TestCase):
         for ref, value in {"U2": "BQ25185DLHR", "R_ISET": "5.90k", "R_VSET": "24k",
                            "R_TS": "10k", "R_G1": "620R", "D2": "SMAJ12CA",
                            "D5": "BZT52C8V2", "Q2": "AO3401A", "Q3": "AO3401A",
-                           "R_RAW": "470k", "R_G2": "100k"}.items():
+                           "U9": "ETA7014S2G", "C_OVP_IN": "10uF 50V",
+                           "C_OVP_OUT": "1uF 50V", "Q4": "BSS138P,215",
+                           "R_G3": "1M", "R_G2": "4.7k", "RT1": "103AT-2",
+                           "U10": "TLV7042DDFR", "Q5": "BSS138P,215",
+                           "R_BIAS": "47k", "R_TOP": "100k", "R_MID": "27k",
+                           "R_LOW": "18k", "R_OK": "100k", "R_OFF": "1M",
+                           "R_DELAY": "4.7k", "C_OK": "100nF 50V"}.items():
             self.assertEqual(parts[ref]["Value"], value, ref)
+        self.assertNotIn("U9.1", pins)  # FB floating selects internal OVP
+        self.assertNotIn("OVP_FLAG", nets)
         for net, group in {
-            "BAT_RAW": "J2.1 Q2.D Q3.G",
-            "BAT_PROT": "Q2.S Q3.S U2.2 U3.3",
-            "Q2_GATE": "Q2.G Q3.D R_G2.1",
+            "BAT_RAW": "J2.1 Q2.D Q4.S",
+            "BAT_PROT": "Q2.S Q3.S R_G3.1 U2.2 U3.2 U3.3 TP5.1",
+            "Q2_GATE": "Q2.G Q3.D R_G2.1 TP8.1",
+            "Q3_GATE": "Q3.G Q4.D R_G3.2",
             "SYS": "U2.1 U4.3",
-            "VBUS_SAFE": "U9.5 U2.10",
+            "VBUS_PROT": "Q1.S U9.2 U9.4 U9.5 C_OVP_IN.1 TP9.1",
+            "VBUS_SAFE": "U9.3 C_OVP_OUT.1 U2.10 TP7.1",
             "VBUS_FUSED": "F1.2 D2.1 Q1.D",
-            "+3V3": "R_FLAG.1 TP2.1 U4.2",
-            "GND": "U2.EP U2.4 U2.5 D2.2 R_G2.2 R_RAW.2",
+            "NTC_SENSE": "RT1.1 R_BIAS.2 U10.3 U10.6 TP4.1",
+            "NTC_COLD": "R_TOP.2 R_MID.1 U10.5",
+            "NTC_HOT": "R_MID.2 R_LOW.1 U10.2",
+            "TEMP_OK": "U10.1 U10.7 R_OK.2 R_DELAY.1",
+            "Q5_GATE": "R_DELAY.2 R_OFF.1 C_OK.1 Q5.G",
+            "TS_MR": "U2.6 R_TS.1",
+            "TS_RETURN": "R_TS.2 Q5.D",
+            "+3V3": "TP2.1 U4.2 R_TOP.1 R_BIAS.1 R_OK.1 U10.8 C_U10.1",
+            "GND": "U2.EP U2.4 U2.5 U9.6 D2.2 Q4.G R_G2.2 Q5.S R_OFF.2 "
+                   "C_OK.2 RT1.2 U10.4 C_U10.2 R_LOW.2",
         }.items():
             for pin in group.split():
                 self.assertEqual(pins[pin], net, pin)
+
+    def test_input_screen(self):
+        # One SMAJ12CA data-sheet pulse only; not ESD/trace inductance.
+        self.assertGreaterEqual(min(36, 30, 50) - 19.9, 10)  # U9, Q1 |VDS|, CIN
+        self.assertLess(5.25, 5.8)  # dock high vs minimum OVP
+        self.assertLess(6.4 * 101 / (150 * .99 + 101), 3.0)  # ADC, steady only
+
+    def test_temperature_window(self):
+        # 103AT table in kΩ. 5.3k is a conservative hot-side test point,
+        # not a claimed exact resistance at 45°C. Screen both history states.
+        for rt, allowed in [(0, False), (5.3, False), (10, True),
+                            (17.96, True), (27.28, False), (1e9, False)]:
+            for a, b, c, d, tol, rail in product(*[(.99, 1.01)] * 4, (.97, 1.03), (3.2, 3.4)):
+                total = 100*a + 27*b + 18*c
+                hot = rail * 18*c / total
+                cold = rail * (27*b + 18*c) / total
+                sense = rail * rt*tol / (47*d + rt*tol)
+                # ±8mV offset plus full 25mV hysteresis as screening allowance.
+                margin = min(sense - hot, cold - sense)
+                self.assertGreater(margin if allowed else -margin, .033, (rt, rail))
+        # With Q5 on, the 10k return is inside both worst-case exit thresholds.
+        self.assertGreater(36.5e-6 * 9900, .145)
+        self.assertLess(39.5e-6 * (10100 + 100), .7775)
 
     def test_contact_face(self):
         face = ET.parse(ROOT / "docs/j1-contact-layout.svg")
@@ -98,9 +140,13 @@ class RevC(unittest.TestCase):
         result = subprocess.run(["ngspice", "-b", str(HERE / "reverse.cir")],
                                 capture_output=True, text=True, check=True)
         m = {name: float(value) for name, value in
-             re.findall(r"^(\w+_(?:avg|peak))\s*=\s*(\S+)", result.stdout, re.M)}
-        print("ngspice (A):", m)
-        self.assertGreater(m["old_reverse_avg"], 0.040)
+             re.findall(r"^(\w+_(?:avg|peak|min))\s*=\s*(\S+)", result.stdout, re.M)}
+        print("ngspice (A; reverse_bat_min in V):", m)
+        self.assertLess(abs(m["revc_recovery_avg"]), 1e-6)
+        for case in ("revd_recovery_avg", "depleted_hot_avg"):
+            self.assertTrue(.009 < m[case] < .011, case)
+        self.assertLess(abs(m["isolated_avg"]), 1e-9)
+        self.assertGreater(m["reverse_bat_min"], -.1)
         self.assertLess(abs(m["new_reverse_avg"]), 12e-6)
         self.assertLess(abs(m["hot_reverse_avg"]), 12e-6)
         self.assertGreater(m["normal_charge_avg"], 0.040)

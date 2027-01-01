@@ -9,28 +9,35 @@ U7,W25Q128JVSIQ,SOIC-8 208mil,C97521,1,16MB SPI NOR Flash,Basic library
 F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,LCSC query 2026-12-30; confirm JLC SMT availability; 12V rated; 14V continuous exceeds PTC rating
 Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,Basic library; verify E73 internal crystal before populating
 J2,MX1.25mm-2P-WT,SMD P=1.25mm horizontal,C53055348,1,1.25mm 2P battery connector,Extended library
-U9,NCP361SNT1G,TSOP-5-1.5mm,C233714,1,Input disconnect,EN# grounded; FLAG# to TP4 pulled up to +3V3
-Q1 Q2 Q3,AO3401A,SOT-23,C15127,3,P-channel MOSFET,1=G 2=S 3=D; Q1 input; Q2 battery pass; Q3 reverse detector per AN-171
+U9,ETA7014S2G,SOT-23-6,C7465500,1,36V input disconnect,1 FB intentionally open; 2 EN and 5 VCC to 4 IN; 3 OUT; 6 GND; no FLAG
+U10,TLV7042DDFR,SOT-23-8,C2867856,1,Dual open-drain comparator,Cell temperature window; outputs 1 and 7 wired together
+RT1,103AT-2,TH-2 insulated flying leads,C5346323,1,Semitec NTC 10k 1% B25/85 3435K,Manual assembly; insulated thermal contact to pouch; both leads isolated from cell terminals
+Q1 Q2 Q3,AO3401A,SOT-23,C15127,3,P-channel MOSFET,1=G 2=S 3=D; Q1 input; Q2 battery pass; Q3 gate clamp
+Q4 Q5,"BSS138P,215",SOT-23,C75547,2,Nexperia N-channel MOSFET,1=G 2=S 3=D; Q4 negative polarity detector; Q5 enables TS return only in temperature window
 D2,SMAJ12CA,DO-214AC SMA,C83267,1,Littelfuse bidirectional TVS,12V standoff; shunt VBUS_FUSED to GND at entry
 D3 D4,BAT54S,SOT-23,C7420333,2,SWD rail clamps,1=GND 2=+3V3 3=clamp node between two series resistors; no DC miswire rating
 D5,BZT52C8V2,SOD-123,C707138,1,8.2V gate-source Zener,1=K Q1 source; 2=A Q1 gate; 5mA test current
 J1,4-contact magnetic gold pad,4x D1.50 no paste,CUSTOM,1,PCB copper only,1 SWDIO (0/0); 2 VBUS (5/0); 3 GND (5/3.5); 4 SWCLK (2.5/6); two locating keys required
-TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9,Test point pad,D1.0 no paste,CUSTOM,9,PCB copper only,RST / VTref / GND / OVP_FLAG / BAT_PROT / SYS / VBUS_SAFE / Q2_GATE / VBUS_PROT
+TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9,Test point pad,D1.0 no paste,CUSTOM,9,PCB copper only,RST / VTref / GND / NTC_SENSE / BAT_PROT / SYS / VBUS_SAFE / Q2_GATE / VBUS_PROT
 LED1 LED2 LED3 LED4,MHT192DUGCT,0603,C7470862,4,Green LED 0603 Vf 2.3-2.8V 565mcd @5mA,Extended library; 4-level battery indicator; verify brightness in light pipe
 R_G1,620R,0603,C23220,1,1% resistor,Q1 gate to GND; D5 bias
-R_G2 R_ALRT R_VBUS2 R_FLAG,100k,0603,C25803,4,1% resistor,Q2 gate pull-down / ALRT / divider bottom / OVP_FLAG
-R_RAW,470k,0603,C23178,1,1% resistor,BAT_RAW pull-down at Q3 gate
+R_ALRT R_VBUS2 R_TOP R_OK,100k,0603,C25803,4,1% resistor,ALRT / divider bottom / window top / temperature permission pull-up
+R_G3 R_OFF,1M,0603,C22935,2,1% resistor,Q3 gate to source / Q5 gate to GND
+R_BIAS,47k,0603,C25819,1,1% resistor,NTC bias from +3V3
+R_MID,27k,0603,C22967,1,1% resistor,Window middle
+R_LOW,18k,0603,C25810,1,1% resistor,Window bottom
 R_VBUS1,150k,0603,C22807,1,1% resistor,VBUS_SAFE divider top; ratio 0.4
-R_RST R_CS R_WP R_HOLD R_STAT1 R_STAT2 R_TS,10k,0603,C25804,7,1% resistor,Pull-ups except R_TS: TS/MR to GND; fixed temperature emulation only
+R_RST R_CS R_WP R_HOLD R_STAT1 R_STAT2 R_TS,10k,0603,C25804,7,1% resistor,Pull-ups except R_TS: TS/MR to Q5 drain; never hardwire to ground
 R_ISET,5.90k,0603,C23071,1,1% resistor,BQ25185 ICHG=300/5900 A
 R_VSET,24k,0603,C23352,1,1% resistor,BQ25185 ILIM100 4.2V; no substitution
-R_I2C1 R_I2C2,4.7k,0603,C23162,2,1% resistor,I2C pullups
+R_I2C1 R_I2C2 R_G2 R_DELAY,4.7k,0603,C23162,4,1% resistor,I2C pullups / Q2 gate pull-down / Q5 gate series
 R_LED1 R_LED2 R_LED3 R_LED4,330R,0603,C23138,4,1% resistor,LED current limit
 R_PADIO R_PADCLK,220R,0603,C22962,2,1% resistor,SWD before rail clamps
 R_SWDIO R_SWCLK,100R,0603,C22775,2,1% resistor,SWD after rail clamps
 C_M1 C_U2_BAT C_U4_IN C_U4_OUT1,10uF 16V,0805,C1713,4,X5R ceramic capacitor,Bulk bypass
 C_U2_IN C_U2_SYS,10uF 25V,0805,C15850,2,X5R ceramic capacitor,At IN and SYS; verify effective >1uF each
-C_OVP_IN C_OVP_OUT,1uF 50V,0603,C15849,2,X5R ceramic capacitor,Near U9 IN and OUT; check effective capacitance vs DC bias
+C_OVP_IN,10uF 50V,1206,C13585,1,X5R ceramic capacitor,At U9 IN and VCC; verify DC bias
+C_OVP_OUT,1uF 50V,0603,C15849,1,X5R ceramic capacitor,At U9 OUT
 C_U6_VDD2 C_U7_VCC2,1uF 16V,0603,C1592,2,X5R ceramic capacitor,Pressure sensor / Flash decoupling
-C_M2 C_U2_HF C_U3_VDD C_U4_OUT2 C_U5_VDDIO C_U5_VDD C_U6_VDDIO C_U6_VDD1 C_U7_VCC1 C_VBUS_DET,100nF 50V,0603,C307348,10,X7R ceramic capacitor,HF bypass; C_VBUS_DET from ADC node to GND
+C_M2 C_U2_HF C_U3_VDD C_U4_OUT2 C_U5_VDDIO C_U5_VDD C_U6_VDDIO C_U6_VDD1 C_U7_VCC1 C_VBUS_DET C_U10 C_OK,100nF 50V,0603,C307348,12,X7R ceramic capacitor,HF bypass / ADC filter / U10 bypass / Q5 delayed permission
 C_X1 C_X2,22pF 50V,0603,C1653,2,C0G ceramic capacitor,32.768kHz load caps; adjust after crystal confirmation

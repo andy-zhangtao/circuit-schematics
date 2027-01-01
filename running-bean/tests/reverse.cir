@@ -1,56 +1,82 @@
-Running Bean Rev C - AN-171 topology regression, NOT an AO3401A device model
+Running Bean Rev D - topology regression only; NOT vendor device models
 * ngspice -b tests/reverse.cir
-* Generic PMOS including body diode; charger emulator: 4.2V / 50mA limited.
+* Generic MOSFETs including body diodes; charger emulator, not a timer or PCM.
 * Artificial 10 ohm fixture, idealized gate capacitances. No SOA predictions.
 .model PM PMOS (level=1 vto=-1 kp=10 rd=.03 rs=.03 is=1p)
-.subckt pass raw bat gate
+.model NM NMOS (level=1 vto=1.2 kp=.15 rd=.5 rs=.5 is=1p)
+.subckt pass raw bat gate params: rg=100k
 M2 raw gate bat bat PM W=1u L=1u
-Rgate gate 0 100k
+Rgate gate 0 {rg}
 Cgs gate bat 900p
 Cgd gate raw 100p
 Cbat bat 0 10u
 Rload bat 0 1Meg
-Bcharger 0 bat I={v(enable)*max(0,min(0.05,(4.2-v(bat)) * 0.5))}
+Bcharger 0 bat I={v(enable)*max(0,min(v(bat)<1.8 ? .007 : (v(bat)<3 ? .01017 : .05085),(4.2-v(bat)) * 0.5))}
 .ends
 .global enable
-.subckt fixed raw bat gate
+.subckt revc raw bat gate
 Xpass raw bat gate pass
 M3 gate raw bat bat PM W=1u L=1u
 Rraw raw 0 470k
 Cdet raw bat 1n
 .ends
-Ven enable 0 PWL(0 0 1m 0 1.01m 1 12m 1 12.01m 0)
-* Reverse cell first: compare Rev B with Rev C.
-Vold old 0 -4.2
-Rold old original 10
-Xb original oldbat oldgate pass
+.subckt revd raw bat gate
+Xpass raw bat gate pass rg=4.7k
+M3 gate sense bat bat PM W=1u L=1u
+M4 sense 0 raw raw NM W=1u L=1u
+Rpull bat sense 1Meg
+Cdet sense bat 1n
+Cds sense raw 30p
+.ends
+Ven enable 0 PWL(0 0 1m 0 1.01m 1 22m 1 22.01m 0)
+* Reverse before power, then reverse after power in a separate fixture.
 Vrev rev 0 -4.2
 Rrev rev reverse 10
-Xc reverse newbat newgate fixed
+Xrev reverse newbat newgate revd
 * Charger first: begin with J2 open, then insert reversed cell.
 Vhot hot 0 -4.2
 Rhot hot contact 10
-Vplug plug 0 PWL(0 0 6m 0 6.001m 1)
+Vplug plug 0 PWL(0 0 12m 0 12.001m 1)
 Splug contact inserted plug 0 SW
 .model SW SW(Ron=.01 Roff=1e12 Vt=.5 Vh=.01)
-Xhot inserted hotbat hotgate fixed
+Xhot inserted hotbat hotgate revd
 * Normal cold attachment, forward charging followed by discharge.
 Vok normal 0 3.7
 Rok normal correct 0.5
-Xok correct okbat okgate fixed
+Xok correct okbat okgate revd
 Iload okbat 0 5m
 * Positive but depleted pack inserted after charger: test for latch-off.
 Vlow low 0 2.7
 Rlow low lcontact .5
 Slow lcontact depleted plug 0 SW
-Xlow depleted lowbat lowgate fixed
-.nodeset v(oldbat)=0 v(newbat)=0 v(okbat)=3.7 v(hotbat)=0 v(lowbat)=0
-.tran 1u 16m
-.meas tran old_reverse_avg AVG i(Vold) from=4m to=5m
-.meas tran new_reverse_avg AVG i(Vrev) from=4m to=5m
-.meas tran hot_reverse_peak MAX i(Vhot) from=5.99m to=6.1m
-.meas tran hot_reverse_avg AVG i(Vhot) from=9m to=10m
-.meas tran normal_charge_avg AVG i(Vok) from=4m to=5m
-.meas tran normal_discharge_avg AVG i(Vok) from=14m to=15m
-.meas tran depleted_hot_avg AVG i(Vlow) from=9m to=10m
+Xlow depleted lowbat lowgate revd
+* Discharge cutoff: no discharge, but the pack accepts charge via a diode.
+* The 100k fixture load holds the disconnected port low. No forced reclosure.
+.model ACCEPT D(Is=10n N=1 Rs=.2)
+.subckt pack port cell
+Roff port 0 100k
+Dcharge port cell ACCEPT
+.ends
+Vc cellc 0 2.4
+Vd celld 0 2.4
+Xpc rawc cellc pack
+Xpd rawd celld pack
+Xc rawc batc gatec revc
+Xd rawd batd gated revd
+* Negative control: fully isolating PCM with no charge path must stay isolated.
+Vblock blocked 0 2.4
+Risolate rawopen blocked 1e12
+Xopen rawopen batopen gateopen revd
+.nodeset v(newbat)=0 v(okbat)=3.7 v(hotbat)=0 v(lowbat)=0 v(batc)=0 v(batd)=0
+.tran 1u 26m
+.meas tran new_reverse_avg AVG i(Vrev) from=10m to=11m
+.meas tran hot_reverse_peak MAX i(Vhot) from=11.99m to=12.1m
+.meas tran hot_reverse_avg AVG i(Vhot) from=19m to=20m
+.meas tran normal_charge_avg AVG i(Vok) from=10m to=11m
+.meas tran normal_discharge_avg AVG i(Vok) from=24m to=25m
+.meas tran depleted_hot_avg AVG i(Vlow) from=19m to=20m
+.meas tran revc_recovery_avg AVG i(Vc) from=18m to=21m
+.meas tran revd_recovery_avg AVG i(Vd) from=18m to=21m
+.meas tran isolated_avg AVG i(Vblock) from=18m to=21m
+.meas tran reverse_bat_min MIN v(newbat) from=0 to=1m
 .end
