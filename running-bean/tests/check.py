@@ -1,9 +1,12 @@
-"""Compare Rev D with a separate EasyEDA export; screen circuit behavior."""
+"""Compare Rev D/EVT1 with separate EasyEDA exports; screen circuit behavior."""
 import csv
+import importlib.util
 from itertools import product
 import math
 from pathlib import Path
 import re
+import shutil
+import struct
 import subprocess
 import unittest
 import xml.etree.ElementTree as ET
@@ -153,6 +156,166 @@ class RevD(unittest.TestCase):
         self.assertLess(m["normal_discharge_avg"], -0.004)
         # Report inrush separately: steady-state isolation is not a hot-plug rating.
         self.assertTrue(math.isfinite(m["hot_reverse_peak"]))
+
+
+class Evt1(unittest.TestCase):
+    def load(self):
+        parts = {}
+        for row in rows("evt1/parts.csv"):
+            ref = row["Designator"]
+            self.assertNotIn(ref, parts)
+            parts[ref] = row
+        nets = {}
+        pins = {}
+        for row in rows("evt1/nets.csv"):
+            name = row["Net"]
+            self.assertNotIn(name, nets)
+            nodes = row["Pins"].split()
+            self.assertGreaterEqual(len(nodes), 2, name)
+            for node in nodes:
+                self.assertNotIn(node, pins)
+                pins[node] = name
+            nets[name] = nodes
+        return parts, nets, pins
+
+    def test_connectivity(self):
+        parts, nets, pins = self.load()
+        bom_refs = {}
+        for row in rows("evt1/bom.csv"):
+            refs = row["Designator"].split()
+            self.assertEqual(len(refs), int(row["Qty"]))
+            self.assertEqual(len(set(refs)), len(refs))
+            for ref in refs:
+                self.assertNotIn(ref, bom_refs)
+                bom_refs[ref] = row
+        self.assertEqual(set(bom_refs), set(parts))
+        for ref, part in parts.items():
+            row = bom_refs[ref]
+            for col in ("Value", "Footprint", "LCSC"):
+                self.assertEqual(part[col], row[col], ref)
+            expected = "PCB only (no part)" if ref == "J1" or ref.startswith("TP") else "SMT"
+            self.assertEqual(row["Assembly"], expected, ref)
+
+        self.assertEqual((len(parts), len(nets), len(pins)), (113, 70, 321))
+        self.assertEqual(set(parts), {p.split(".")[0] for p in pins})
+        export = {}
+        for line in (ROOT / "evt1/erc-protel2.txt").read_text().splitlines():
+            name, *nodes = line.split()
+            self.assertNotIn(name, export)
+            export[name] = sorted(nodes)
+        self.assertEqual({name: sorted(map(physical, group)) for name, group in nets.items()},
+                         export)
+
+        spec = importlib.util.spec_from_file_location("evt1_design", ROOT / "evt1/design.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        generated_parts, generated_nets = module.design()
+        self.assertEqual(generated_parts, {
+            ref: (row["Value"], row["Footprint"], row["LCSC"]) for ref, row in parts.items()})
+        self.assertEqual({name: sorted(group) for name, group in generated_nets.items()},
+                         {name: sorted(group) for name, group in nets.items()})
+
+    def test_factory_interfaces(self):
+        parts, nets, pins = self.load()
+        self.assertNotIn("RT1", parts)
+        self.assertFalse(any(pin.startswith("RT1.") for pin in pins))
+        for ref, value in {
+            "J3": "TYPE-C 6P(073)", "J4": "B2B-PH-SM4-TB(LF)(SN)",
+            "J5": "FTSH-105-01-L-DV-K-TR", "J6": "PZ254-2-07-WS",
+            "SW1": "SK12D07VG4-QCHT", "R_CC1": "5.1k", "R_CC2": "5.1k",
+            "R_BAT": "100mR", "R_SYS": "100mR", "R_3V3": "100mR",
+            **{f"R_T{i}": "1k" for i in range(1, 13)},
+        }.items():
+            self.assertEqual(parts[ref]["Value"], value, ref)
+
+        for net, group in {
+            "VBUS_5V": "F1.1 SW1.2",
+            "DOCK_5V": "J1.2 SW1.3",
+            "USB_5V": "J3.A9 J3.B9 SW1.1",
+            "CC1": "J3.A5 R_CC1.1",
+            "CC2": "J3.B5 R_CC2.1",
+            "NTC_SENSE": "R_BIAS.2 U10.3 U10.6 TP4.1 J4.1",
+            "PACK_P": "J2.1 R_BAT.1 R_T1.1",
+            "BAT_RAW": "Q2.D Q4.S R_BAT.2 R_T2.1",
+            "SYS_OUT": "U2.1 C_U2_SYS.1 R_SYS.1 R_T3.1",
+            "SYS": "U4.3 C_U4_IN.1 TP6.1 R_SYS.2 R_T4.1",
+            "LDO_OUT": "U4.2 C_U4_OUT1.1 C_U4_OUT2.1 R_3V3.1 R_T5.1",
+        }.items():
+            self.assertEqual(set(nets[net]), set(group.split()), net)
+            for pin in group.split():
+                self.assertEqual(pins[pin], net, pin)
+
+        for pin, net in {
+            "J4.1": "NTC_SENSE", "J4.2": "GND",
+            "J3.A9": "USB_5V", "J3.B9": "USB_5V",
+            "J3.A5": "CC1", "J3.B5": "CC2",
+            "J3.7": "GND", "J3.A12": "GND", "J3.B12": "GND",
+            "J5.1": "+3V3", "J5.2": "SWDIO_PAD", "J5.3": "GND",
+            "J5.4": "SWCLK_PAD", "J5.5": "GND", "J5.9": "GND", "J5.10": "RST",
+            "SW1.1": "USB_5V", "SW1.2": "VBUS_5V", "SW1.3": "DOCK_5V",
+            "J6.13": "GND", "J6.14": "GND", "R_CC1.2": "GND", "R_CC2.2": "GND",
+            "U2.EP": "GND", "R_3V3.1": "LDO_OUT", "R_3V3.2": "+3V3",
+            "TP2.1": "+3V3", "TP6.1": "SYS", "TP4.1": "NTC_SENSE",
+        }.items():
+            self.assertEqual(pins[pin], net, pin)
+        for pin in (6, 7, 8):
+            self.assertNotIn(f"J5.{pin}", pins)
+        for pin in ("D3.2", "D4.2", "U1.19", "U1.23", "U5.5", "U6.1", "U7.8",
+                    "J5.1", "R_3V3.2", "R_T6.1"):
+            self.assertEqual(pins[pin], "+3V3", pin)
+
+        sources = ("PACK_P", "BAT_RAW", "SYS_OUT", "SYS", "LDO_OUT", "+3V3",
+                   "STAT1", "STAT2", "I2C_SCL", "I2C_SDA", "TEMP_OK", "ALRT")
+        for i, source in enumerate(sources, 1):
+            self.assertEqual(set(nets[f"MON_{i}"]), {f"J6.{i}", f"R_T{i}.2"})
+            self.assertEqual(pins[f"J6.{i}"], f"MON_{i}")
+            self.assertEqual(pins[f"R_T{i}.1"], source)
+            self.assertEqual(pins[f"R_T{i}.2"], f"MON_{i}")
+
+    def test_exports(self):
+        evt = ROOT / "evt1"
+        pdf = evt / "schematic.pdf"
+        self.assertTrue(pdf.exists())
+        self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+        if shutil.which("pdfinfo"):
+            info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True,
+                                  text=True, check=True).stdout
+            self.assertRegex(info, r"(?m)^Pages:\s+6$")
+        for i in range(1, 7):
+            svg = ET.parse(evt / f"schematic-p{i}.svg").getroot()
+            self.assertTrue(svg.tag.endswith("svg"))
+            self.assertEqual((svg.get("width"), svg.get("height")), ("1191", "846"))
+            png = (evt / f"schematic-p{i}.png").read_bytes()
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertGreater(int.from_bytes(png[16:20], "big"), 1000)
+            self.assertGreater(int.from_bytes(png[20:24], "big"), 1000)
+
+    def test_factory_hex(self):
+        data = {}
+        upper = 0
+        for lineno, line in enumerate(
+                (ROOT / "evt1/factory-test/evt1.hex").read_text().splitlines(), 1):
+            self.assertTrue(line.startswith(":"), lineno)
+            raw = bytes.fromhex(line[1:])
+            self.assertEqual(sum(raw) & 0xFF, 0, lineno)
+            count, addr, kind = raw[0], (raw[1] << 8) | raw[2], raw[3]
+            payload = raw[4:4 + count]
+            if kind == 0:
+                base = (upper << 16) + addr
+                for offset, byte in enumerate(payload):
+                    self.assertNotIn(base + offset, data)
+                    data[base + offset] = byte
+            elif kind == 1:
+                break
+            else:
+                self.fail(f"unexpected HEX record type {kind} at line {lineno}")
+        self.assertEqual(set(data), set(range(len(data))))
+        self.assertLessEqual(len(data), 4096)
+        words = struct.unpack_from("<64I", bytes(data[i] for i in range(256)))
+        sp, reset, *handlers = words
+        self.assertEqual(sp, 0x20040000)
+        for pc in [reset, *handlers]:
+            self.assertTrue(pc & 1 and 256 <= (pc & ~1) < len(data), hex(pc))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,50 @@
+Designator,Value,Footprint,LCSC,Qty,Description,Assembly,Notes
+U1,E73-2G4M08S1C,SMD 18x13mm,C356849,1,nRF52840 BLE module with ceramic antenna,SMT,Extended library
+U2,BQ25185DLHR,WSON-10-EP 2.2x2.0 P0.4,C19725033,1,TI 1S charger with SYS power path,SMT,4.2V / ILIM100 / 50.85mA nominal; 11=EP to GND
+U3,MAX17048G+T10,DFN-8 2x2mm,C2682616,1,I2C fuel gauge 0x36,SMT,Extended library
+U4,XC6206P332MR-G,SOT-23-3,C5446,1,3.3V 200mA LDO,SMT,Basic library
+U5,LSM6DS3TR-C,LGA-14 2.5x3mm,C967633,1,6-axis IMU,SMT,Extended library
+U6,SPL07-003,SMD-10P 2.0x2.0mm,C3253727,1,Barometric pressure sensor,SMT,Extended library; only waist bean uses it
+U7,W25Q128JVSIQ,SOIC-8 208mil,C97521,1,16MB SPI NOR Flash,SMT,Basic library
+F1,0603L020/12XR,0603,C7472525,1,PTC resettable fuse 200mA 12V,SMT,LCSC query 2026-12-30; confirm JLC SMT availability; 12V rated; 14V continuous exceeds PTC rating
+Y1,Q13FC13500004,SMD3215-2P,C32346,1,32.768kHz crystal 12.5pF 20ppm,SMT,Basic library; verify E73 internal crystal before populating
+J2,MX1.25mm-2P-WT,SMD P=1.25mm horizontal,C53055348,1,1.25mm 2P battery wire-to-board connector,SMT,"J2.1=PACK_P via R_BAT, J2.2=GND; use protected 1S cell"
+U9,ETA7014S2G,SOT-23-6,C7465500,1,36V input disconnect,SMT,1 FB intentionally open; 2 EN and 5 VCC to 4 IN; 3 OUT; 6 GND; no FLAG
+U10,TLV7042DDFR,SOT-23-8,C2867856,1,Dual open-drain comparator,SMT,Cell temperature window; outputs 1 and 7 wired together
+Q1 Q2 Q3,AO3401A,SOT-23,C15127,3,P-channel MOSFET,SMT,1=G 2=S 3=D; Q1 input; Q2 battery pass; Q3 gate clamp
+Q4 Q5,"BSS138P,215",SOT-23,C75547,2,Nexperia N-channel MOSFET,SMT,1=G 2=S 3=D; Q4 negative polarity detector; Q5 enables TS return only in temperature window
+D2,SMAJ12CA,DO-214AC SMA,C83267,1,Littelfuse bidirectional TVS,SMT,12V standoff; shunt VBUS_FUSED to GND at entry
+D3 D4,BAT54S,SOT-23,C7420333,2,SWD rail clamps,SMT,1=GND 2=+3V3 3=clamp node between two series resistors; no DC miswire rating
+D5,BZT52C8V2,SOD-123,C707138,1,8.2V gate-source Zener,SMT,1=K Q1 source; 2=A Q1 gate; 5mA test current
+J1,4-contact magnetic gold pad,4x D1.50 no paste,CUSTOM,1,PCB copper only,PCB only (no part),"PCB copper only; 1 SWDIO (0/0), 2 DOCK_5V (5/0), 3 GND (5/3.5), 4 SWCLK (2.5/6); two locating keys required; DOCK_5V to SW1.3"
+TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9,Test point pad,D1.0 no paste,CUSTOM,9,PCB copper only,PCB only (no part),RST / VTref / GND / NTC_SENSE / BAT_PROT / SYS / VBUS_SAFE / Q2_GATE / VBUS_PROT
+LED1 LED2 LED3 LED4,MHT192DUGCT,0603,C7470862,4,Green LED 0603 Vf 2.3-2.8V 565mcd @5mA,SMT,Extended library; 4-level battery indicator; verify brightness in light pipe
+R_G1,620R,0603,C23220,1,1% resistor,SMT,Q1 gate to GND; D5 bias
+R_ALRT R_VBUS2 R_TOP R_OK,100k,0603,C25803,4,1% resistor,SMT,ALRT / divider bottom / window top / temperature permission pull-up
+R_G3 R_OFF,1M,0603,C22935,2,1% resistor,SMT,Q3 gate to source / Q5 gate to GND
+R_BIAS,47k,0603,C25819,1,1% resistor,SMT,NTC bias from +3V3
+R_MID,27k,0603,C22967,1,1% resistor,SMT,Window middle
+R_LOW,18k,0603,C25810,1,1% resistor,SMT,Window bottom
+R_VBUS1,150k,0603,C22807,1,1% resistor,SMT,VBUS_SAFE divider top; ratio 0.4
+R_RST R_CS R_WP R_HOLD R_STAT1 R_STAT2 R_TS,10k,0603,C25804,7,1% resistor,SMT,Pull-ups except R_TS: TS/MR to Q5 drain; never hardwire to ground
+R_ISET,5.90k,0603,C23071,1,1% resistor,SMT,BQ25185 ICHG=300/5900 A
+R_VSET,24k,0603,C23352,1,1% resistor,SMT,BQ25185 ILIM100 4.2V; no substitution
+R_I2C1 R_I2C2 R_G2 R_DELAY,4.7k,0603,C23162,4,1% resistor,SMT,I2C pullups / Q2 gate pull-down / Q5 gate series
+R_LED1 R_LED2 R_LED3 R_LED4,330R,0603,C23138,4,1% resistor,SMT,LED current limit
+R_PADIO R_PADCLK,220R,0603,C22962,2,1% resistor,SMT,SWD before rail clamps
+R_SWDIO R_SWCLK,100R,0603,C22775,2,1% resistor,SMT,SWD after rail clamps
+C_M1 C_U2_BAT C_U4_IN C_U4_OUT1,10uF 16V,0805,C1713,4,X5R ceramic capacitor,SMT,Bulk bypass
+C_U2_IN C_U2_SYS,10uF 25V,0805,C15850,2,X5R ceramic capacitor,SMT,At IN and SYS; verify effective >1uF each
+C_OVP_IN,10uF 50V,1206,C13585,1,X5R ceramic capacitor,SMT,At U9 IN and VCC; verify DC bias
+C_OVP_OUT,1uF 50V,0603,C15849,1,X5R ceramic capacitor,SMT,At U9 OUT
+C_U6_VDD2 C_U7_VCC2,1uF 16V,0603,C1592,2,X5R ceramic capacitor,SMT,Pressure sensor / Flash decoupling
+C_M2 C_U2_HF C_U3_VDD C_U4_OUT2 C_U5_VDDIO C_U5_VDD C_U6_VDDIO C_U6_VDD1 C_U7_VCC1 C_VBUS_DET C_U10 C_OK,100nF 50V,0603,C307348,12,X7R ceramic capacitor,SMT,HF bypass / ADC filter / U10 bypass / Q5 delayed permission
+C_X1 C_X2,22pF 50V,0603,C1653,2,C0G ceramic capacitor,SMT,32.768kHz load caps; adjust after crystal confirmation
+J3,TYPE-C 6P(073),TYPE-C-SMD_TYPE-C-6P-073,C668623,1,USB-C 6-pin receptacle (power only),SMT,"J3: A9/B9 VBUS, A12/B12/7(EH) GND, A5 CC1, B5 CC2; 5V only, no USB data"
+J4,B2B-PH-SM4-TB(LF)(SN),JST PH 2.00 vertical,C160352,1,JST PH 2.0mm 2-pin vertical header,SMT,"NTC harness input: 1 NTC_SENSE, 2 GND; replaces onboard RT1; external 103AT-2 required"
+J5,FTSH-105-01-L-DV-K-TR,2x5 1.27mm vertical,C448647,1,1.27mm 2x5 vertical SWD header,SMT,"1 +3V3 (VTref only), 2 SWDIO_PAD, 3/5/9 GND, 4 SWCLK_PAD, 10 RST; 6/7/8 NC; never power board through J5"
+J6,PZ254-2-07-WS,2x7 2.54mm right angle,C5149357,1,2.54mm 2x7 right-angle monitor header,SMT,"MON_1..12 via 1k R_T1..R_T12; 13/14 GND; high-impedance sense only, never drive"
+SW1,SK12D07VG4-QCHT,SPDT SMD,C49451753,1,"SPDT slide switch, 5V source select",SMT,"1 USB_5V (J3), 2 VBUS_5V (F1), 3 DOCK_5V (J1.2); select one 5V source only"
+R_CC1 R_CC2,5.1k,0603,C23186,2,"USB-C CC pull-down resistor, 1%",SMT,J3 CC1/CC2 to GND; 5V sink only
+R_BAT R_SYS R_3V3,100mR,0805,C127687,3,"0.1 ohm current-sense shunt resistor, 1%",SMT,"EVT1 series shunt: R_BAT PACK_P->BAT_RAW, R_SYS SYS_OUT->SYS, R_3V3 LDO_OUT->+3V3; high-Z measurement"
+R_T1 R_T2 R_T3 R_T4 R_T5 R_T6 R_T7 R_T8 R_T9 R_T10 R_T11 R_T12,1k,0603,C21190,12,1k 1% monitor series resistor,SMT,"EVT1 J6 monitor series resistor; high-Z sense only, never drive"

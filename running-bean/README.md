@@ -2,7 +2,9 @@
 
 2027-01-01 · 基于 Rev C `b4d70a3`。Rev D 五页本地 ERC 0 错误、0 警告；**未放行 PCB、投板或真实电芯故障试验**。旧版[复评](docs/schematic-review-34bf164.md)仅作追溯。
 
-[原理图 PDF](schematic.pdf) · [SVG](schematic.svg) · [PNG](schematic.png) · [BOM](bom.csv) · [逐脚网表](netlist.csv) · [J1 装配图](docs/j1-contact-layout.svg) · [需求](docs/requirements-and-decisions.md) · [验证记录与待办](docs/erc-checklist.md)
+工厂验证派生版见 [EVT1 工厂测试板](evt1/README.md)（6 页、113 逻辑件 / 70 网 / 321 脚，ERC 0/0）；它只用于测试接口和工厂自检，不替代本页 Rev D 的 5 颗量产 BOM。
+
+[原理图 PDF](schematic.pdf) · [SVG](schematic.svg) · [PNG](schematic.png) · [BOM](bom.csv) · [逐脚网表](netlist.csv) · [J1 装配图](docs/j1-contact-layout.svg) · [EVT1 工厂测试板](evt1/README.md) · [需求](docs/requirements-and-decisions.md) · [验证记录与待办](docs/erc-checklist.md)
 
 ## 1. 这版改了什么
 
